@@ -16,6 +16,7 @@ description: >-
 Clash theme/
 ├─ 安装主题.bat              ← 朋友唯一要双击的入口（调用 tools/build.ps1）
 ├─ 使用说明.txt              ← 给朋友看的说明（随压缩包分发）
+├─ LR的烤炉配方手册.md       ← 给人类扩建 & 给接管 AI 看的完整手册（不随成品 zip 分发）
 ├─ themes/<theme-id>/        ← 一个主题一个文件夹
 │   ├─ theme.json            ← 清单：名称、版本、强调色、用到哪些字体
 │   └─ theme.css             ← 纯样式，不含 @font-face、不含本机路径
@@ -62,8 +63,8 @@ Clash theme/
 
 ### 校验与打包
 1. `tools\validate.ps1 -IncludeTest` → 必须 `ERROR 0`。
-2. `tools\pack.ps1`（或 `-Themes a,b` 只打部分）→ `dist/ClashVerge主题合集-<日期>.zip`。
-   自动排除测试主题、未被引用的字体、output/、dist/、.agents/、作者工具。
+2. `tools\pack.ps1`（或 `-Themes a,b` 只打部分）→ `dist/ThemiiKit-银河烤制站-<日期>.zip`。
+   自动排除测试主题、未被引用的字体、output/、dist/、.agents/、.git/、.gitignore、开发手册、作者工具。
 3. 验证：pack 输出 `[完成]`；需要时把 zip 解压到临时目录，运行
    `tools\build.ps1 -Theme all -NoClipboard -NoPause` 确认退出码 0。
 
