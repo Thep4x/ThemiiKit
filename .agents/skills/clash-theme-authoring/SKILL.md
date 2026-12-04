@@ -65,6 +65,7 @@ Clash theme/
 1. `tools\validate.ps1 -IncludeTest` → 必须 `ERROR 0`。
 2. `tools\pack.ps1`（或 `-Themes a,b` 只打部分）→ `dist/ThemiiKit-银河烤制站-<日期>.zip`。
    自动排除测试主题、未被引用的字体、output/、dist/、.agents/、.git/、.gitignore、开发手册、作者工具。
+   如需打给朋友既可安装又能二次开发/AI 接管的**开发共创包**，运行 `tools\pack.ps1 -Dev` → `dist/ThemiiKit-银河烤制站-开发版-<日期>.zip`（带上 `.agents/`、配方手册、`.gitignore` 与全部 `tools/`，仍严格排除 `.git/`、`output/`、`dist/`）。
 3. 验证：pack 输出 `[完成]`；需要时把 zip 解压到临时目录，运行
    `tools\build.ps1 -Theme all -NoClipboard -NoPause` 确认退出码 0。
 
