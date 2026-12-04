@@ -1,0 +1,909 @@
+/* =====================================================================
+   Chocolate Toffee Milk · Pixel Theme for Clash Verge Rev  —  v3.1
+   ---------------------------------------------------------------------
+   适用版本：Clash Verge Rev (Tauri v2 + MUI)
+   本次优化：
+   1. 字体全覆盖（零缺字 + 保留节点国旗 Emoji）：
+      · 正文 / 等宽：Z+工坊像素黑体 12px（ZLabsPixel_12px_M_CN.ttf）
+      · 标题 / 补全：破晓像素（FZG_CN.ttf，5万+字形，零缺字）
+      · 字体由 theme.json 声明，@font-face 由「安装主题.bat」自动生成。
+      · 保留 twemoji mozilla，代理节点国旗图标（🇭🇰🇯🇵🇺🇸等）正常彩色显示。
+   2. 开关与模式切换重做：
+      · MuiSwitch 重做为像素机械拨杆（3px 黑巧边框 + I/O 刻度 + 凹槽握纹
+        滑块 + 阶梯动画），修复原生全局 outline:none 吞掉边框与滑块错位问题。
+      · 首页「网络设置 / 代理模式」标签按压态 + 像素连接柱 + 抹茶状态灯
+        + 像素说明框 + 凹槽开关托盘。
+      · 分段按钮组（浅色/深色/跟随系统、规则/全局/直连、活跃/已关闭、
+        DNS/堆栈模式等）做成一体式像素切换条。
+   3. 板块衔接全面修复：
+      · 消除 Windows 顶部 5px 露底缝、棋盘底纹滚动错缝、根 Paper 误加外框。
+      · 修复首页「流量统计」内嵌小卡片被顶层 Grid 规则误加厚框的问题。
+      · 修复「代理」页节点卡片/分组栏被列表扁平规则破坏背景的问题。
+      · 补齐「订阅」页卡片、「首页当前节点」自定义下拉框、「连接/日志/规则」
+        页吸顶筛选栏与列表底板、「弹窗/通知/右键菜单/折叠侧栏」的像素衔接。
+   提示：可在 Clash Verge「设置 → 主题设置」中将主题色改为 #b8742f，
+         让 Canvas 流量折线图与侧栏小折线也同步为焦糖太妃糖色。
+   ===================================================================== */
+
+:root {
+  --choc-900: #2a170e;   /* 黑巧克力 · 描边 / 主文字 */
+  --choc-700: #4b2c1b;   /* 牛奶巧克力 · 侧边栏 / 次文字 */
+  --choc-500: #6f4529;   /* 可可棕 · 底部厚边 / 辅助文字 */
+  --toffee:   #d79a52;   /* 太妃糖 · 主强调 */
+  --toffee-2: #efc58a;   /* 淡太妃 · 悬停 / 高光阴影 */
+  --caramel:  #b8742f;   /* 焦糖 · 激活 / 链接 */
+  --milk:     #fff3df;   /* 奶油 · 卡片主面 */
+  --milk-0:   #fffaf0;   /* 鲜奶 · 输入框 / 高亮面 */
+  --milk-2:   #f6e3c3;   /* 拿铁奶泡 · 页面底 / 标题栏 */
+  --milk-3:   #ead2a8;   /* 焦糖奶 · 关闭轨道 / 滚动槽 */
+  --matcha:   #6d8f2d;   /* 抹茶 · 开启状态灯 */
+  --danger:   #b5472f;   /* 烤砖红 · 错误 / 关闭 */
+
+  --px: 4px;
+  --pixel-font: "CocoaPixel", "Z Labs Pixel 12px M CN", "Z工坊像素黑体 12px M CN", "Z工坊像素黑體 12px M CN", "CocoaPixelTitle", "PoxiaoPixel", "twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji", "Microsoft YaHei UI", sans-serif;
+  --title-font: "CocoaPixelTitle", "PoxiaoPixel", "CocoaPixel", "Z Labs Pixel 12px M CN", "Z工坊像素黑体 12px M CN", "Z工坊像素黑體 12px M CN", "twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji", "Microsoft YaHei UI", sans-serif;
+  --mono-font:  "CocoaPixel", "Z Labs Pixel 12px M CN", "Z工坊像素黑体 12px M CN", "Z工坊像素黑體 12px M CN", "CocoaPixelTitle", "PoxiaoPixel", "twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji", Consolas, monospace;
+
+  /* 像素描边（避开 Clash Verge 末尾追加的 * { outline:none!important; box-shadow:none!important }） */
+  --px-border:
+    0 calc(var(--px) * -1) 0 0 var(--choc-900),
+    0 var(--px) 0 0 var(--choc-900),
+    calc(var(--px) * -1) 0 0 0 var(--choc-900),
+    var(--px) 0 0 0 var(--choc-900);
+  --px-border-thin:
+    0 -3px 0 0 var(--choc-900), 0 3px 0 0 var(--choc-900),
+    -3px 0 0 0 var(--choc-900), 3px 0 0 0 var(--choc-900);
+  --px-border-2:
+    0 -2px 0 0 var(--choc-900), 0 2px 0 0 var(--choc-900),
+    -2px 0 0 0 var(--choc-900), 2px 0 0 0 var(--choc-900);
+  --px-lip: 0 calc(var(--px) * 2) 0 0 var(--choc-500);
+  --px-bevel:
+    inset 4px 4px 0 0 rgba(255, 255, 255, .55),
+    inset -4px -4px 0 0 rgba(75, 44, 27, .14);
+  --px-bevel-sm:
+    inset 3px 3px 0 0 rgba(255, 255, 255, .5),
+    inset -3px -3px 0 0 rgba(75, 44, 27, .14);
+  --px-groove:
+    inset 3px 3px 0 0 rgba(75, 44, 27, .16),
+    inset -2px -2px 0 0 rgba(255, 255, 255, .55);
+
+  /* 覆盖 Clash Verge 运行时写入 :root 的 CSS 变量 */
+  --background-color: var(--milk-2) !important;
+  --background-color-alpha: rgba(215, 154, 82, .18) !important;
+  --selection-color: var(--toffee-2) !important;
+  --scroller-color: var(--choc-500) !important;
+  --scroller-hover-color: var(--caramel) !important;
+  --divider-color: rgba(75, 44, 27, .35) !important;
+  --primary-main: var(--caramel) !important;
+  --window-border-color: var(--choc-900) !important;
+  --scrollbar-bg: var(--milk-3) !important;
+  --scrollbar-thumb: var(--choc-500) !important;
+
+  color-scheme: light;
+}
+
+/* ===================================================================
+   1. 全局字体全覆盖（排除 Monaco 代码编辑器，避免光标计算偏移）
+   =================================================================== */
+html, body, #root {
+  font-family: var(--pixel-font) !important;
+  color: var(--choc-900) !important;
+  background-color: var(--milk-2) !important;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+}
+
+body *:not(.monaco-editor):not(.monaco-editor *):not(svg):not(svg *):not(code):not(pre):not(kbd) {
+  font-family: var(--pixel-font) !important;
+}
+
+code, pre, kbd,
+.MuiTableCell-root code,
+.MuiDataGrid-root *,
+[class*="log"] .data,
+[class*="log"] .time {
+  font-family: var(--mono-font) !important;
+}
+
+/* 标题统一使用破晓像素（笔划略粗、大字号更挺拔） */
+h1, h2, h3, h4, h5,
+.MuiTypography-h1, .MuiTypography-h2, .MuiTypography-h3,
+.MuiTypography-h4, .MuiTypography-h5, .MuiTypography-h6,
+.MuiDialogTitle-root, .MuiDialogTitle-root *,
+.MuiListSubheader-root,
+.base-page > header .MuiTypography-root {
+  font-family: var(--title-font) !important;
+  letter-spacing: 0.5px;
+}
+
+/* 禁用浏览器对像素字体的假粗体合成（会发糊发虚） */
+body *:not(.monaco-editor):not(.monaco-editor *) {
+  font-weight: 400 !important;
+}
+
+.MuiTypography-root, .MuiButton-root, .MuiListItemText-root, .MuiTab-root, .MuiChip-root {
+  text-transform: none !important;
+}
+
+*:not(.monaco-editor):not(.monaco-editor *) { border-radius: 0 !important; }
+::selection { background: var(--toffee); color: var(--choc-900); }
+
+.MuiTypography-root { color: var(--choc-900) !important; }
+.MuiTypography-colorTextSecondary,
+.MuiListItemText-secondary,
+.MuiTypography-caption { color: var(--choc-500) !important; }
+.MuiSvgIcon-root { color: var(--choc-700); }
+a { color: var(--caramel) !important; }
+
+/* ===================================================================
+   2. 整体骨架 & 板块衔接
+   =================================================================== */
+/* 根容器 .layout 本身是 MuiPaper —— 取消卡片框与外边距 */
+.layout.MuiPaper-root,
+.layout.MuiPaper-root:hover {
+  margin: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  background-color: var(--milk-2) !important;
+}
+
+/* 消除 Windows 下 .the-content { top: 5px } 造成的顶部露缝 */
+.layout .layout-content__right .the-content {
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+/* 自绘标题栏（关闭系统标题栏时） */
+.layout .the_titlebar {
+  background: var(--choc-700) !important;
+  border-bottom: 4px solid var(--choc-900) !important;
+  padding: 0 8px !important;
+  align-items: center !important;
+}
+.layout .the_titlebar .MuiIconButton-root {
+  width: 28px !important;
+  height: 28px !important;
+}
+.layout .the_titlebar .MuiSvgIcon-root { color: var(--toffee-2) !important; }
+.layout .the_titlebar .MuiIconButton-root:hover {
+  background: var(--toffee) !important;
+  box-shadow: inset 0 0 0 2px var(--choc-900) !important;
+}
+.layout .the_titlebar .MuiIconButton-root:hover .MuiSvgIcon-root { color: var(--choc-900) !important; }
+.windows.layout .the_titlebar .MuiIconButton-root:last-child:hover {
+  background: var(--danger) !important;
+}
+.windows.layout .the_titlebar .MuiIconButton-root:last-child:hover .MuiSvgIcon-root {
+  color: var(--milk) !important;
+}
+
+/* 棋盘抖动底纹：用 background-attachment: fixed 锁齐格子原点，跨区块零错缝 */
+.layout-content__right,
+.base-container,
+.base-container > section {
+  background-color: var(--milk-2) !important;
+  background-image: conic-gradient(#f0dbb8 25%, transparent 0 50%, #f0dbb8 0 75%, transparent 0) !important;
+  background-size: 8px 8px !important;
+  background-attachment: fixed !important;
+}
+.base-page { background: transparent !important; }
+
+/* 页面顶部标题栏：与侧栏右边框等粗 4px 黑巧线无缝交接 */
+.base-page > header {
+  background: var(--milk) !important;
+  border-bottom: 4px solid var(--choc-900) !important;
+  box-shadow: inset 0 -4px 0 0 var(--toffee-2), inset 0 3px 0 0 rgba(255, 255, 255, .6) !important;
+  z-index: 3;
+}
+.base-page > header > .MuiTypography-root {
+  font-size: 20px !important;
+  text-shadow: 2px 2px 0 var(--toffee-2);
+}
+
+/* ===================================================================
+   3. 侧边栏（牛奶巧克力）
+   =================================================================== */
+.layout-content__left {
+  --px-border:
+    0 -3px 0 0 var(--toffee-2), 0 3px 0 0 var(--toffee-2),
+    -3px 0 0 0 var(--toffee-2), 3px 0 0 0 var(--toffee-2);
+  background-color: var(--choc-700) !important;
+  background-image: conic-gradient(#422618 25%, transparent 0 50%, #422618 0 75%, transparent 0) !important;
+  background-size: 8px 8px !important;
+  background-attachment: fixed !important;
+  border-right: 4px solid var(--choc-900) !important;
+}
+.layout.layout--nav-collapsed .layout-content__left {
+  border-right: 4px solid var(--choc-900) !important;
+}
+.layout-content__left .the-logo,
+.layout-content__left .the-menu,
+.layout-content__left .the-traffic { background: transparent !important; }
+
+.layout-content__left .the-logo {
+  border-bottom: 3px dashed rgba(239, 197, 138, .28);
+  margin-bottom: 4px !important;
+}
+.layout-content__left .the-logo svg,
+.layout-content__left .the-logo img {
+  filter: brightness(0) invert(1) sepia(.3) saturate(1.4) drop-shadow(2px 2px 0 var(--caramel)) !important;
+}
+.layout-content__left .the-logo .the-newbtn,
+.layout-content__left .the-logo .the-newbtn * { filter: none !important; }
+
+.layout-content__left .MuiTypography-root,
+.layout-content__left .MuiListItemText-primary { color: var(--milk) !important; }
+.layout-content__left .MuiSvgIcon-root { color: var(--toffee-2) !important; }
+
+/* 侧栏底部实时流量区 */
+.layout-content__left .the-traffic {
+  border-top: 3px dashed rgba(239, 197, 138, .35);
+  padding-top: 6px;
+}
+.layout-content__left .the-traffic * { color: var(--toffee-2) !important; }
+
+/* 侧栏导航项 */
+.layout-content__left .MuiListItemButton-root {
+  background: transparent !important;
+  margin: 3px 12px !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  transition: none !important;
+}
+.layout.layout--nav-collapsed .layout-content__left .MuiListItemButton-root {
+  margin: 6px auto !important;
+  padding: 0 !important;
+}
+.layout-content__left .MuiListItemButton-root:hover {
+  background: rgba(215, 154, 82, .24) !important;
+  box-shadow: var(--px-border) !important;
+}
+.layout-content__left .MuiListItemButton-root.Mui-selected,
+.layout-content__left .MuiListItemButton-root.Mui-selected:hover {
+  background: var(--toffee) !important;
+  box-shadow: var(--px-border-thin), 0 7px 0 0 #1c0f09, var(--px-bevel-sm) !important;
+}
+.layout-content__left .MuiListItemButton-root.Mui-selected .MuiTypography-root,
+.layout-content__left .MuiListItemButton-root.Mui-selected .MuiListItemText-primary,
+.layout-content__left .MuiListItemButton-root.Mui-selected .MuiSvgIcon-root {
+  color: var(--choc-900) !important;
+}
+
+/* ===================================================================
+   4. 卡片 / 面板（精确限定顶层页面卡片，避免误伤嵌套 Grid）
+   =================================================================== */
+.MuiPaper-root, .MuiCard-root, .MuiAccordion-root {
+  background-color: var(--milk) !important;
+  background-image: none !important;
+  color: var(--choc-900) !important;
+  box-shadow: var(--px-border), var(--px-lip), var(--px-bevel) !important;
+}
+
+/* 首页 / 设置页 / 解锁检测页 的顶层卡片 */
+.base-content > .MuiGrid-container > .MuiGrid-root > * {
+  background-color: var(--milk) !important;
+  background-image: none !important;
+  box-shadow: var(--px-border), var(--px-lip), var(--px-bevel) !important;
+  margin: 4px 4px 16px !important;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+/* 单卡占满格子的行（如首页卡片 / 解锁页卡片）扣除上下 margin，保持同排等高又不顶到下一行 */
+.base-content > .MuiGrid-container > .MuiGrid-root > :only-child {
+  height: calc(100% - 20px) !important;
+}
+
+/* 首页 EnhancedCard 标题栏：拿铁底 + 4px 黑巧分隔线 + 太妃高光边 */
+.base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child) {
+  background: var(--milk-2) !important;
+  border-bottom: 4px solid var(--choc-900) !important;
+  box-shadow: inset 0 -3px 0 0 var(--toffee-2), inset 4px 4px 0 0 rgba(255, 255, 255, .5) !important;
+  min-height: 52px;
+}
+.base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child) .MuiTypography-h6 {
+  font-size: 16px !important;
+  text-shadow: 2px 2px 0 var(--toffee-2);
+}
+/* 首页卡片左上角图标徽章 */
+.base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child)
+  > .MuiBox-root:first-child > .MuiBox-root:first-child {
+  width: 32px !important;
+  height: 32px !important;
+  margin-left: 2px;
+  background: var(--toffee) !important;
+  box-shadow: var(--px-border-2), inset 3px 3px 0 0 rgba(255, 255, 255, .45), inset -3px -3px 0 0 rgba(75, 44, 27, .22) !important;
+}
+.base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child)
+  > .MuiBox-root:first-child > .MuiBox-root:first-child .MuiSvgIcon-root {
+  color: var(--choc-900) !important;
+}
+
+/* 首页「流量统计」内嵌小卡片与图表框：轻量细描边，避免厚框叠厚框 */
+.base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root {
+  background: var(--milk-0) !important;
+  border: none !important;
+  box-shadow: var(--px-border-2), var(--px-groove) !important;
+  margin: 3px !important;
+}
+.base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root > .MuiGrid-root:first-child {
+  width: 30px !important;
+  height: 30px !important;
+  background: var(--toffee-2) !important;
+  box-shadow: 0 0 0 2px var(--choc-900), inset 2px 2px 0 0 rgba(255, 255, 255, .5) !important;
+}
+.base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root > .MuiGrid-root:first-child .MuiSvgIcon-root {
+  color: var(--choc-900) !important;
+}
+
+/* 首页「当前节点」卡片：顶部活跃节点信息条 + 自定义下拉框 (PersistentSelect) */
+.base-content > .MuiGrid-container .MuiBox-root:has(+ .MuiBox-root [role="combobox"]) {
+  background: var(--milk-2) !important;
+  border: 3px dashed rgba(75, 44, 27, .32) !important;
+  box-shadow: var(--px-groove) !important;
+}
+.MuiBox-root:has(> [role="combobox"]) {
+  background: var(--milk-0) !important;
+  box-shadow: var(--px-groove) !important;
+}
+.MuiBox-root:has(> [role="combobox"]) > fieldset {
+  border: 3px solid var(--choc-700) !important;
+}
+.MuiBox-root:has(> [role="combobox"]):hover > fieldset,
+.MuiBox-root:has(> [role="combobox"]):focus-within > fieldset {
+  border: 3px solid var(--caramel) !important;
+}
+.MuiBox-root:has(> [role="combobox"]) > fieldset > legend {
+  color: var(--choc-500) !important;
+  background: var(--milk) !important;
+  padding: 0 4px !important;
+}
+
+/* ===================================================================
+   5. 首页「网络设置 / 代理模式」：标签按钮 → 连接柱 → 说明框 → 开关托盘
+   =================================================================== */
+/* 统一两个卡片中标签栏与说明框的间距，让连接柱严格对齐 */
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) {
+  padding: 2px 0 0 !important;
+  gap: 10px !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+/* 未选中标签：立起的奶油按键 */
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root {
+  background: var(--milk-2) !important;
+  color: var(--choc-900) !important;
+  box-shadow: var(--px-border-thin), 0 6px 0 0 var(--choc-500), var(--px-bevel-sm) !important;
+  margin: 3px 3px 8px !important;
+  transform: none !important;
+  transition: none !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root:hover {
+  background: var(--toffee-2) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: var(--px-border-thin), 0 8px 0 0 var(--choc-500), var(--px-bevel-sm) !important;
+}
+/* 选中标签：按下的太妃糖实体按键 */
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2,
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2:hover {
+  background: var(--toffee) !important;
+  transform: translateY(4px) !important;
+  box-shadow:
+    var(--px-border-thin),
+    0 2px 0 0 var(--choc-500),
+    inset 3px 3px 0 0 rgba(75, 44, 27, .28),
+    inset -3px -3px 0 0 rgba(255, 255, 255, .32) !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root .MuiTypography-root,
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root .MuiSvgIcon-root {
+  color: var(--choc-900) !important;
+}
+
+/* 连接柱：选中标签底部 → 说明框顶边（替换掉突兀的蓝色细线） */
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2::after {
+  width: 4px !important;
+  height: 13px !important;
+  bottom: -15px !important;
+  background: var(--choc-900) !important;
+}
+
+/* 开启指示灯：清晰像素抹茶灯（选中/未选中都醒目） */
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root > .MuiBox-root {
+  width: 7px !important;
+  height: 7px !important;
+  top: 6px !important;
+  right: 6px !important;
+  background: var(--matcha) !important;
+  box-shadow: 0 0 0 2px var(--choc-900), inset 2px 2px 0 0 rgba(255, 255, 255, .55) !important;
+}
+
+/* 说明框：像素对话提示框（去掉默认蓝色 1px 细边框） */
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root > .MuiTypography-caption {
+  background: var(--milk-0) !important;
+  color: var(--choc-700) !important;
+  border: none !important;
+  box-shadow: var(--px-border-thin), var(--px-groove) !important;
+  padding: 7px 10px !important;
+  font-size: 12px !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root > .MuiTypography-caption .MuiSvgIcon-root {
+  color: var(--caramel) !important;
+  opacity: 1 !important;
+}
+
+/* 开关托盘：暖色凹槽底板（替换默认灰套浅绿双层底） */
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root {
+  background: var(--milk-2) !important;
+  border: 3px dashed rgba(75, 44, 27, .32) !important;
+  box-shadow: var(--px-groove) !important;
+  margin-top: 4px !important;
+  padding: 6px 8px !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root .MuiBox-root {
+  background: transparent !important;
+}
+/* 播放/暂停状态图标：柔和抹茶绿 & 暖可可灰 */
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root [data-testid="PlayCircleOutlineRoundedIcon"] {
+  color: var(--matcha) !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root [data-testid="PauseCircleOutlineRoundedIcon"] {
+  color: var(--choc-500) !important;
+  opacity: .55;
+}
+
+/* ===================================================================
+   6. 像素机械拨杆开关（全站 MuiSwitch）
+   =================================================================== */
+.MuiSwitch-root {
+  width: 54px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  margin: 0 4px !important;
+  overflow: visible !important;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.MuiSwitch-track {
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 100% !important;
+  position: relative;
+  opacity: 1 !important;
+  background-color: var(--milk-3) !important;
+  border: 3px solid var(--choc-900) !important;
+  box-shadow: inset 3px 3px 0 0 rgba(75, 44, 27, .24), 0 3px 0 0 var(--choc-500) !important;
+  transition: background-color .12s steps(2) !important;
+}
+/* 轨道像素刻度：左 "I"（开），右空心方块 "O"（关） */
+.MuiSwitch-track::before,
+.MuiSwitch-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.MuiSwitch-track::before {
+  left: 9px;
+  width: 3px;
+  height: 10px;
+  background: var(--choc-900);
+  opacity: 0;
+}
+.MuiSwitch-track::after {
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border: 2px solid var(--choc-500);
+  opacity: 1;
+}
+.MuiSwitch-switchBase {
+  padding: 0 !important;
+  margin: 0 !important;
+  top: 6px !important;
+  left: 6px !important;
+  color: transparent !important;
+  background: transparent !important;
+  transition: transform .12s steps(3) !important;
+}
+.MuiSwitch-switchBase:hover { background: transparent !important; }
+
+/* 像素拨块（含立体倒角与中心两条防滑握纹） */
+.MuiSwitch-thumb {
+  box-sizing: border-box;
+  width: 16px !important;
+  height: 16px !important;
+  border: none !important;
+  background-color: var(--milk) !important;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0 5px,
+    rgba(75, 44, 27, .35) 5px 7px,
+    transparent 7px 9px,
+    rgba(75, 44, 27, .35) 9px 11px,
+    transparent 11px
+  ) !important;
+  background-size: 16px 8px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  box-shadow:
+    0 0 0 3px var(--choc-900),
+    inset 3px 3px 0 0 #ffffff,
+    inset -3px -3px 0 0 var(--milk-3) !important;
+}
+.MuiSwitch-root:hover .MuiSwitch-thumb {
+  background-color: var(--milk-0) !important;
+}
+
+/* 开启态 */
+.MuiSwitch-switchBase.Mui-checked { transform: translateX(26px) !important; }
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: var(--toffee) !important;
+  box-shadow: inset 3px 3px 0 0 var(--caramel), 0 3px 0 0 var(--choc-500) !important;
+}
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track::before { opacity: 1; }
+.MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track::after { opacity: 0; }
+.MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb {
+  background-color: var(--milk-0) !important;
+  box-shadow:
+    0 0 0 3px var(--choc-900),
+    inset 3px 3px 0 0 #ffffff,
+    inset -3px -3px 0 0 var(--toffee-2) !important;
+}
+
+/* 禁用 / 键盘聚焦 */
+.MuiSwitch-switchBase.Mui-disabled + .MuiSwitch-track { opacity: .45 !important; }
+.MuiSwitch-switchBase.Mui-disabled .MuiSwitch-thumb { background-color: var(--milk-3) !important; }
+.MuiSwitch-switchBase.Mui-focusVisible .MuiSwitch-thumb { background-color: var(--toffee-2) !important; border: none !important; }
+
+/* 小号开关 */
+.MuiSwitch-sizeSmall { width: 42px !important; height: 22px !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-switchBase { top: 5px !important; left: 5px !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-thumb { width: 12px !important; height: 12px !important; background-image: none !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked { transform: translateX(20px) !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-track::before { left: 7px; height: 7px; }
+.MuiSwitch-sizeSmall .MuiSwitch-track::after { right: 6px; width: 4px; height: 4px; }
+
+.MuiCheckbox-root, .MuiRadio-root { color: var(--choc-700) !important; background: transparent !important; }
+.MuiCheckbox-root.Mui-checked, .MuiRadio-root.Mui-checked { color: var(--caramel) !important; }
+
+/* ===================================================================
+   7. 按钮 & 分段按钮组 & 图标按钮
+   =================================================================== */
+.MuiButton-root, .MuiToggleButton-root, .MuiFab-root {
+  color: var(--choc-900) !important;
+  background-color: var(--milk-2) !important;
+  border: none !important;
+  box-shadow: var(--px-border-thin), 0 6px 0 0 var(--choc-500), var(--px-bevel-sm) !important;
+  margin: 3px 3px 8px !important;
+  transition: none !important;
+}
+.MuiButton-root:hover, .MuiToggleButton-root:hover, .MuiFab-root:hover {
+  background-color: var(--toffee-2) !important;
+}
+.MuiButton-root:active, .MuiToggleButton-root:active, .MuiFab-root:active {
+  transform: translateY(3px);
+  box-shadow: var(--px-border-thin), 0 2px 0 0 var(--choc-500), inset 3px 3px 0 0 rgba(75, 44, 27, .26) !important;
+}
+.MuiButton-contained, .MuiButton-containedPrimary,
+.MuiToggleButton-root.Mui-selected { background-color: var(--toffee) !important; }
+.MuiButton-containedError, .MuiButton-colorError {
+  background-color: var(--danger) !important;
+  color: var(--milk) !important;
+}
+.MuiButton-containedError .MuiSvgIcon-root { color: var(--milk) !important; }
+.MuiButton-root.Mui-disabled { opacity: .48; }
+
+.MuiButton-text:not(.MuiButtonGroup-grouped) {
+  background: transparent !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  text-decoration: underline dashed 2px;
+  text-underline-offset: 4px;
+}
+.MuiButton-text:not(.MuiButtonGroup-grouped):hover { background: var(--toffee-2) !important; }
+
+/* 一体式分段按钮组（浅色/深色/系统、规则/全局/直连、DNS、堆栈、连接状态、设置顶栏图标组） */
+.MuiButtonGroup-root {
+  box-shadow: var(--px-border-thin), 0 5px 0 0 var(--choc-500) !important;
+  background: var(--milk-2) !important;
+  margin: 3px 3px 8px !important;
+  gap: 0 !important;
+}
+.MuiButtonGroup-root .MuiButtonGroup-grouped,
+.MuiButtonGroup-root .MuiButton-root,
+.MuiButtonGroup-root .MuiIconButton-root {
+  margin: 0 !important;
+  min-width: 0;
+  background: transparent !important;
+  box-shadow: inset 3px 3px 0 0 rgba(255, 255, 255, .45) !important;
+  border: none !important;
+  border-right: 3px solid var(--choc-900) !important;
+  transform: none !important;
+}
+.MuiButtonGroup-root > :last-child { border-right: none !important; }
+.MuiButtonGroup-root .MuiButton-root:hover,
+.MuiButtonGroup-root .MuiIconButton-root:hover {
+  background: var(--toffee-2) !important;
+  box-shadow: inset 3px 3px 0 0 rgba(255, 255, 255, .45) !important;
+}
+.MuiButtonGroup-root .MuiButton-contained,
+.MuiButtonGroup-root .MuiButton-contained:hover {
+  background: var(--toffee) !important;
+  box-shadow: inset 3px 3px 0 0 rgba(75, 44, 27, .3) !important;
+}
+
+/* 普通小图标按钮：扁平轻量，悬停才浮现像素内框 */
+.MuiIconButton-root {
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  margin: 0 !important;
+  transition: none !important;
+}
+.MuiIconButton-root:hover {
+  background: var(--toffee-2) !important;
+  box-shadow: inset 0 0 0 3px var(--choc-700) !important;
+}
+.MuiIconButton-root:active { background: var(--toffee) !important; }
+.MuiIconButton-root .MuiSvgIcon-root { color: var(--choc-700) !important; }
+.MuiTouchRipple-root { display: none !important; }
+
+/* ===================================================================
+   8. 弹窗 / 菜单 / 提示气泡 / 右下角通知
+   =================================================================== */
+.MuiDialog-root .MuiDialog-paper,
+.MuiPopover-root .MuiPaper-root,
+.MuiPopper-root .MuiPaper-root,
+.MuiMenu-paper.MuiPaper-root,
+.MuiAutocomplete-popper .MuiPaper-root {
+  background-color: var(--milk) !important;
+  box-shadow: var(--px-border), 8px 8px 0 4px rgba(42, 23, 14, .45) !important;
+}
+.MuiBackdrop-root:not(.MuiBackdrop-invisible) { background-color: rgba(42, 23, 14, .55) !important; }
+.MuiDialogTitle-root {
+  font-size: 16px !important;
+  background: var(--milk-2);
+  border-bottom: 4px solid var(--choc-900);
+  box-shadow: inset 0 -3px 0 0 var(--toffee-2) !important;
+  text-shadow: 2px 2px 0 var(--toffee-2);
+  margin-bottom: 8px !important;
+}
+.MuiDialogActions-root {
+  border-top: 3px dashed rgba(75, 44, 27, .35);
+  padding: 10px 16px !important;
+}
+.MuiMenuItem-root { transition: none !important; }
+.MuiMenuItem-root:hover { background: var(--toffee-2) !important; }
+.MuiMenuItem-root.Mui-selected,
+.MuiMenuItem-root.Mui-selected:hover { background: var(--toffee) !important; }
+
+.MuiTooltip-tooltip {
+  background: var(--choc-900) !important;
+  color: var(--milk) !important;
+  font-size: 12px !important;
+  box-shadow: 0 -2px 0 0 var(--toffee), 0 2px 0 0 var(--toffee), -2px 0 0 0 var(--toffee), 2px 0 0 0 var(--toffee) !important;
+}
+.MuiTooltip-arrow { color: var(--choc-900) !important; }
+
+.MuiSnackbarContent-root, .MuiAlert-root {
+  background: var(--milk) !important;
+  color: var(--choc-900) !important;
+  box-shadow: var(--px-border), 6px 6px 0 2px rgba(42, 23, 14, .4) !important;
+}
+.MuiAlert-standardError, .MuiAlert-filledError { background: #f3d2c4 !important; }
+.MuiAlert-standardSuccess, .MuiAlert-filledSuccess { background: #e6ecd0 !important; }
+.MuiAlert-standardWarning, .MuiAlert-filledWarning { background: #f8e3b8 !important; }
+.MuiAlert-icon .MuiSvgIcon-root { color: var(--choc-700) !important; }
+
+/* ===================================================================
+   9. 特定页面适配：设置列表 / 代理节点 / 订阅卡片 / 连接·规则·日志
+   =================================================================== */
+
+/* 9.1 设置页列表（只针对 MuiList-root 内，不误伤代理页卡片） */
+.MuiList-root { background: transparent !important; }
+.MuiListSubheader-root {
+  font-size: 16px !important;
+  color: var(--choc-900) !important;
+  background: var(--milk-2) !important;
+  border-bottom: 3px solid var(--choc-900) !important;
+  box-shadow: inset 0 -3px 0 0 var(--toffee-2) !important;
+  text-shadow: 2px 2px 0 var(--toffee-2);
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 4px !important;
+}
+.base-container .MuiList-root .MuiListItem-root,
+.base-container .MuiList-root .MuiListItemButton-root {
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: 2px dashed rgba(75, 44, 27, .22) !important;
+  transition: none !important;
+}
+.base-container .MuiList-root .MuiListItem-root > .MuiListItemButton-root { border-bottom: none !important; }
+.base-container .MuiList-root > .MuiListItem-root:last-child { border-bottom: none !important; }
+.base-container .MuiList-root .MuiListItem-root:hover,
+.base-container .MuiList-root .MuiListItemButton-root:hover {
+  background: rgba(239, 197, 138, .42) !important;
+}
+.base-container .MuiList-root .MuiListItemButton-root.Mui-selected {
+  background: var(--toffee-2) !important;
+  box-shadow: inset 4px 0 0 0 var(--caramel) !important;
+}
+
+/* 9.2 代理页（.base-container.no-padding 内的分组栏 & 节点卡片） */
+/* 代理分组标题栏（外层为普通 div） */
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root {
+  background: var(--milk-2) !important;
+  box-shadow: var(--px-border-2), 0 4px 0 0 var(--choc-500), var(--px-bevel-sm) !important;
+  margin: 2px 2px 4px !important;
+  transition: none !important;
+}
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root:hover {
+  background: var(--toffee-2) !important;
+}
+/* 代理节点卡片（单列 ListItem & 多列 Grid 迷你卡） */
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root {
+  background: var(--milk) !important;
+  border: 2px solid var(--choc-700) !important;
+  box-shadow: inset 2px 2px 0 0 rgba(255, 255, 255, .6), 0 3px 0 0 rgba(75, 44, 27, .35) !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  transition: none !important;
+}
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root:hover {
+  background: var(--milk-0) !important;
+  border-color: var(--caramel) !important;
+}
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root.Mui-selected {
+  background: var(--toffee-2) !important;
+  border: 2px solid var(--choc-900) !important;
+  border-left: 6px solid var(--caramel) !important;
+  box-shadow: inset 2px 2px 0 0 rgba(255, 255, 255, .45), 0 3px 0 0 var(--choc-500) !important;
+}
+
+/* 9.3 订阅页（ProfileBox 卡片 + 底部全局扩展配置/脚本卡片） */
+.base-container .MuiBox-root:has(> .MuiBox-root > .MuiBox-root[aria-selected]) {
+  overflow: visible !important;
+  padding: 6px !important;
+}
+.base-container .MuiBox-root[aria-selected] {
+  border: none !important;
+  margin: 3px 3px 7px !important;
+  width: auto !important;
+}
+.base-container .MuiBox-root[aria-selected="false"] {
+  background: var(--milk) !important;
+  box-shadow: var(--px-border-thin), 0 5px 0 0 var(--choc-500), var(--px-bevel-sm) !important;
+}
+.base-container .MuiBox-root[aria-selected="false"]:hover {
+  background: var(--milk-0) !important;
+}
+.base-container .MuiBox-root[aria-selected="true"] {
+  background: #fde9c5 !important;
+  border-left: 6px solid var(--caramel) !important;
+  box-shadow: var(--px-border-thin), 0 5px 0 0 var(--choc-700), var(--px-bevel-sm) !important;
+}
+.base-container .MuiBox-root[aria-selected="true"] h2 { color: var(--choc-900) !important; }
+/* 底部 Merge / Script 卡片 */
+.base-content > .MuiBox-root > .MuiBox-root > .MuiGrid-container > .MuiGrid-root > .MuiBox-root {
+  background: var(--milk) !important;
+  box-shadow: var(--px-border-thin), 0 5px 0 0 var(--choc-500), var(--px-bevel-sm) !important;
+  margin: 3px 3px 8px !important;
+}
+.base-content > .MuiBox-root > .MuiBox-root > .MuiGrid-container > .MuiGrid-root > .MuiBox-root:hover {
+  background: var(--milk-0) !important;
+}
+
+/* 9.4 连接 / 日志 / 规则页：吸顶工具栏底板 & 列表行底色（限定含顶栏搜索框页面，不误伤代理页） */
+.base-container.no-padding .base-content > .MuiBox-root:first-child:has(.MuiOutlinedInput-root) {
+  background: var(--milk-2) !important;
+  border-bottom: 3px dashed rgba(75, 44, 27, .38) !important;
+  margin: 0 !important;
+  padding: 6px 12px 8px !important;
+  height: auto !important;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+/* 列表行在棋盘底纹上加奶油底板，文字清晰不刺眼 */
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > div {
+  background: rgba(255, 243, 223, .92) !important;
+  border-bottom: 2px dashed rgba(75, 44, 27, .24) !important;
+}
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > div {
+  background: rgba(255, 250, 240, .92) !important;
+}
+/* 搜索框右侧 Aa / ab / .* 切换按钮激活态 */
+.MuiInputBase-root .MuiSvgIcon-root[aria-label="active"] {
+  background: var(--toffee) !important;
+  color: var(--choc-900) !important;
+  box-shadow: 0 0 0 2px var(--choc-900) !important;
+}
+
+/* ===================================================================
+   10. 输入框 / 选择器
+   =================================================================== */
+.MuiOutlinedInput-root {
+  background: var(--milk-0) !important;
+  color: var(--choc-900) !important;
+  box-shadow: var(--px-groove) !important;
+}
+.MuiOutlinedInput-notchedOutline { border: 3px solid var(--choc-700) !important; }
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--caramel) !important;
+  border-width: 3px !important;
+}
+.MuiInputLabel-root, .MuiInputLabel-root.Mui-focused { color: var(--choc-500) !important; }
+.MuiInputBase-input::placeholder { color: var(--choc-500); opacity: .65; }
+.MuiFilledInput-root, .MuiInput-root { background: var(--milk-0) !important; }
+.MuiInput-underline:before, .MuiInput-underline:after { border-bottom: 3px solid var(--choc-900) !important; }
+.MuiSelect-icon { color: var(--choc-700) !important; }
+
+/* ===================================================================
+   11. 标签 / 进度条 / 分割线 / 表格 / Tabs
+   =================================================================== */
+.MuiChip-root {
+  background: var(--toffee-2) !important;
+  color: var(--choc-900) !important;
+  border: none !important;
+  box-shadow: var(--px-border-2) !important;
+  margin: 2px !important;
+}
+.MuiChip-colorSuccess { background: #dce8b8 !important; }
+.MuiChip-colorError { background: #f3cfc0 !important; }
+.MuiChip-outlined { background: var(--milk-0) !important; }
+.MuiChip-root .MuiChip-icon,
+.MuiChip-root .MuiChip-deleteIcon { color: var(--choc-700) !important; }
+
+.MuiLinearProgress-root {
+  height: 12px !important;
+  background: var(--milk-3) !important;
+  box-shadow: 0 0 0 3px var(--choc-900) !important;
+}
+.MuiLinearProgress-bar {
+  background-color: var(--toffee) !important;
+  background-image: repeating-linear-gradient(90deg, transparent 0 6px, rgba(42, 23, 14, .24) 6px 8px) !important;
+}
+.MuiCircularProgress-root { color: var(--caramel) !important; }
+.MuiDivider-root {
+  border-color: rgba(75, 44, 27, .42) !important;
+  border-bottom-width: 3px !important;
+  border-style: dashed !important;
+}
+.MuiTabs-indicator { background-color: var(--caramel) !important; height: 4px !important; }
+.MuiTab-root { color: var(--choc-700) !important; }
+.MuiTab-root.Mui-selected { color: var(--choc-900) !important; background: var(--toffee-2) !important; }
+
+.MuiTableCell-root {
+  border-bottom: 2px dashed rgba(75, 44, 27, .3) !important;
+  color: var(--choc-900) !important;
+}
+.MuiTableHead-root .MuiTableCell-root,
+.MuiDataGrid-columnHeaders { background: var(--toffee-2) !important; }
+.MuiDataGrid-root { border: none !important; background: var(--milk) !important; }
+
+/* ===================================================================
+   12. 像素滚动条
+   =================================================================== */
+::-webkit-scrollbar {
+  width: 14px !important;
+  height: 14px !important;
+  background: var(--milk-3) !important;
+}
+::-webkit-scrollbar-track {
+  background: var(--milk-3) !important;
+  border-left: 3px solid var(--choc-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--choc-500) !important;
+  border: 3px solid var(--choc-900);
+  border-radius: 0 !important;
+  box-shadow: inset 3px 3px 0 0 var(--toffee) !important;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--caramel) !important; }
+::-webkit-scrollbar-corner { background: var(--milk-3) !important; }

@@ -1,0 +1,17 @@
+{
+  "id": "soda-berry-pixel",
+  "name": "BerryBoy 98",
+  "badge": "◆ 1-UP · 18G",
+  "version": "1.0.0",
+  "description": "二手店淘来的蓝粉卡带机。",
+  "tags": "<+ 掌机像素 / 蓝粉按键 / 附像素字体 +>",
+  "menuColor": "Magenta",
+  "badgeColor": "Cyan",
+  "accentColor": "#ea5b8e",
+  "order": 20,
+  "test": false,
+  "fonts": [
+    { "family": "SodaPixel", "font": "zlabs-pixel-12px" },
+    { "family": "SodaPixelTitle", "font": "poxiao-pixel" }
+  ]
+}

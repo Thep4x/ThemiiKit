@@ -1,0 +1,13 @@
+{
+  "id": "poxiao-pixel",
+  "name": "破晓像素 PoxiaoPixel",
+  "file": "FZG_CN.ttf",
+  "license": "LICENSE-OFL.txt",
+  "licenseType": "OFL-1.1",
+  "source": "https://forge.poxiao-labs.work/Fonts/fzg",
+  "localNames": [
+    "PoxiaoPixel Regular",
+    "PoxiaoPixel-Regular",
+    "PoxiaoPixel"
+  ]
+}

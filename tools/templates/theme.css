@@ -1,0 +1,88 @@
+/* =====================================================================
+   {{THEME_NAME}}  ·  Theme for Clash Verge Rev   [{{THEME_ID}}]
+   ---------------------------------------------------------------------
+   正文字体：{{BODY_FONT_NAME}}   → 别名 "{{BODY_FAMILY}}"
+   标题字体：{{TITLE_FONT_NAME}}  → 别名 "{{TITLE_FAMILY}}"
+   · 不要在本文件写 @font-face，字体在 theme.json 的 fonts 里声明，由脚本生成。
+   · 不要写任何本机绝对路径（validate / pack 会拦截）。
+   · 常用选择器速查见 .agents/skills/clash-theme-authoring/references/selectors.md
+   ===================================================================== */
+
+@keyframes themiikit-ready { from { opacity: 1; } to { opacity: 1; } }
+
+:root,
+[data-css-injection-root] {
+  /* ---------- 调色板（改这里即可换色） ---------- */
+  --c-ink:      #222222;   /* 主文字 / 描边 */
+  --c-ink-2:    #555555;   /* 次文字 */
+  --c-bg:       #f2f2f2;   /* 页面底 */
+  --c-surface:  #ffffff;   /* 卡片面 */
+  --c-surface-2:#e6e6e6;   /* 标题栏 / 凹槽 */
+  --c-accent:   {{ACCENT}};   /* 强调色（与 theme.json accentColor 保持一致） */
+  --c-accent-2: #cccccc;   /* 悬停 */
+  --c-danger:   #b5472f;
+
+  --body-font:  "{{BODY_FAMILY}}", "{{TITLE_FAMILY}}", "twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji", "Microsoft YaHei UI", sans-serif;
+  --title-font: "{{TITLE_FAMILY}}", "{{BODY_FAMILY}}", "twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji", "Microsoft YaHei UI", sans-serif;
+  --mono-font:  "{{BODY_FAMILY}}", "twemoji mozilla", Consolas, monospace;
+
+  /* Clash Verge 末尾会追加 * { box-shadow:none } 等规则，自定义阴影/描边一律带 !important */
+  --border: 0 0 0 2px var(--c-ink);
+
+  /* ---------- 覆盖 Clash Verge 运行时写入 :root 的变量 ---------- */
+  --background-color: var(--c-bg) !important;
+  --selection-color: var(--c-accent-2) !important;
+  --scroller-color: var(--c-ink-2) !important;
+  --scroller-hover-color: var(--c-accent) !important;
+  --divider-color: rgba(0, 0, 0, .2) !important;
+  --primary-main: var(--c-accent) !important;
+  --window-border-color: var(--c-ink) !important;
+  --scrollbar-bg: var(--c-surface-2) !important;
+  --scrollbar-thumb: var(--c-ink-2) !important;
+
+  color-scheme: light;
+}
+
+/* ===================================================================
+   1. 全局字体（排除 Monaco 编辑器与 SVG，避免光标偏移）
+   =================================================================== */
+html, body, #root {
+  font-family: var(--body-font) !important;
+  color: var(--c-ink) !important;
+  background-color: var(--c-bg) !important;
+}
+body *:not(.monaco-editor):not(.monaco-editor *):not(svg):not(svg *):not(code):not(pre):not(kbd) {
+  font-family: var(--body-font) !important;
+}
+code, pre, kbd { font-family: var(--mono-font) !important; }
+h1, h2, h3, h4, h5,
+.MuiTypography-h1, .MuiTypography-h2, .MuiTypography-h3,
+.MuiTypography-h4, .MuiTypography-h5, .MuiTypography-h6,
+.MuiDialogTitle-root, .MuiListSubheader-root,
+.base-page > header .MuiTypography-root {
+  font-family: var(--title-font) !important;
+}
+
+/* ===================================================================
+   2. 骨架：根容器 / 顶部缝隙 / 页面标题栏
+   =================================================================== */
+.layout.MuiPaper-root { margin: 0 !important; padding: 0 !important; box-shadow: none !important; background-color: var(--c-bg) !important; }
+.layout .layout-content__right .the-content { top: 0 !important; right: 0 !important; bottom: 0 !important; }
+.layout-content__right, .base-container, .base-container > section { background-color: var(--c-bg) !important; }
+.base-page > header { background: var(--c-surface) !important; border-bottom: 2px solid var(--c-ink) !important; }
+
+/* ===================================================================
+   3. 侧边栏
+   =================================================================== */
+.layout-content__left { background-color: var(--c-surface-2) !important; border-right: 2px solid var(--c-ink) !important; }
+.layout-content__left .MuiListItemButton-root.Mui-selected { background: var(--c-accent) !important; }
+
+/* ===================================================================
+   4. 卡片
+   =================================================================== */
+.MuiPaper-root, .MuiCard-root { background-color: var(--c-surface) !important; background-image: none !important; box-shadow: var(--border) !important; }
+
+/* ===================================================================
+   5+. TODO：开关 / 按钮 / 弹窗 / 代理页 / 订阅页 / 连接日志页 / 输入框 / 滚动条
+       参考 themes/choco-toffee-pixel/theme.css 的对应分区
+   =================================================================== */

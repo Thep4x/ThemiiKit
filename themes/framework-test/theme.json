@@ -1,0 +1,19 @@
+{
+    "id":  "framework-test",
+    "name":  "框架测试（勿分享）",
+    "version":  "0.1.0",
+    "description":  "仅用于验证脚本链路：单字体、模板骨架。",
+    "accentColor":  "#3a7bd5",
+    "order":  100,
+    "test":  true,
+    "fonts":  [
+                  {
+                      "family":  "FrameworkTestBody",
+                      "font":  "poxiao-pixel"
+                  },
+                  {
+                      "family":  "FrameworkTestTitle",
+                      "font":  "poxiao-pixel"
+                  }
+              ]
+}

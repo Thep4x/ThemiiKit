@@ -1,0 +1,14 @@
+{
+  "id": "mint-choc-crt",
+  "name": "MintOS 88",
+  "badge": "[CRT · 00:42]",
+  "version": "1.1.0",
+  "description": "404 NOFOUND ▓■§※¤@#?!$%",
+  "tags": ">> 暗色终端 · 薄荷黑巧 · 免装字体 <<",
+  "menuColor": "Green",
+  "badgeColor": "Yellow",
+  "accentColor": "#4ee6a8",
+  "order": 100,
+  "test": false,
+  "fonts": []
+}

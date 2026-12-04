@@ -1,0 +1,14 @@
+{
+  "id": "taro-galaxy-dark",
+  "name": "芋泥星轨 · 夜航版",
+  "badge": "☆ 23:59",
+  "version": "1.1.0",
+  "description": "绵密的芋泥带有自然的香甜，适合作为餐后甜点。",
+  "tags": "☆· 暗色星轨 · 深空护眼 · 免装字体 ·☆",
+  "menuColor": "Magenta",
+  "badgeColor": "DarkCyan",
+  "accentColor": "#a78bfa",
+  "order": 60,
+  "test": false,
+  "fonts": []
+}

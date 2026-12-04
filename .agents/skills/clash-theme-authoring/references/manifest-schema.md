@@ -1,0 +1,59 @@
+# 清单字段说明
+
+## themes/&lt;id&gt;/theme.json
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `id` | ✔ | 与文件夹同名，`^[a-z0-9][a-z0-9-]{1,47}$` |
+| `name` | ✔ | 菜单中显示的名称 |
+| `version` | ✔ | 如 `3.1.0`，改动后递增 |
+| `fonts` | ✔ | 数组，每项 `{ "family": "CSS 别名", "font": "fonts 下的 id" }`；可为空数组（只用系统字体） |
+| `description` |  | 菜单中显示的一句话道具风简介 |
+| `badge` |  | 名称旁的小点缀（英文、数字、价格、时间等，如 `[85% · 12G]`、`0℃ · Sea Salt`） |
+| `tags` |  | 菜单第三行带对应风格花边的标签栏（如 `■■ 复古像素 \| 奶油黑巧 \| 附像素字体 ■■`） |
+| `menuColor` |  | 菜单中主题名称的控制台颜色（合法 `ConsoleColor` 名，默认 `Cyan`） |
+| `badgeColor` |  | 菜单中徽标与第三行花边栏的控制台颜色（合法 `ConsoleColor` 名，默认跟随 `menuColor`） |
+| `accentColor` |  | `#RRGGBB`，提示用户在 Clash Verge 主题色中设置（Canvas 流量图无法被 CSS 改色） |
+| `order` |  | 菜单排序，小的在前，默认 1000 |
+| `test` |  | `true` = 测试主题：默认不进菜单、不进压缩包 |
+
+`fonts` 每项还可选：`weight`（默认 `100 900`）、`style`（默认 `normal`）、`display`（默认 `swap`）、`unicodeRange`。
+同一字体可以被多个别名 / 多个主题引用。
+
+示例：
+```json
+{
+  "id": "choco-toffee-pixel",
+  "name": "奶油咖啡巧克力 · 像素",
+  "version": "3.1.0",
+  "description": "黑巧描边 + 奶油卡片 + 太妃糖强调的复古像素风，浅色。",
+  "accentColor": "#b8742f",
+  "order": 10,
+  "test": false,
+  "fonts": [
+    { "family": "CocoaPixel", "font": "zlabs-pixel-12px" },
+    { "family": "CocoaPixelTitle", "font": "poxiao-pixel" }
+  ]
+}
+```
+
+## fonts/&lt;id&gt;/font.json
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `id` | ✔ | 与文件夹同名 |
+| `name` | ✔ | 显示名（提示用户安装哪个字体时使用） |
+| `file` | ✔ | 同目录下的字体文件名（.ttf/.otf/.woff/.woff2） |
+| `license` | ✔ | 同目录下的授权文件名；分发字体必须附带 |
+| `localNames` | 建议 | `local()` 匹配名：完整名(nameID 4)、PostScript 名(6)、家族名(1/16)，各语言版本都放 |
+| `licenseType` |  | 如 `OFL-1.1` |
+| `source` |  | 字体出处网址 |
+
+`tools/add-font.ps1` 会自动生成以上内容。
+
+## 生成规则（build）
+每个 fonts 条目生成一个 `@font-face`：
+- `local` 模式：`src: local(...)...`
+- `asset` 模式：`local(...)` 之后追加 `http://asset.localhost/<URL 编码绝对路径>` 与 `https://...` 两个地址
+  （Windows WebView2 使用 http，macOS/Linux 使用 https / asset 协议）。
+输出文件：`output/<theme-id>.<mode>.css`，同时复制到剪贴板。

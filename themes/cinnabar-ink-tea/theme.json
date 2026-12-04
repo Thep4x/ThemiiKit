@@ -1,0 +1,17 @@
+{
+  "id": "cinnabar-ink-tea",
+  "name": "青瓷朱砂",
+  "badge": "「壹盏 · 16文」",
+  "version": "1.0.0",
+  "description": "坐酌泠泠水，看煎瑟瑟尘。",
+  "tags": "【 新中式 · 青瓷端砚 · 附志莽行书+明朝体 】",
+  "menuColor": "DarkCyan",
+  "badgeColor": "Red",
+  "accentColor": "#c23c2c",
+  "order": 90,
+  "test": false,
+  "fonts": [
+    { "family": "PorcelainBody", "font": "huiwen-mincho" },
+    { "family": "InkCalligraphy", "font": "zhimang-xing" }
+  ]
+}

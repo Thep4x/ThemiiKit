@@ -1,0 +1,15 @@
+{
+    "id":  "lxgw-marker-gothic",
+    "name":  "霞鹜漫黑",
+    "file":  "LXGWMarkerGothic-Regular.ttf",
+    "license":  "LXGWMarkerGothic-OFL.txt",
+    "licenseType":  "OFL-1.1",
+    "source":  "https://github.com/lxgw/LxgwMarkerGothic",
+    "localNames":  [
+                       "LXGW Marker Gothic Regular",
+                       "LXGWMarkerGothic-Regular",
+                       "LXGW Marker Gothic",
+                       "霞鶩漫黑",
+                       "霞鹜漫黑"
+                   ]
+}

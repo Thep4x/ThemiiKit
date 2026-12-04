@@ -1,0 +1,19 @@
+# Generated pasteable CSS outputs (contain machine-specific local paths)
+output/
+*.asset.css
+*.local.css
+
+# Built shareable release archives
+dist/
+*.zip
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+*~
+.vscode/
+.idea/

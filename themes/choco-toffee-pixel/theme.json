@@ -1,0 +1,17 @@
+{
+  "id": "choco-toffee-pixel",
+  "name": "巧克力",
+  "badge": "[85% · 12G]",
+  "version": "3.1.0",
+  "description": "配着黑咖啡当下午茶刚刚好。",
+  "tags": "■■ 复古像素 | 奶油黑巧 | 附像素字体 ■■",
+  "menuColor": "Yellow",
+  "badgeColor": "DarkYellow",
+  "accentColor": "#b8742f",
+  "order": 10,
+  "test": false,
+  "fonts": [
+    { "family": "CocoaPixel", "font": "zlabs-pixel-12px" },
+    { "family": "CocoaPixelTitle", "font": "poxiao-pixel" }
+  ]
+}
