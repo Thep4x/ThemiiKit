@@ -554,16 +554,16 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 .MuiTooltip-tooltip { background: var(--ink) !important; color: var(--page-0) !important; font-size: 12px !important; border-radius: 3px !important; }
 .MuiTooltip-arrow { color: var(--ink) !important; }
 
-.MuiSnackbarContent-root, .MuiAlert-root {
+body .MuiSnackbarContent-root, body .MuiAlert-root {
   background: #fbf8f1 !important;
   color: var(--ink) !important;
   border: 1.5px solid var(--rule-strong) !important;
   border-radius: 4px !important;
   box-shadow: var(--pop-shadow) !important;
 }
-.MuiAlert-standardError, .MuiAlert-filledError { background: var(--wine-soft) !important; border-color: #d8adb2 !important; }
-.MuiAlert-standardSuccess, .MuiAlert-filledSuccess { background: var(--moss-soft) !important; border-color: #afcbb8 !important; }
-.MuiAlert-standardWarning, .MuiAlert-filledWarning { background: var(--warn-soft) !important; border-color: #dac896 !important; }
+body .MuiAlert-standardError, body .MuiAlert-filledError { background: var(--wine-soft) !important; border-color: #d8adb2 !important; }
+body .MuiAlert-standardSuccess, body .MuiAlert-filledSuccess { background: var(--moss-soft) !important; border-color: #afcbb8 !important; }
+body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(--warn-soft) !important; border-color: #dac896 !important; }
 .MuiAlert-icon .MuiSvgIcon-root { color: var(--ink-2) !important; }
 
 /* ===================================================================

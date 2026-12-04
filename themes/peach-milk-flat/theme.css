@@ -664,16 +664,16 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 }
 .MuiTooltip-arrow { color: var(--ink-900) !important; }
 
-.MuiSnackbarContent-root, .MuiAlert-root {
+body .MuiSnackbarContent-root, body .MuiAlert-root {
   background: #ffffff !important;
   color: var(--ink-900) !important;
   border: 1px solid var(--line-strong) !important;
   border-radius: 10px !important;
   box-shadow: 0 8px 22px rgba(43, 33, 29, .12) !important;
 }
-.MuiAlert-standardError, .MuiAlert-filledError { background: var(--danger-soft) !important; border-color: #f3c1c5 !important; }
-.MuiAlert-standardSuccess, .MuiAlert-filledSuccess { background: var(--mint-soft) !important; border-color: #bce6cf !important; }
-.MuiAlert-standardWarning, .MuiAlert-filledWarning { background: var(--warn-soft) !important; border-color: #f3dc9b !important; }
+body .MuiAlert-standardError, body .MuiAlert-filledError { background: var(--danger-soft) !important; border-color: #f3c1c5 !important; }
+body .MuiAlert-standardSuccess, body .MuiAlert-filledSuccess { background: var(--mint-soft) !important; border-color: #bce6cf !important; }
+body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(--warn-soft) !important; border-color: #f3dc9b !important; }
 .MuiAlert-icon .MuiSvgIcon-root { color: var(--ink-700) !important; }
 
 /* ===================================================================

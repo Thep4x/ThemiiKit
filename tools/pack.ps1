@@ -88,5 +88,5 @@ $size = [math]::Round((Get-Item -LiteralPath $zipPath).Length / 1MB, 2)
 Write-Host ''
 Write-Host "[完成] $(Get-RelPath $zipPath)  （$count 个文件，$size MB）" -ForegroundColor Green
 Write-Host ('  主题：' + (($picked | ForEach-Object { $_.name }) -join '、'))
-Write-Host ('  字体：' + ($fontIds -join '、'))
+Write-Host ('  字体：' + $(if ($fontIds.Count -gt 0) { $fontIds -join '、' } else { '无（系统自带字体）' }))
 exit 0

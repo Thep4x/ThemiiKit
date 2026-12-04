@@ -78,7 +78,7 @@ Clash theme/
 - **必须包含顶层 `@keyframes`（或由 `fonts` 生成 `@font-face`）**：Clash Verge Rev 的 `use-custom-theme.ts` 会在 CSS 不含 `@font-face`/`@keyframes` 等顶层规则时把整段 CSS 包进 `@scope ([data-css-injection-root])`，导致 `:root` 变量在弹窗/开关等处全部失效！因此所有 `"fonts": []` 的主题 `theme.css` 顶部都必须写 `@keyframes themiikit-ready { from { opacity: 1; } to { opacity: 1; } }` 并将变量声明在 `:root, [data-css-injection-root]`（`common.ps1` 也会自动兜底）。
 - Clash Verge 会在末尾追加 `.MuiPaper-root { border-color: var(--window-border-color) !important; }`、`.MuiDialog-paper { background-color: ... !important; }` 和 `* { outline:none!important; box-shadow:none!important }`，所以：
   - 所有描边/阴影都要 `!important`；
-  - 通用卡片边框请用 `body .MuiPaper-root`（权重 `0,2,0` 压过末尾规则）；
+  - 通用卡片边框请用 `body .MuiPaper-root`（权重 `0,1,1` 压过末尾规则 `0,1,0`；同理 `.MuiAlert-root` / `.MuiSnackbarContent-root` 也需带 `body ` 前缀）；
   - 弹窗背景请用 `.MuiDialog-root .MuiDialog-paper.MuiPaper-root` 并给不透明背景色，避免透明重影。
 - 开关（`base-switch.tsx`）开启/关闭轨道务必提供高辨识度对比（建议加 `::before`/`::after` 的 I/O 刻度）。
 - 全局字体规则要排除 `.monaco-editor`、`svg`、`code/pre/kbd`，否则编辑器光标错位。

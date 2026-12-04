@@ -156,7 +156,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\validate.ps1 -IncludeT
    - **解法**：所有 `"fonts": []` 的主题必须在 `theme.css` 顶部写一个顶层 `@keyframes`（例如 `@keyframes themiikit-ready { from { opacity: 1; } to { opacity: 1; } }`），并把变量声明在 `:root, [data-css-injection-root]` 上（`common.ps1` 也会兜底自动补一条）。
 2. **压过 Clash Verge 末尾追加的全局样式**  
    Clash Verge 会在用户 CSS 之后追加 `.MuiPaper-root { border-color: ... !important }`、`.MuiDialog-paper { background-color: ... !important }` 和 `* { outline: none !important; box-shadow: none !important }`：
-   - 卡片边框请用 `body .MuiPaper-root`（权重 `0,2,0`）+ `!important`；
+   - 卡片边框请用 `body .MuiPaper-root`（权重 `0,1,1`，高于末尾的 `0,1,0`）+ `!important`；注意通知条 `.MuiAlert-root` / `.MuiSnackbarContent-root` 自身也带 `.MuiPaper-root`，因此也需加 `body ` 前缀以免被卡片背景覆盖；
    - 弹窗背景请用 `.MuiDialog-root .MuiDialog-paper.MuiPaper-root` 并指定 **100% 不透明纯色背景**；
    - 所有自定义 `box-shadow` 都必须带 `!important` 且选择器权重不低于类选择器（`0,1,0`）。
 3. **跨深浅模式防串色（浅色软件用暗色主题 / 深色软件用浅色主题）**  
