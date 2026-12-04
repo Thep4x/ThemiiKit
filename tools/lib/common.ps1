@@ -13,10 +13,10 @@ $script:IdPattern = '^[a-z0-9][a-z0-9-]{1,47}$'
 
 # 打包前 / 校验时禁止出现在源文件中的隐私特征（本机绝对路径、已生成的 asset URL）
 $script:PrivacyPatterns = @(
-    '[A-Za-z]:\\Users\\',
-    '[A-Za-z]%3A%5C',
-    '/Users/[^/\s"]+/',
-    'asset\.localhost/[A-Za-z]'
+    '(?i)[A-Z]:[/\\]Users[/\\]',
+    '(?i)[A-Z]%3A(?:%5C|%2F)',
+    '(?i)/Users/[^/\s"]+/',
+    '(?i)asset\.localhost/[A-Z]'
 )
 
 # ---------------------------------------------------------------- 基础 IO
@@ -45,6 +45,42 @@ function Get-RelPath([string]$Path) {
         return $Path.Substring($script:KitRoot.Length).TrimStart('\', '/')
     }
     return $Path
+}
+
+# 安全解析主题 order：未填 / 空串 / 非整数一律兜底到末尾（[int]::MaxValue），确保自动补位在最后且永不崩溃
+function Get-ThemeOrder($Theme) {
+    if ($null -eq $Theme -or -not $Theme.PSObject.Properties['order'] -or $null -eq $Theme.order) { return [int]::MaxValue }
+    $raw = [string]$Theme.order
+    if ([string]::IsNullOrWhiteSpace($raw)) { return [int]::MaxValue }
+    $n = 0
+    if ([int]::TryParse($raw.Trim(), [ref]$n)) { return $n }
+    return [int]::MaxValue
+}
+
+# 自动计算下一个顺延 order（已有主题最大 order + 10，向上对齐整十；用于 new-theme.ps1）
+function Get-NextThemeOrder([switch]$IncludeTest) {
+    $max = 0
+    foreach ($t in (Get-AllThemes -IncludeTest:$IncludeTest)) {
+        $ord = Get-ThemeOrder $t
+        if ($ord -lt [int]::MaxValue -and $ord -gt $max) { $max = $ord }
+    }
+    if ($max -le 0) { return 10 }
+    return ([int]([math]::Floor($max / 10) * 10) + 10)
+}
+
+# 检查文本是否 100% 可被 Windows GBK (CP936) 控制台编码，返回不兼容字符列表
+function Find-NonGbkChars([string]$Text) {
+    if (-not $Text) { return @() }
+    $gbk = [System.Text.Encoding]::GetEncoding(936, [System.Text.EncoderExceptionFallback]::new(), [System.Text.DecoderExceptionFallback]::new())
+    $bad = New-Object System.Collections.Generic.List[string]
+    foreach ($ch in $Text.ToCharArray()) {
+        try { [void]$gbk.GetBytes([string]$ch) }
+        catch {
+            $tag = ("'{0}'(U+{1:X4})" -f $ch, [int]$ch)
+            if (-not $bad.Contains($tag)) { $bad.Add($tag) }
+        }
+    }
+    return @($bad)
 }
 
 # ---------------------------------------------------------------- 字体 / 主题清单
@@ -79,7 +115,7 @@ function Get-AllFonts {
     return $map
 }
 
-# 返回按 order、id 排序的主题列表；默认隐藏 test=true 的测试主题
+# 返回按 order、id 排序的主题列表；未填 order 自动排在末尾；默认隐藏 test=true 的测试主题
 function Get-AllThemes([switch]$IncludeTest) {
     $list = @()
     if (-not (Test-Path -LiteralPath $script:ThemesDir)) { return ,$list }
@@ -94,7 +130,7 @@ function Get-AllThemes([switch]$IncludeTest) {
         if ((Get-Prop $t 'test' $false) -and -not $IncludeTest) { continue }
         $list += $t
     }
-    $sorted = @($list | Sort-Object @{ e = { [int](Get-Prop $_ 'order' 1000) } }, @{ e = { Get-Prop $_ 'id' $_.FolderName } })
+    $sorted = @($list | Sort-Object @{ e = { Get-ThemeOrder $_ } }, @{ e = { Get-Prop $_ 'id' $_.FolderName } })
     return ,$sorted
 }
 
@@ -117,13 +153,20 @@ function ConvertTo-AssetUrl([string]$AbsPath, [string]$Scheme) {
 # Mode: asset = local() + 本机绝对路径（免装字体）；local = 仅 local()（需已安装字体，CSS 可安全分享）
 function New-FontFaceCss($Entry, $Font, [string]$Mode) {
     $srcs = @()
-    foreach ($n in @(Get-Prop $Font 'localNames' @())) { $srcs += 'local(' + (ConvertTo-CssString $n) + ')' }
+    foreach ($n in @(Get-Prop $Font 'localNames' @())) {
+        if ($n) { $srcs += 'local(' + (ConvertTo-CssString $n) + ')' }
+    }
     if ($Mode -eq 'asset') {
         $abs = (Resolve-Path -LiteralPath $Font.FilePath).ProviderPath
         $fmt = Get-FontFormat $abs
         foreach ($scheme in 'http', 'https') {
             $srcs += 'url(' + (ConvertTo-CssString (ConvertTo-AssetUrl $abs $scheme)) + ') format("' + $fmt + '")'
         }
+    }
+    # 兜底：防止 local 模式下 localNames 为空时拼出非法的 src: ;
+    if ($srcs.Count -eq 0) {
+        $fallback = Get-Prop $Font 'name' (Get-Prop $Entry 'family' 'sans-serif')
+        $srcs += 'local(' + (ConvertTo-CssString $fallback) + ')'
     }
     $lines = @('@font-face {')
     $lines += '  font-family: ' + (ConvertTo-CssString $Entry.family) + ';'
@@ -158,11 +201,12 @@ function Build-ThemeCss($Theme, $Fonts, [string]$Mode = 'asset') {
         $faces += New-FontFaceCss $entry $font $Mode
     }
     $body = (Read-TextUtf8 $Theme.CssPath).TrimStart()
+    $bodyNoComments = [regex]::Replace($body, '/\*[\s\S]*?\*/', '')
     $parts = @($header -join "`n")
     if ($faces.Count -gt 0) {
         $parts += ($faces -join "`n")
-    } elseif ($body -notmatch '(?i)@(keyframes|font-face|charset|import)') {
-        # 避开 Clash Verge Rev 在无顶层 @规则 时的 @scope 包裹，防止 :root 变量失效
+    } elseif ($bodyNoComments -notmatch '(?im)^\s*@(keyframes|font-face|charset|import)\b') {
+        # 剥离注释后再判定，避开注释里写到 @font-face 导致漏补兜底 @keyframes（防 Clash Verge @scope 包裹）
         $parts += '@keyframes themiikit-ready { from { opacity: 1; } to { opacity: 1; } }'
     }
     $parts += $body
@@ -221,39 +265,65 @@ function Find-PrivacyLeaks([string]$Text) {
     return $hits
 }
 
-# 返回问题列表（Level = ERROR / WARN）
+# 返回问题列表（Level = ERROR / WARN）；逐目录隔离异常，单个坏 JSON 不会阻断其余目录校验
 function Test-Kit([switch]$IncludeTest) {
     $issues = @()
+    $validColors = [Enum]::GetNames([ConsoleColor])
 
-    # ---- fonts
+    # ---- fonts（逐目录解析，避免单个坏 JSON 吞掉所有检查）
     $fonts = @{}
-    try { $fonts = Get-AllFonts } catch { $issues += New-Issue 'ERROR' 'fonts' $_.Exception.Message }
     foreach ($dir in @(Get-ChildItem -LiteralPath $script:FontsDir -Directory -ErrorAction SilentlyContinue)) {
-        if (-not (Test-Path -LiteralPath (Join-Path $dir.FullName 'font.json'))) {
-            $issues += New-Issue 'ERROR' "fonts/$($dir.Name)" '缺少 font.json（可用 tools\add-font.ps1 生成）'
+        $t = "fonts/$($dir.Name)"
+        $manifest = Join-Path $dir.FullName 'font.json'
+        if (-not (Test-Path -LiteralPath $manifest)) {
+            $issues += New-Issue 'ERROR' $t '缺少 font.json（可用 tools\add-font.ps1 生成）'
+            continue
         }
-    }
-    foreach ($id in $fonts.Keys) {
-        $f = $fonts[$id]; $t = "fonts/$($f.FolderName)"
-        if ($id -ne $f.FolderName) { $issues += New-Issue 'ERROR' $t "id「$id」必须与文件夹名一致" }
+        try {
+            $f = Read-JsonFile $manifest
+        } catch {
+            $issues += New-Issue 'ERROR' $t $_.Exception.Message
+            continue
+        }
+        $f | Add-Member -NotePropertyName Dir          -NotePropertyValue $dir.FullName -Force
+        $f | Add-Member -NotePropertyName FolderName   -NotePropertyValue $dir.Name -Force
+        $f | Add-Member -NotePropertyName ManifestPath -NotePropertyValue $manifest -Force
+        $file = Get-Prop $f 'file' ''
+        $f | Add-Member -NotePropertyName FilePath     -NotePropertyValue $(if ($file) { Join-Path $dir.FullName $file } else { $null }) -Force
+        $lic = Get-Prop $f 'license' ''
+        $f | Add-Member -NotePropertyName LicensePath  -NotePropertyValue $(if ($lic) { Join-Path $dir.FullName $lic } else { $null }) -Force
+        $id = Get-Prop $f 'id' ''
+        if (-not $id) { $issues += New-Issue 'ERROR' $t 'font.json 缺少字段：id'; $id = $dir.Name }
+        if ($id -ne $dir.Name) { $issues += New-Issue 'ERROR' $t "id「$id」必须与文件夹名一致" }
         if ($id -notmatch $script:IdPattern) { $issues += New-Issue 'ERROR' $t "id「$id」只能使用小写字母、数字和连字符" }
         if (-not $f.FilePath -or -not (Test-Path -LiteralPath $f.FilePath)) { $issues += New-Issue 'ERROR' $t "字体文件不存在：$(Get-Prop $f 'file' '(未填写)')" }
         elseif (-not (Get-FontFormat $f.FilePath)) { $issues += New-Issue 'ERROR' $t "不支持的字体格式：$($f.file)" }
         if (-not $f.LicensePath -or -not (Test-Path -LiteralPath $f.LicensePath)) { $issues += New-Issue 'ERROR' $t '缺少授权文件（分发字体必须附带 license）' }
-        if (@(Get-Prop $f 'localNames' @()).Count -eq 0) { $issues += New-Issue 'WARN' $t 'localNames 为空，「已安装字体」模式将无法匹配' }
+        if (@(Get-Prop $f 'localNames' @()).Count -eq 0) { $issues += New-Issue 'WARN' $t 'localNames 为空，「已安装字体」模式将无法精确匹配' }
+        $fonts[$id] = $f
     }
 
-    # ---- themes
-    $themes = @()
-    try { $themes = Get-AllThemes -IncludeTest:$IncludeTest } catch { $issues += New-Issue 'ERROR' 'themes' $_.Exception.Message }
-    foreach ($dir in @(Get-ChildItem -LiteralPath $script:ThemesDir -Directory -ErrorAction SilentlyContinue)) {
-        if (-not (Test-Path -LiteralPath (Join-Path $dir.FullName 'theme.json'))) {
-            $issues += New-Issue 'ERROR' "themes/$($dir.Name)" '缺少 theme.json'
-        }
-    }
+    # ---- themes（逐目录解析）
     $seenNames = @{}
-    foreach ($th in $themes) {
-        $t = "themes/$($th.FolderName)"
+    foreach ($dir in @(Get-ChildItem -LiteralPath $script:ThemesDir -Directory -ErrorAction SilentlyContinue)) {
+        $t = "themes/$($dir.Name)"
+        $manifest = Join-Path $dir.FullName 'theme.json'
+        if (-not (Test-Path -LiteralPath $manifest)) {
+            $issues += New-Issue 'ERROR' $t '缺少 theme.json'
+            continue
+        }
+        try {
+            $th = Read-JsonFile $manifest
+        } catch {
+            $issues += New-Issue 'ERROR' $t $_.Exception.Message
+            continue
+        }
+        $th | Add-Member -NotePropertyName Dir          -NotePropertyValue $dir.FullName -Force
+        $th | Add-Member -NotePropertyName FolderName   -NotePropertyValue $dir.Name -Force
+        $th | Add-Member -NotePropertyName ManifestPath -NotePropertyValue $manifest -Force
+        $th | Add-Member -NotePropertyName CssPath      -NotePropertyValue (Join-Path $dir.FullName 'theme.css') -Force
+        if ((Get-Prop $th 'test' $false) -and -not $IncludeTest) { continue }
+
         $id = Get-Prop $th 'id' ''
         foreach ($req in 'id', 'name', 'version', 'fonts') {
             if (-not $th.PSObject.Properties[$req] -or $null -eq $th.$req) { $issues += New-Issue 'ERROR' $t "theme.json 缺少字段：$req" }
@@ -264,6 +334,31 @@ function Test-Kit([switch]$IncludeTest) {
         if ($nm) { if ($seenNames.ContainsKey($nm)) { $issues += New-Issue 'WARN' $t "主题名称与 $($seenNames[$nm]) 重复" } else { $seenNames[$nm] = $t } }
         $accent = Get-Prop $th 'accentColor' ''
         if ($accent -and $accent -notmatch '^#[0-9a-fA-F]{6}$') { $issues += New-Issue 'WARN' $t "accentColor 应为 #RRGGBB：$accent" }
+
+        # order 合法性（允许省略；若填写则应为整数）
+        if ($th.PSObject.Properties['order'] -and $null -ne $th.order -and -not [string]::IsNullOrWhiteSpace([string]$th.order)) {
+            $tmpOrd = 0
+            if (-not [int]::TryParse(([string]$th.order).Trim(), [ref]$tmpOrd)) {
+                $issues += New-Issue 'WARN' $t "order 应为整数（当前值：$($th.order)），否则将自动排到末尾"
+            }
+        }
+        # 控制台配色名合法性
+        foreach ($cf in 'menuColor', 'badgeColor') {
+            $cv = Get-Prop $th $cf ''
+            if ($cv -and $cv -notin $validColors) {
+                $issues += New-Issue 'WARN' $t "$cf「$cv」不是合法的 ConsoleColor 名称（将回退默认色）"
+            }
+        }
+        # 终端展示字段 GBK (CP936) 兼容性检查，防止旧版 Windows 控制台乱码/豆腐块
+        foreach ($df in 'name', 'badge', 'description', 'tags') {
+            $dv = [string](Get-Prop $th $df '')
+            if ($dv) {
+                $nonGbk = Find-NonGbkChars $dv
+                if ($nonGbk.Count -gt 0) {
+                    $issues += New-Issue 'WARN' $t "$df 含非 GBK 字符（旧版 Windows 终端可能乱码）：$($nonGbk -join ', ')"
+                }
+            }
+        }
 
         $css = $null
         if (-not (Test-Path -LiteralPath $th.CssPath)) { $issues += New-Issue 'ERROR' $t '缺少 theme.css' }
@@ -280,7 +375,7 @@ function Test-Kit([switch]$IncludeTest) {
             if ($families.ContainsKey($fam)) { $issues += New-Issue 'ERROR' $t "family 别名重复：$fam" }
             $families[$fam] = $true
             if (-not $fonts.ContainsKey($fid)) { $issues += New-Issue 'ERROR' $t "引用了不存在的字体：$fid（fonts/$fid/font.json）" }
-            if ($css -and $css -notmatch [regex]::Escape('"' + $fam + '"')) { $issues += New-Issue 'WARN' $t "theme.css 中未使用 family 别名 `"$fam`"" }
+            if ($css -and $css -notmatch ('[''"]' + [regex]::Escape($fam) + '[''"]')) { $issues += New-Issue 'WARN' $t "theme.css 中未使用 family 别名 `"$fam`"" }
         }
     }
 

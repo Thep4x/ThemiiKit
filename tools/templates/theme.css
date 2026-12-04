@@ -66,7 +66,8 @@ h1, h2, h3, h4, h5,
 /* ===================================================================
    2. 骨架：根容器 / 顶部缝隙 / 页面标题栏
    =================================================================== */
-.layout.MuiPaper-root { margin: 0 !important; padding: 0 !important; box-shadow: none !important; background-color: var(--c-bg) !important; }
+.layout.MuiPaper-root,
+body .layout.MuiPaper-root { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background-color: var(--c-bg) !important; }
 .layout .layout-content__right .the-content { top: 0 !important; right: 0 !important; bottom: 0 !important; }
 .layout-content__right, .base-container, .base-container > section { background-color: var(--c-bg) !important; }
 .base-page > header { background: var(--c-surface) !important; border-bottom: 2px solid var(--c-ink) !important; }
@@ -78,9 +79,12 @@ h1, h2, h3, h4, h5,
 .layout-content__left .MuiListItemButton-root.Mui-selected { background: var(--c-accent) !important; }
 
 /* ===================================================================
-   4. 卡片
+   4. 卡片 & 100% 不透明弹窗（压过 Clash Verge 末尾追加规则）
    =================================================================== */
-.MuiPaper-root, .MuiCard-root { background-color: var(--c-surface) !important; background-image: none !important; box-shadow: var(--border) !important; }
+body .MuiPaper-root, body .MuiCard-root { background-color: var(--c-surface) !important; background-image: none !important; border: 1px solid var(--c-ink) !important; box-shadow: var(--border) !important; }
+.MuiDialog-root .MuiDialog-paper.MuiPaper-root,
+.MuiPopover-root .MuiPaper-root,
+.MuiMenu-paper.MuiPaper-root { background-color: var(--c-surface) !important; color: var(--c-ink) !important; }
 
 /* ===================================================================
    5+. TODO：开关 / 按钮 / 弹窗 / 代理页 / 订阅页 / 连接日志页 / 输入框 / 滚动条

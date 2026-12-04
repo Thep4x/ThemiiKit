@@ -15,8 +15,17 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
+try {
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+    [Console]::InputEncoding  = [System.Text.Encoding]::UTF8
+} catch {}
 . "$PSScriptRoot\lib\common.ps1"
+
+function Read-Prompt([string]$Message) {
+    $raw = Read-Host $Message
+    if ($null -eq $raw) { return $null }
+    return $raw.Trim()
+}
 
 function Exit-Kit([int]$Code) {
     if (-not $NoPause) { Write-Host ''; Read-Host '[LR] 按一下回车键关闭补给终端～' | Out-Null }
@@ -73,7 +82,8 @@ while ($true) {
             $subColor = Get-Prop $t 'badgeColor' $nameColor
             if ($subColor -notin $validColors) { $subColor = 'DarkYellow' }
 
-            Write-Host ("  [{0}] ★ {1}" -f ($i + 1), $t.name) -ForegroundColor $nameColor -NoNewline
+            $tName = Get-Prop $t 'name' $t.FolderName
+            Write-Host ("  [{0}] ★ {1}" -f ($i + 1), $tName) -ForegroundColor $nameColor -NoNewline
             if ($badge) { Write-Host "  $badge" -ForegroundColor $subColor -NoNewline }
             if ($testTag) { Write-Host $testTag -ForegroundColor DarkGray -NoNewline }
             Write-Host ''
@@ -92,8 +102,8 @@ while ($true) {
         Write-Host ''
         $quitNow = $false
         while ($true) {
-            $ans = (Read-Host '[LR] 请报出想吃的编号吧 (^·ω·^)').Trim()
-            if ($ans -match '^[Qq]$') { $quitNow = $true; break }
+            $ans = Read-Prompt '[LR] 请报出想吃的编号吧 (^·ω·^)'
+            if ($null -eq $ans -or $ans -match '^[Qq]$') { $quitNow = $true; break }
             if ($ans -match '^[Aa]$') { $selected = $themes; break }
             $n = 0
             if ([int]::TryParse($ans, [ref]$n) -and $n -ge 1 -and $n -le $themes.Count) { $selected = @($themes[$n - 1]); break }
@@ -124,7 +134,7 @@ while ($true) {
             Write-Host '  [LR] 检测到这款口味配有专属定制字体，请选择使用方式：' -ForegroundColor Magenta
             Write-Host '    [1] 免装字体（推荐～）：直接读取本补给包里的字体，不用装，记得留好文件夹别删'
             Write-Host '    [2] 让我装进系统：出炉后把 LR 列出的字体右键「安装」进电脑（装完可删本文件夹）'
-            $m = (Read-Host '[LR] 请选 1 或 2（直接回车默认 = 1）').Trim()
+            $m = Read-Prompt '[LR] 请选 1 或 2（直接回车默认 = 1）'
             $runMode = if ($m -eq '2') { 'local' } else { 'asset' }
         } elseif ($interactive) {
             $runMode = 'local'
@@ -137,6 +147,8 @@ while ($true) {
     Write-Host ''
     $results = @()
     foreach ($t in $selected) {
+        $tId   = Get-Prop $t 'id' $t.FolderName
+        $tName = Get-Prop $t 'name' $tId
         $tFonts = @(Get-Prop $t 'fonts' @())
         $missing = @()
         foreach ($e in $tFonts) {
@@ -146,17 +158,17 @@ while ($true) {
         }
         if (-not (Test-Path -LiteralPath $t.CssPath)) { $missing += (Get-RelPath $t.CssPath) }
         if ($missing.Count -gt 0) {
-            Write-Host "[LR-警报] (o·_·o) 「$($t.name)」缺少原料：" -ForegroundColor Red
+            Write-Host "[LR-警报] (o·_·o) 「$tName」缺少原料：" -ForegroundColor Red
             $missing | ForEach-Object { Write-Host "   - $_" -ForegroundColor Red }
             Write-Host '[LR] 请确认已将整个压缩包完整解压后再试哦～' -ForegroundColor Yellow
             Exit-Kit 1
         }
         $effectiveMode = if ($tFonts.Count -eq 0) { 'local' } else { $runMode }
         $css = Build-ThemeCss $t $fonts $effectiveMode
-        $out = Join-Path $script:OutputDir ("{0}.{1}.css" -f $t.id, $effectiveMode)
+        $out = Join-Path $script:OutputDir ("{0}.{1}.css" -f $tId, $effectiveMode)
         Write-TextUtf8 $out $css
         $results += [PSCustomObject]@{ Theme = $t; Css = $css; Path = $out; HasFonts = ($tFonts.Count -gt 0); Mode = $effectiveMode }
-        Write-Host "  [LR-出炉] ★ $($t.name) → $(Get-RelPath $out)" -ForegroundColor Green
+        Write-Host "  [LR-出炉] ★ $tName → $(Get-RelPath $out)" -ForegroundColor Green
     }
 
     # ------------------------------------------------------------ 传输剪贴板 & 食用指南
@@ -195,6 +207,13 @@ while ($true) {
     } else {
         Write-Host ''
         Write-Host '  [LR-出炉] 全部口味已打包存进 output 文件夹啦！打开任意 .css 全选粘贴即可享用 (*^▽^*)' -ForegroundColor Cyan
+        if ($runMode -eq 'local' -and $needsCustomFont) {
+            $allNeed = @($results | Where-Object { $_.HasFonts } | ForEach-Object { @(Get-Prop $_.Theme 'fonts' @()) } | ForEach-Object { $fonts[$_.font] } | Sort-Object id -Unique)
+            if ($allNeed.Count -gt 0) {
+                Write-Host '  [LR-贴士] 你选了「让我装进系统」，请把下面用到的字体文件右键点「安装」（装完即可删掉本文件夹）：' -ForegroundColor DarkYellow
+                $allNeed | ForEach-Object { Write-Host "     · $($_.name)   ($(Get-RelPath $_.FilePath))" -ForegroundColor DarkYellow }
+            }
+        }
     }
 
     # ------------------------------------------------------------ 命令行非交互直接退出；交互模式询问是否继续试吃
@@ -202,8 +221,8 @@ while ($true) {
 
     Write-Host ''
     Write-Host '  ----------------------------------------------------' -ForegroundColor DarkGray
-    $again = (Read-Host '  [LR] 烤炉还热乎着呢～还要再尝一款别的皮肤吗？[Y] 继续挑 / [回车] 吃饱退出').Trim()
-    if ($again -match '^[Yy1]$' -or $again -eq '要' -or $again -eq '继续') {
+    $again = Read-Prompt '  [LR] 烤炉还热乎着呢～还要再尝一款别的皮肤吗？[Y] 继续挑 / [回车] 吃饱退出'
+    if ($null -ne $again -and ($again -match '^[Yy1]$' -or $again -eq '要' -or $again -eq '继续')) {
         continue
     }
     Write-Host ''

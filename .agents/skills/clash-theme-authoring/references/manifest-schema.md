@@ -14,7 +14,7 @@
 | `menuColor` |  | 菜单中主题名称的控制台颜色（合法 `ConsoleColor` 名，默认 `Cyan`） |
 | `badgeColor` |  | 菜单中徽标与第三行花边栏的控制台颜色（合法 `ConsoleColor` 名，默认跟随 `menuColor`） |
 | `accentColor` |  | `#RRGGBB`，提示用户在 Clash Verge 主题色中设置（Canvas 流量图无法被 CSS 改色） |
-| `order` |  | 菜单排序，小的在前，默认 1000 |
+| `order` |  | 菜单排序，小的在前；不填时自动补位排在末尾（`new-theme.ps1` 会自动顺延为最大 `order + 10`） |
 | `test` |  | `true` = 测试主题：默认不进菜单、不进压缩包 |
 
 `fonts` 每项还可选：`weight`（默认 `100 900`）、`style`（默认 `normal`）、`display`（默认 `swap`）、`unicodeRange`。

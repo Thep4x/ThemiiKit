@@ -30,7 +30,7 @@
 4. 如果你的主题**只用系统字体**（`fonts: []`），请在 `theme.css` 顶部加上一行顶层 `@keyframes`（详见第 3 节「避坑指南」），否则 Clash Verge Rev 会把它包进 `@scope` 导致弹窗透明！
 
 #### 第 3 步：新建 `theme.json` 清单
-在同一目录下新建 `themes\strawberry-cake\theme.json`（UTF-8 编码），把下面模板改一改填进去：
+在同一目录下新建 `themes\strawberry-cake\theme.json`（UTF-8 编码），把下面模板改一改填进去（**`order` 可以完全不写**，不写就会自动补位排在菜单最后一位！）：
 
 ```json
 {
@@ -39,11 +39,10 @@
   "badge": "No.11 · 15G",
   "version": "1.0.0",
   "description": "刚从冷柜拿出来的草莓千层，奶油还带着微凉香气。",
-  "tags": "♥ 甜品系 · 草莓奶油 · 免装字体 ♥",
+  "tags": "★ 甜品系 · 草莓奶油 · 免装字体 ★",
   "menuColor": "Magenta",
   "badgeColor": "Red",
   "accentColor": "#e05a7a",
-  "order": 110,
   "test": false,
   "fonts": []
 }
@@ -63,7 +62,7 @@
 | `menuColor` | | 菜单里主题名的颜色（PowerShell 合法颜色名，默认 `Cyan`） |
 | `badgeColor` | | 菜单里 `badge` 和 `tags` 的颜色（默认跟随 `menuColor`） |
 | `accentColor` | | `#RRGGBB`，提示用户在 Clash Verge「设置 → 主题设置」中配合修改（用于 Canvas 流量折线图） |
-| `order` | | 菜单排序，数字越小越靠前（现有 10 款主题为 `10` ~ `100`，新主题建议从 `110` 开始） |
+| `order` | | 可选，菜单排序（数字越小越靠前）。**完全可以不填**，不填时会自动补位排在最后一位；用 `new-theme.ps1` 新建时也会自动顺延为 `最大序号 + 10` |
 | `test` | | `true` 表示试吃/测试主题：默认不出现在菜单里，也不会被 `pack.ps1` 打包出去 |
 
 > 合法的 `menuColor` / `badgeColor` 取值（Windows 控制台标准色）：  
@@ -90,13 +89,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\validate.ps1 -IncludeT
   powershell -NoProfile -ExecutionPolicy Bypass -File tools\new-theme.ps1 `
     -Id strawberry-cake -Name "草莓奶油蛋糕" -From peach-milk-flat -Accent "#e05a7a"
   ```
+- **从精简模板起步（免装系统字体，自动补位到最后一位）**：
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File tools\new-theme.ps1 `
+    -Id strawberry-cake -Name "草莓奶油蛋糕" -SystemFont -Accent "#e05a7a"
+  ```
 - **从精简模板起步（指定字体池里的字体）**：
   ```powershell
   powershell -NoProfile -ExecutionPolicy Bypass -File tools\new-theme.ps1 `
     -Id strawberry-cake -Name "草莓奶油蛋糕" `
     -BodyFont lxgw-wenkai-lite -TitleFont lxgw-wenkai-lite -Accent "#e05a7a"
   ```
-- 如果还在半成品阶段，不想先出现在菜单或分享包里，在命令末尾加 `-Test`（之后预览构建时加 `-IncludeTest`）。
+- 脚手架会自动把 `order` 顺延到最后一个（如 `110`、`120`...），无需手算；也可附加 `-Badge`、`-Description`、`-Tags`、`-MenuColor`、`-BadgeColor`、`-Order`。开发半成品阶段加 `-Test` 即可先隐藏。
 
 ---
 
