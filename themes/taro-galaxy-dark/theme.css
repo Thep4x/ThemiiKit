@@ -1,55 +1,71 @@
 /* =====================================================================
-   Taro Galaxy Dark · Cozy Starlight Dark Theme for Clash Verge Rev
+   Taro Galaxy Dark · Celestial Observatory Theme for Clash Verge Rev
    ---------------------------------------------------------------------
-   风格：暗色调银河柔光（午夜蓝紫深空 × 香芋奶紫卡片 × 星尘薄荷指示灯）
+   风格：暗色调银河观测站（午夜星野深空 × 闪烁四角星芒标题 × 圆形星轨徽章
+         × 新月/满月月相拨钮开关 × 霓虹极光进度条 × 香芋极光胶囊导航）
    适用版本：Clash Verge Rev (Tauri v2 + MUI)
-   · 顶层 @keyframes 避开 @scope 限制；全页面强制暗底浅字，即使软件处于
-     浅色模式也能完整呈现护眼暗色效果，不会出现白底白字冲突。
-   · 使用系统现代无衬线字体，免装字体，保留 twemoji 彩色国旗。
+   · 顶层 @keyframes 兼具星芒闪烁动效与避开 @scope 限制；全页面强制暗底浅字，
+     即使软件处于浅色模式也能完整呈现护眼暗色效果，不会出现白底白字冲突。
+   · 使用系统现代无衬线字体，免装字体，保留 twemoji mozilla 彩色国旗。
    · 建议在 Clash Verge「设置 → 主题设置」中将主题色改为 #a78bfa。
    ===================================================================== */
 
-@keyframes themiikit-ready { from { opacity: 1; } to { opacity: 1; } }
+@keyframes star-twinkle {
+  0%, 100% { opacity: .98; transform: translateY(-2px) scale(1); }
+  50% { opacity: .52; transform: translateY(-2px) scale(.86); }
+}
 
 :root,
 [data-css-injection-root] {
-  --moon-900:    #f1edff;                   /* 月光奶白 · 主文字（vs 卡片 > 13.5:1） */
-  --moon-700:    #c4bae4;                   /* 淡香芋紫 · 次文字 / 图标（> 8.5:1） */
-  --moon-500:    #998ec0;                   /* 星雾紫灰 · 辅助说明文字（> 5.2:1） */
-  --space-bg:    #131122;                   /* 深空午夜紫 · 页面主底 */
-  --space-nav:   #18152b;                   /* 舷窗深紫 · 侧边栏 / 标题栏 */
-  --card:        #1d1a33;                   /* 香芋暗舱 · 卡片主面 */
-  --card-hi:     #252140;                   /* 高亮暗舱 · 悬停 / 弹窗主面 */
-  --card-deep:   #151226;                   /* 深凹槽 · 输入框 / 内嵌统计卡 / 开关托盘 */
-  --line:        rgba(182, 162, 255, .16);  /* 星轨细边 */
-  --line-strong: rgba(186, 168, 255, .30);  /* 清晰框线 */
+  --moon-900:    #f3efff;                   /* 月光奶白 · 主文字（vs 暗舱 > 14:1） */
+  --moon-700:    #c7bde8;                   /* 淡香芋紫 · 次文字 / 图标（> 8.8:1） */
+  --moon-500:    #9b90c4;                   /* 星雾紫灰 · 辅助说明文字（> 5.3:1） */
+  --space-bg:    #110f20;                   /* 深空午夜紫 · 页面主底 */
+  --space-nav:   #161329;                   /* 舷窗深紫 · 侧边栏 / 标题栏 */
+  --card:        #1d1934;                   /* 香芋暗舱 · 卡片主面 */
+  --card-hi:     #262144;                   /* 高亮暗舱 · 悬停 / 弹窗主面 */
+  --card-deep:   #131026;                   /* 星图凹槽 · 输入框 / 内嵌统计卡 / 开关托盘 */
+  --line:        rgba(192, 174, 255, .18);  /* 星轨细边 */
+  --line-strong: rgba(204, 188, 255, .34);  /* 清晰星轨框线 */
   --taro:        #a78bfa;                   /* 香芋星光 · 强调 / 指示线 / 聚焦框 */
-  --taro-light:  #d0bfff;                   /* 奶泡浅芋 · 激活态文字（vs 暗底 > 9.5:1） */
+  --taro-light:  #d5c5ff;                   /* 奶泡浅芋 · 激活态文字与光晕（vs 暗底 > 10:1） */
   --taro-btn:    #7c5ce6;                   /* 浓香芋紫 · 实心主按钮（配白字 > 5.3:1） */
-  --taro-soft:   rgba(167, 139, 250, .15);  /* 星光浅晕 · 悬停 / 选中浅底 */
-  --taro-mid:    rgba(167, 139, 250, .24);  /* 星光选中底 */
-  --mint:        #42dca8;                   /* 星尘薄荷 · 开启状态灯 / 播放图标 */
+  --taro-soft:   rgba(167, 139, 250, .15);  /* 星光浅晕 */
+  --taro-mid:    rgba(167, 139, 250, .26);  /* 星光选中底 */
+  --mint:        #42dca8;                   /* 星尘薄荷 · 脉冲灯 / 极光尾色 / 播放图标 */
   --mint-soft:   rgba(66, 220, 168, .16);   /* 薄荷柔光底 */
+  --star-gold:   #f5d896;                   /* 香槟星辉 · 四角星芒 / 标题饰条 / 点睛暖光 */
+  --star-soft:   rgba(245, 216, 150, .14);  /* 暖星浅晕 */
   --danger:      #df526a;                   /* 红矮星玫红 · 危险按钮（配白字 > 4.6:1） */
   --danger-soft: rgba(223, 82, 106, .18);   /* 暗玫红底 */
   --warn-soft:   rgba(245, 194, 107, .16);  /* 暖星黄底 */
 
-  --card-shadow: 0 4px 18px rgba(6, 4, 16, .36), inset 0 1px 0 rgba(215, 200, 255, .09);
-  --pop-shadow:  0 16px 40px rgba(4, 2, 14, .65), inset 0 1px 0 rgba(215, 200, 255, .14);
+  /* 星轨舷窗立体层次影 + 星图凹槽影 + 悬浮观测弹窗影 */
+  --card-shadow:
+    0 6px 22px rgba(5, 3, 16, .42),
+    inset 0 1px 0 rgba(232, 222, 255, .16),
+    inset 0 0 24px rgba(167, 139, 250, .04);
+  --pod-well:
+    inset 0 2px 6px rgba(4, 2, 14, .58),
+    inset 0 -1px 0 rgba(212, 196, 255, .10);
+  --pop-shadow:
+    0 18px 44px rgba(4, 2, 14, .72),
+    0 0 28px rgba(167, 139, 250, .16),
+    inset 0 1px 0 rgba(236, 226, 255, .20);
 
   --ui-font:   "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
   --mono-font: "Cascadia Mono", "JetBrains Mono", "SF Mono", Consolas, "Microsoft YaHei UI", "twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji", monospace;
 
   --background-color: var(--space-bg) !important;
   --background-color-alpha: rgba(167, 139, 250, .16) !important;
-  --selection-color: rgba(167, 139, 250, .28) !important;
-  --scroller-color: rgba(167, 139, 250, .32) !important;
-  --scroller-hover-color: var(--taro) !important;
+  --selection-color: rgba(167, 139, 250, .30) !important;
+  --scroller-color: rgba(182, 162, 255, .34) !important;
+  --scroller-hover-color: var(--taro-light) !important;
   --divider-color: var(--line) !important;
   --primary-main: var(--taro) !important;
-  --window-border-color: var(--line) !important;
+  --window-border-color: var(--line-strong) !important;
   --scrollbar-bg: transparent !important;
-  --scrollbar-thumb: rgba(167, 139, 250, .30) !important;
+  --scrollbar-thumb: rgba(182, 162, 255, .34) !important;
   --border-radius: 12px !important;
 
   color-scheme: dark;
@@ -81,7 +97,7 @@ code, pre, kbd,
   text-transform: none !important;
 }
 
-::selection { background: rgba(167, 139, 250, .36); color: #ffffff; }
+::selection { background: rgba(167, 139, 250, .38); color: #ffffff; }
 
 .MuiTypography-root { color: var(--moon-900) !important; }
 .MuiTypography-colorTextSecondary,
@@ -97,7 +113,7 @@ code, pre, kbd,
 a { color: var(--taro-light) !important; }
 
 /* ===================================================================
-   2. 整体骨架（银河星云柔光深空底）
+   2. 整体骨架（午夜星野深空星尘底 + 闪烁四角星芒玻璃顶栏）
    =================================================================== */
 body .layout.MuiPaper-root,
 body .layout.MuiPaper-root:hover {
@@ -108,9 +124,14 @@ body .layout.MuiPaper-root:hover {
   box-shadow: none !important;
   background-color: var(--space-bg) !important;
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(139, 108, 246, .16), transparent 42%),
-    radial-gradient(circle at 86% 22%, rgba(66, 220, 168, .08), transparent 40%),
-    radial-gradient(circle at 72% 88%, rgba(167, 139, 250, .12), transparent 46%) !important;
+    radial-gradient(1.2px 1.2px at 26px 34px, rgba(245, 216, 150, .42) 50%, transparent 100%),
+    radial-gradient(1px 1px at 112px 78px, rgba(235, 226, 255, .36) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 164px 22px, rgba(66, 220, 168, .32) 50%, transparent 100%),
+    radial-gradient(1px 1px at 68px 142px, rgba(213, 197, 255, .34) 50%, transparent 100%),
+    radial-gradient(circle at 18% 12%, rgba(139, 108, 246, .18), transparent 44%),
+    radial-gradient(circle at 88% 20%, rgba(66, 220, 168, .09), transparent 40%),
+    radial-gradient(circle at 74% 88%, rgba(167, 139, 250, .14), transparent 48%) !important;
+  background-size: 190px 190px, 190px 190px, 190px 190px, 190px 190px, 100% 100%, 100% 100%, 100% 100% !important;
   background-attachment: fixed !important;
 }
 
@@ -120,21 +141,25 @@ body .layout.MuiPaper-root:hover {
   bottom: 0 !important;
 }
 
-/* 自绘标题栏 */
+/* 自绘标题栏：深空星轨顶梁 */
 .layout .the_titlebar {
-  background: var(--space-nav) !important;
-  border-bottom: 1px solid var(--line) !important;
+  background: linear-gradient(90deg, #17142b 0%, #1d1836 55%, #16142a 100%) !important;
+  border-bottom: 1px solid rgba(196, 178, 255, .22) !important;
+  box-shadow: inset 0 -1px 0 rgba(232, 222, 255, .08) !important;
   padding: 0 10px !important;
   align-items: center !important;
 }
 .layout .the_titlebar .MuiIconButton-root {
   width: 28px !important;
   height: 28px !important;
-  border-radius: 7px !important;
+  border-radius: 8px !important;
 }
 .layout .the_titlebar .MuiSvgIcon-root { color: var(--moon-700) !important; }
-.layout .the_titlebar .MuiIconButton-root:hover { background: var(--taro-soft) !important; }
-.windows.layout .the_titlebar .MuiIconButton-root:last-child:hover { background: var(--danger) !important; }
+.layout .the_titlebar .MuiIconButton-root:hover {
+  background: var(--taro-soft) !important;
+  box-shadow: inset 0 0 0 1px var(--line-strong) !important;
+}
+.windows.layout .the_titlebar .MuiIconButton-root:last-child:hover { background: var(--danger) !important; box-shadow: none !important; }
 .windows.layout .the_titlebar .MuiIconButton-root:last-child:hover .MuiSvgIcon-root { color: #ffffff !important; }
 
 .layout-content__right,
@@ -142,37 +167,57 @@ body .layout.MuiPaper-root:hover {
 .base-container > section,
 .base-page { background: transparent !important; }
 
-/* 页面顶部标题栏 */
+/* 页面顶部标题栏：星光毛玻璃地平线 + 闪烁四角香槟星芒 */
 .base-page > header {
-  background: rgba(24, 21, 43, .88) !important;
-  backdrop-filter: blur(12px) !important;
-  border-bottom: 1px solid var(--line) !important;
-  box-shadow: 0 4px 16px rgba(6, 4, 16, .28) !important;
+  background: rgba(22, 19, 41, .86) !important;
+  backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(196, 178, 255, .24) !important;
+  box-shadow:
+    inset 0 -1px 0 rgba(213, 197, 255, .14),
+    0 6px 20px rgba(5, 3, 16, .34) !important;
   z-index: 3;
 }
 .base-page > header > .MuiTypography-root {
   font-size: 19px !important;
   font-weight: 600 !important;
+  letter-spacing: .3px;
   color: var(--moon-900) !important;
+  text-shadow: 0 0 14px rgba(167, 139, 250, .30);
+}
+.base-page > header > .MuiTypography-root::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 9px;
+  vertical-align: middle;
+  background: var(--star-gold);
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  filter: drop-shadow(0 0 6px rgba(245, 216, 150, .75));
+  animation: star-twinkle 3.6s ease-in-out infinite;
 }
 
 /* ===================================================================
-   3. 侧边栏（星轨观测舷窗 + 香芋微光选中条）
+   3. 侧边栏（星轨观测舷窗 + 极光胶囊导航 + 星尘遥测舱）
    =================================================================== */
 .layout-content__left {
-  background: var(--space-nav) !important;
-  border-right: 1px solid var(--line) !important;
-  box-shadow: 4px 0 20px rgba(6, 4, 16, .30) !important;
+  background-color: var(--space-nav) !important;
+  background-image:
+    linear-gradient(180deg, rgba(167, 139, 250, .11) 0%, transparent 28%, rgba(66, 220, 168, .06) 100%),
+    linear-gradient(180deg, #191530 0%, #141126 100%) !important;
+  border-right: 1px solid rgba(196, 178, 255, .24) !important;
+  box-shadow:
+    inset -1px 0 0 rgba(232, 222, 255, .08),
+    6px 0 24px rgba(5, 3, 16, .38) !important;
 }
-.layout.layout--nav-collapsed .layout-content__left { border-right: 1px solid var(--line) !important; }
+.layout.layout--nav-collapsed .layout-content__left { border-right: 1px solid rgba(196, 178, 255, .24) !important; }
 .layout-content__left .the-logo,
-.layout-content__left .the-menu,
-.layout-content__left .the-traffic { background: transparent !important; }
+.layout-content__left .the-menu { background: transparent !important; }
 
 .layout-content__left .the-logo {
   color: var(--moon-900) !important;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 4px !important;
+  border-bottom: 1px dashed rgba(196, 178, 255, .24);
+  margin-bottom: 6px !important;
 }
 /* 适配 Clash 猫猫图标与文字 Logo：无论软件当前是浅色还是深色模式都清晰发光 */
 .layout-content__left .the-logo > div svg,
@@ -186,10 +231,10 @@ body .layout.MuiPaper-root:hover {
   color: var(--taro-light) !important;
 }
 .layout-content__left .the-logo > div svg {
-  filter: drop-shadow(0 0 8px rgba(167, 139, 250, .55)) !important;
+  filter: drop-shadow(0 0 9px rgba(167, 139, 250, .58)) !important;
 }
 .layout-content__left .the-logo .the-newbtn {
-  background: var(--taro-btn) !important;
+  background: linear-gradient(135deg, #8b6cf6, #6b4ad8) !important;
   color: #ffffff !important;
 }
 .layout-content__left .the-logo .the-newbtn,
@@ -199,17 +244,29 @@ body .layout.MuiPaper-root:hover {
 .layout-content__left .MuiListItemText-primary { color: var(--moon-700) !important; font-weight: 500; }
 .layout-content__left .MuiSvgIcon-root { color: var(--moon-500) !important; }
 
+/* 侧栏底部实时流量：内嵌星轨航行遥测舱 */
 .layout-content__left .the-traffic {
-  border-top: 1px solid var(--line);
-  padding-top: 6px;
+  background: rgba(13, 10, 26, .82) !important;
+  border: 1px solid rgba(196, 178, 255, .24) !important;
+  border-radius: 12px !important;
+  margin: 5px 10px 3px !important;
+  padding: 6px 0 !important;
+  box-shadow: var(--pod-well), inset 0 1px 0 rgba(213, 197, 255, .10) !important;
 }
-.layout-content__left .the-traffic * { color: var(--moon-700) !important; }
+.layout-content__left .the-traffic > div { padding: 0 10px !important; }
+.layout.layout--nav-collapsed .layout-content__left .the-traffic { margin: 4px 4px 2px !important; border-radius: 9px !important; }
+.layout.layout--nav-collapsed .layout-content__left .the-traffic > div { padding: 0 4px !important; }
+.layout-content__left .the-traffic * {
+  color: var(--taro-light) !important;
+  text-shadow: 0 0 8px rgba(167, 139, 250, .24);
+}
 
+/* 侧栏导航项：悬浮观测胶囊 × 香芋极光点亮态 */
 .layout-content__left .MuiListItemButton-root {
   background: transparent !important;
   border: 1px solid transparent !important;
-  border-radius: 10px !important;
-  margin: 3px 12px !important;
+  border-radius: 11px !important;
+  margin: 3px 11px !important;
   padding-top: 7px !important;
   padding-bottom: 7px !important;
   transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease !important;
@@ -220,41 +277,45 @@ body .layout.MuiPaper-root:hover {
   border-radius: 12px !important;
 }
 .layout-content__left .MuiListItemButton-root:hover {
-  background: rgba(167, 139, 250, .10) !important;
-  border-color: var(--line) !important;
+  background: rgba(167, 139, 250, .11) !important;
+  border-color: rgba(196, 178, 255, .22) !important;
 }
 .layout-content__left .MuiListItemButton-root.Mui-selected,
 .layout-content__left .MuiListItemButton-root.Mui-selected:hover {
-  background: linear-gradient(135deg, rgba(167, 139, 250, .24), rgba(124, 92, 230, .18)) !important;
-  border: 1px solid rgba(186, 168, 255, .38) !important;
-  box-shadow: inset 3px 0 0 0 var(--taro), 0 4px 14px rgba(124, 92, 230, .22) !important;
+  background: linear-gradient(110deg, rgba(167, 139, 250, .30) 0%, rgba(124, 92, 230, .20) 68%, rgba(66, 220, 168, .12) 100%) !important;
+  border: 1px solid rgba(213, 197, 255, .44) !important;
+  box-shadow:
+    inset 3.5px 0 0 0 var(--taro-light),
+    inset 0 1px 0 rgba(255, 255, 255, .18),
+    0 4px 16px rgba(124, 92, 230, .26) !important;
 }
 .layout-content__left .MuiListItemButton-root.Mui-selected .MuiTypography-root,
 .layout-content__left .MuiListItemButton-root.Mui-selected .MuiListItemText-primary {
-  color: var(--moon-900) !important;
+  color: #ffffff !important;
   font-weight: 600 !important;
 }
 .layout-content__left .MuiListItemButton-root.Mui-selected .MuiSvgIcon-root {
-  color: var(--taro-light) !important;
+  color: var(--star-gold) !important;
+  filter: drop-shadow(0 0 5px rgba(245, 216, 150, .45));
 }
 
 /* ===================================================================
-   4. 卡片 / 面板（柔光香芋暗舱）
+   4. 卡片 / 面板（星云观测舱 + 圆形星轨行星徽章 + 星图小舱）
    =================================================================== */
 body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   background-color: var(--card) !important;
-  background-image: none !important;
+  background-image: linear-gradient(168deg, #211d3a 0%, #19162e 100%) !important;
   color: var(--moon-900) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 14px !important;
+  border: 1px solid rgba(196, 178, 255, .22) !important;
+  border-radius: 15px !important;
   box-shadow: var(--card-shadow) !important;
 }
 
 .base-content > .MuiGrid-container > .MuiGrid-root > * {
   background-color: var(--card) !important;
-  background-image: none !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 14px !important;
+  background-image: linear-gradient(168deg, #211d3a 0%, #19162e 100%) !important;
+  border: 1px solid rgba(196, 178, 255, .22) !important;
+  border-radius: 15px !important;
   box-shadow: var(--card-shadow) !important;
   margin: 4px 4px 14px !important;
   overflow: hidden;
@@ -264,150 +325,171 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   height: calc(100% - 18px) !important;
 }
 
-/* 首页 EnhancedCard 标题栏 */
+/* 首页 EnhancedCard 标题栏：星云霓光眉带 + 虚线星轨分隔 */
 .base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child) {
-  background: rgba(37, 33, 64, .65) !important;
-  border-bottom: 1px solid var(--line) !important;
-  min-height: 50px;
+  background: linear-gradient(90deg, rgba(167, 139, 250, .16) 0%, rgba(36, 31, 66, .76) 58%, rgba(66, 220, 168, .08) 100%) !important;
+  border-bottom: 1px dashed rgba(196, 178, 255, .28) !important;
+  box-shadow: inset 0 1px 0 rgba(236, 226, 255, .14) !important;
+  min-height: 52px;
 }
 .base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child) .MuiTypography-h6 {
   font-size: 16px !important;
   font-weight: 600 !important;
+  letter-spacing: .25px;
   color: var(--moon-900) !important;
+  text-shadow: 0 0 10px rgba(167, 139, 250, .24);
 }
+/* 卡片左上角：圆形星轨行星光环徽章 */
 .base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child)
   > .MuiBox-root:first-child > .MuiBox-root:first-child {
   width: 32px !important;
   height: 32px !important;
-  border-radius: 9px !important;
-  background: var(--taro-soft) !important;
-  border: 1px solid var(--line-strong) !important;
-  box-shadow: none !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 30% 28%, rgba(213, 197, 255, .36) 0%, rgba(124, 92, 230, .30) 58%, rgba(20, 17, 38, .92) 100%) !important;
+  border: 1.5px solid rgba(213, 197, 255, .56) !important;
+  box-shadow:
+    0 0 0 3px rgba(167, 139, 250, .14),
+    0 0 12px rgba(167, 139, 250, .30) !important;
 }
 .base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child)
   > .MuiBox-root:first-child > .MuiBox-root:first-child .MuiSvgIcon-root {
-  color: var(--taro-light) !important;
+  color: var(--moon-900) !important;
 }
 
-/* 首页「流量统计」内嵌小卡片 */
+/* 首页「流量统计」内嵌小卡：深空星图微光小舱 + 香槟星环圆标 */
 .base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root {
-  background: var(--card-deep) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
+  background-color: var(--card-deep) !important;
+  background-image: radial-gradient(circle at 92% 16%, rgba(167, 139, 250, .15), transparent 56%) !important;
+  border: 1px solid rgba(192, 174, 255, .20) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--pod-well) !important;
   margin: 3px !important;
 }
 .base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root > .MuiGrid-root:first-child {
-  width: 28px !important;
-  height: 28px !important;
-  border-radius: 8px !important;
-  background: var(--taro-soft) !important;
-  box-shadow: none !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle at 35% 32%, rgba(245, 216, 150, .28), rgba(167, 139, 250, .20)) !important;
+  border: 1px solid rgba(245, 216, 150, .42) !important;
+  box-shadow: 0 0 8px rgba(245, 216, 150, .16) !important;
 }
 .base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root > .MuiGrid-root:first-child .MuiSvgIcon-root {
-  color: var(--taro-light) !important;
+  color: var(--star-gold) !important;
 }
 
-/* 首页「当前节点」卡片 */
+/* 首页「当前节点」卡片：星图航线槽 + 月光描边选单 */
 .base-content > .MuiGrid-container .MuiBox-root:has(+ .MuiBox-root [role="combobox"]) {
   background: var(--card-deep) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
+  border: 1px dashed rgba(196, 178, 255, .30) !important;
+  border-radius: 11px !important;
+  box-shadow: var(--pod-well) !important;
 }
 .MuiBox-root:has(> [role="combobox"]) {
   background: var(--card-deep) !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
+  border-radius: 11px !important;
+  box-shadow: var(--pod-well) !important;
 }
 .MuiBox-root:has(> [role="combobox"]) > fieldset {
   border: 1px solid var(--line-strong) !important;
-  border-radius: 10px !important;
+  border-radius: 11px !important;
 }
 .MuiBox-root:has(> [role="combobox"]):hover > fieldset,
 .MuiBox-root:has(> [role="combobox"]):focus-within > fieldset {
-  border: 1.5px solid var(--taro) !important;
+  border: 1.5px solid var(--taro-light) !important;
 }
 .MuiBox-root:has(> [role="combobox"]) > fieldset > legend {
-  color: var(--moon-500) !important;
+  color: var(--star-gold) !important;
   background: var(--card) !important;
-  padding: 0 5px !important;
+  padding: 0 6px !important;
 }
 
 /* ===================================================================
-   5. 首页「网络设置 / 代理模式」：星轨柔光标签 + 薄荷光点
+   5. 首页「网络设置 / 代理模式」：星轨悬浮钮 × 极光连线 × 脉冲灯 × 航行甲板
    =================================================================== */
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) {
   padding: 2px 0 0 !important;
-  gap: 8px !important;
+  gap: 9px !important;
 }
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root {
   margin-top: 10px !important;
   margin-bottom: 10px !important;
 }
 
+/* 未选中：悬浮夜空行星钮 */
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root {
-  background: var(--card-deep) !important;
+  background: linear-gradient(180deg, #1b1734 0%, #141126 100%) !important;
   color: var(--moon-700) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
-  margin: 2px 2px 4px !important;
-  transition: background-color .16s ease, border-color .16s ease !important;
+  border: 1px solid rgba(192, 174, 255, .22) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 0 0 #0b0918, inset 0 1px 0 rgba(232, 222, 255, .12) !important;
+  margin: 2px 2px 6px !important;
+  transition: transform .14s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease !important;
 }
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root:hover {
-  background: var(--card-hi) !important;
+  background: linear-gradient(180deg, #262146 0%, #1d1836 100%) !important;
   border-color: var(--line-strong) !important;
+  transform: translateY(-1px) !important;
 }
+/* 选中：点亮星云光晕悬浮钮 */
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2,
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2:hover {
-  background: var(--taro-mid) !important;
-  border: 1.5px solid var(--taro) !important;
-  box-shadow: 0 0 14px rgba(167, 139, 250, .20) !important;
+  background: linear-gradient(145deg, rgba(167, 139, 250, .34) 0%, rgba(112, 78, 222, .26) 66%, rgba(66, 220, 168, .14) 100%) !important;
+  border: 1.5px solid var(--taro-light) !important;
+  transform: translateY(1px) !important;
+  box-shadow:
+    0 1px 0 0 #0b0918,
+    0 0 18px rgba(167, 139, 250, .34),
+    inset 0 1px 0 rgba(255, 255, 255, .26) !important;
 }
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2 .MuiTypography-root,
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2 .MuiSvgIcon-root {
-  color: var(--moon-900) !important;
+  color: #ffffff !important;
   font-weight: 600 !important;
 }
 
+/* 星光极光连线 */
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2::after {
-  width: 2px !important;
-  height: 11px !important;
-  bottom: -12px !important;
-  background: var(--taro) !important;
+  width: 2.5px !important;
+  height: 12px !important;
+  bottom: -13px !important;
+  background: linear-gradient(180deg, var(--taro-light), var(--mint)) !important;
+  box-shadow: 0 0 8px rgba(167, 139, 250, .75) !important;
 }
 
-/* 星尘薄荷指示灯 */
+/* 星尘薄荷脉冲指示灯 */
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root > .MuiBox-root {
   width: 8px !important;
   height: 8px !important;
   top: 7px !important;
   right: 7px !important;
   border-radius: 50% !important;
-  background: var(--mint) !important;
-  box-shadow: 0 0 0 2px var(--card), 0 0 8px rgba(66, 220, 168, .75) !important;
+  background: radial-gradient(circle at 35% 32%, #dbfff3 0%, var(--mint) 68%, #1d8a67 100%) !important;
+  box-shadow: 0 0 0 2px var(--card), 0 0 10px rgba(66, 220, 168, .85) !important;
 }
 
+/* 星图日志说明条 */
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root > .MuiTypography-caption {
-  background: var(--card-deep) !important;
+  background: rgba(16, 13, 32, .88) !important;
   color: var(--moon-700) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 9px !important;
-  box-shadow: none !important;
-  padding: 7px 10px !important;
+  border: 1px solid rgba(192, 174, 255, .20) !important;
+  border-left: 3px solid var(--star-gold) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--pod-well) !important;
+  padding: 7px 11px !important;
   font-size: 12px !important;
 }
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root > .MuiTypography-caption .MuiSvgIcon-root {
-  color: var(--taro-light) !important;
+  color: var(--star-gold) !important;
   opacity: 1 !important;
 }
 
+/* 航行甲板凹槽开关区 */
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root {
-  background: var(--card-deep) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
+  background-color: var(--card-deep) !important;
+  background-image: radial-gradient(circle at 90% 50%, rgba(66, 220, 168, .07), transparent 55%) !important;
+  border: 1px dashed rgba(196, 178, 255, .30) !important;
+  border-radius: 11px !important;
+  box-shadow: var(--pod-well) !important;
   margin-top: 4px !important;
   padding: 6px 10px !important;
 }
@@ -416,6 +498,7 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 }
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root [data-testid="PlayCircleOutlineRoundedIcon"] {
   color: var(--mint) !important;
+  filter: drop-shadow(0 0 6px rgba(66, 220, 168, .55));
 }
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root [data-testid="PauseCircleOutlineRoundedIcon"] {
   color: var(--moon-500) !important;
@@ -423,10 +506,10 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 }
 
 /* ===================================================================
-   6. 星光柔光开关（清晰 I / O 刻度，暗色下开关状态极易分辨）
+   6. 月相星轨拨钮开关（关闭：夜空新月 / 开启：星芒满月极光轨）
    =================================================================== */
 .MuiSwitch-root {
-  width: 50px !important;
+  width: 54px !important;
   height: 26px !important;
   padding: 0 !important;
   margin: 0 4px !important;
@@ -441,10 +524,14 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   position: relative !important;
   border-radius: 999px !important;
   opacity: 1 !important;
-  background-color: #2c2747 !important;
-  border: 1.5px solid #564d84 !important;
-  box-shadow: none !important;
-  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+  background-color: #191532 !important;
+  background-image:
+    radial-gradient(1.2px 1.2px at 26px 8px, rgba(245, 216, 150, .65) 50%, transparent 100%),
+    radial-gradient(1px 1px at 34px 17px, rgba(213, 197, 255, .55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 18px 18px, rgba(66, 220, 168, .50) 50%, transparent 100%) !important;
+  border: 1.5px solid #594e8c !important;
+  box-shadow: inset 0 2px 5px rgba(4, 2, 14, .68), inset 0 0 0 1px rgba(213, 197, 255, .08) !important;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease !important;
 }
 .MuiSwitch-root .MuiSwitch-track::before,
 .MuiSwitch-root .MuiSwitch-track::after {
@@ -452,14 +539,15 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   position: absolute !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  transition: opacity .15s ease !important;
+  transition: opacity .16s ease !important;
 }
+/* 左开刻度：香槟四角星芒 ✦ ；右关刻度：星轨空环 ○ */
 .MuiSwitch-root .MuiSwitch-track::before {
-  left: 9px !important;
-  width: 2px !important;
+  left: 8px !important;
+  width: 9px !important;
   height: 9px !important;
-  border-radius: 2px !important;
-  background: #ffffff !important;
+  background: #fff4cf !important;
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
   opacity: 0 !important;
 }
 .MuiSwitch-root .MuiSwitch-track::after {
@@ -477,107 +565,139 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   left: 4px !important;
   color: transparent !important;
   background: transparent !important;
-  transition: transform .18s ease !important;
+  transition: transform .20s cubic-bezier(.25, .8, .25, 1) !important;
 }
 .MuiSwitch-root .MuiSwitch-switchBase:hover { background: transparent !important; }
 
+/* 关闭态滑块：夜空弯月（纯 CSS 内弧新月） */
 .MuiSwitch-root .MuiSwitch-thumb {
+  box-sizing: border-box !important;
   width: 18px !important;
   height: 18px !important;
   border-radius: 50% !important;
-  background-color: #dcd4f5 !important;
-  box-shadow: 0 1px 4px rgba(6, 4, 16, .45) !important;
+  background-color: #201a3d !important;
+  box-shadow:
+    inset -6px -2px 0 0 #e6dcff,
+    0 0 7px rgba(213, 197, 255, .36) !important;
 }
-.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked { transform: translateX(24px) !important; }
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked { transform: translateX(28px) !important; }
+/* 开启态轨道：香芋→星尘极光渐变轨 */
 .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
-  background-color: #8464ef !important;
-  border-color: var(--taro-light) !important;
-  box-shadow: 0 0 12px rgba(167, 139, 250, .42) !important;
+  background: linear-gradient(90deg, #6747d6 0%, #9979f6 64%, #57d6b8 100%) !important;
+  border-color: #e4d8ff !important;
+  box-shadow: 0 0 14px rgba(167, 139, 250, .50), inset 0 1px 0 rgba(255, 255, 255, .28) !important;
   opacity: 1 !important;
 }
 .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track::before { opacity: 1 !important; }
 .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track::after { opacity: 0 !important; }
-.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb { background-color: #ffffff !important; }
+/* 开启态滑块：发光珍珠满月 */
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb {
+  background: radial-gradient(circle at 35% 32%, #ffffff 0%, #f6efff 54%, #ccbaff 100%) !important;
+  box-shadow: 0 0 10px rgba(246, 239, 255, .90), 0 0 0 1.5px rgba(255, 255, 255, .48) !important;
+}
 .MuiSwitch-root .MuiSwitch-switchBase.Mui-disabled + .MuiSwitch-track { opacity: .4 !important; }
 
-.MuiSwitch-sizeSmall { width: 40px !important; height: 22px !important; }
+.MuiSwitch-sizeSmall { width: 42px !important; height: 22px !important; }
 .MuiSwitch-sizeSmall .MuiSwitch-switchBase { top: 3px !important; left: 3px !important; }
-.MuiSwitch-sizeSmall .MuiSwitch-thumb { width: 16px !important; height: 16px !important; }
-.MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked { transform: translateX(18px) !important; }
-.MuiSwitch-sizeSmall .MuiSwitch-track::before { left: 7px !important; height: 7px !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-thumb {
+  width: 16px !important;
+  height: 16px !important;
+  box-shadow: inset -5px -1.5px 0 0 #e6dcff, 0 0 5px rgba(213, 197, 255, .32) !important;
+}
+.MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked { transform: translateX(20px) !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-track::before { left: 6px !important; width: 7px !important; height: 7px !important; }
 .MuiSwitch-sizeSmall .MuiSwitch-track::after { right: 6px !important; width: 4px !important; height: 4px !important; }
 
 .MuiCheckbox-root, .MuiRadio-root { color: var(--moon-500) !important; background: transparent !important; }
 .MuiCheckbox-root.Mui-checked, .MuiRadio-root.Mui-checked { color: var(--taro) !important; }
 
 /* ===================================================================
-   7. 按钮 & 分段切换条 & 图标按钮
+   7. 按钮 & 星轨分段胶囊条 & 图标按钮（月光玻璃微浮 + 香芋光晕主钮）
    =================================================================== */
 .MuiButton-root, .MuiToggleButton-root, .MuiFab-root {
   color: var(--moon-900) !important;
-  background-color: var(--card-hi) !important;
+  background: linear-gradient(180deg, #2b254d 0%, #211c3d 100%) !important;
   border: 1px solid var(--line-strong) !important;
-  border-radius: 9px !important;
-  box-shadow: none !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 0 0 #0d0a1c, inset 0 1px 0 rgba(232, 222, 255, .18) !important;
   font-weight: 500 !important;
-  transition: background-color .15s ease, border-color .15s ease !important;
+  transition: transform .12s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease !important;
 }
 .MuiButton-root:hover, .MuiToggleButton-root:hover, .MuiFab-root:hover {
-  background-color: #2f2a52 !important;
-  border-color: var(--taro) !important;
+  background: linear-gradient(180deg, #352e5f 0%, #29234c 100%) !important;
+  border-color: var(--taro-light) !important;
+  box-shadow: 0 2px 10px rgba(167, 139, 250, .20), inset 0 1px 0 rgba(236, 226, 255, .24) !important;
 }
+.MuiButton-root:active, .MuiToggleButton-root:active, .MuiFab-root:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 4px rgba(5, 3, 16, .45) !important;
+}
+/* 主按钮：星云香芋珠光钮 */
 .MuiButton-contained, .MuiButton-containedPrimary,
 .MuiToggleButton-root.Mui-selected {
-  background-color: var(--taro-btn) !important;
-  border-color: var(--taro) !important;
+  background: linear-gradient(135deg, #8b6cf6 0%, #6b4ad8 100%) !important;
+  border-color: var(--taro-light) !important;
   color: #ffffff !important;
+  box-shadow: 0 3px 12px rgba(124, 92, 230, .42), inset 0 1px 0 rgba(255, 255, 255, .30) !important;
 }
 .MuiButton-contained .MuiSvgIcon-root,
-.MuiToggleButton-root.Mui-selected .MuiSvgIcon-root { color: #ffffff !important; }
+.MuiButton-contained .MuiTypography-root,
+.MuiButton-containedPrimary .MuiTypography-root,
+.MuiToggleButton-root.Mui-selected .MuiSvgIcon-root,
+.MuiToggleButton-root.Mui-selected .MuiTypography-root { color: #ffffff !important; }
 .MuiButton-contained:hover, .MuiButton-containedPrimary:hover,
 .MuiToggleButton-root.Mui-selected:hover {
-  background-color: #6b4ad8 !important;
-  border-color: var(--taro-light) !important;
+  background: linear-gradient(135deg, #9a7dfa 0%, #7a58e8 100%) !important;
+  border-color: #ede6ff !important;
   color: #ffffff !important;
 }
 .MuiButton-containedError, .MuiButton-colorError {
-  background-color: var(--danger) !important;
-  border-color: #f0768a !important;
+  background: linear-gradient(135deg, #e55972 0%, #c83e56 100%) !important;
+  border-color: #f48699 !important;
   color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(223, 82, 106, .35), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
 }
 .MuiButton-containedError:hover, .MuiButton-colorError:hover {
-  background-color: #c83e56 !important;
+  background: #c0364e !important;
   color: #ffffff !important;
 }
 .MuiButton-containedError .MuiSvgIcon-root,
-.MuiButton-colorError .MuiSvgIcon-root { color: #ffffff !important; }
+.MuiButton-containedError .MuiTypography-root,
+.MuiButton-colorError .MuiSvgIcon-root,
+.MuiButton-colorError .MuiTypography-root { color: #ffffff !important; }
 .MuiButton-root.Mui-disabled { opacity: .42; }
 
 .MuiButton-text:not(.MuiButtonGroup-grouped) {
   background: transparent !important;
   border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
   color: var(--taro-light) !important;
 }
 .MuiButton-text:not(.MuiButtonGroup-grouped):hover {
   background: var(--taro-soft) !important;
   border-color: transparent !important;
+  box-shadow: none !important;
 }
 .MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped) {
   background: transparent !important;
   border-color: transparent !important;
+  box-shadow: none !important;
   color: #ff8ea1 !important;
 }
 .MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped):hover {
   background: var(--danger-soft) !important;
   color: #ff8ea1 !important;
+  box-shadow: none !important;
 }
 .MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped) .MuiSvgIcon-root { color: #ff8ea1 !important; }
 
+/* 星轨凹槽分段胶囊条 */
 .MuiButtonGroup-root {
   background: var(--card-deep) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 10px !important;
-  box-shadow: none !important;
+  border: 1px solid rgba(196, 178, 255, .24) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--pod-well) !important;
   padding: 3px !important;
   gap: 3px !important;
 }
@@ -587,103 +707,120 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   margin: 0 !important;
   min-width: 0;
   border: 1px solid transparent !important;
-  border-radius: 7px !important;
+  border-radius: 9px !important;
   background: transparent !important;
   box-shadow: none !important;
+  transform: none !important;
   color: var(--moon-700) !important;
 }
 .MuiButtonGroup-root .MuiButton-root:hover,
 .MuiButtonGroup-root .MuiIconButton-root:hover {
-  background: rgba(167, 139, 250, .12) !important;
+  background: rgba(167, 139, 250, .14) !important;
   color: var(--moon-900) !important;
 }
 .MuiButtonGroup-root .MuiButton-contained,
 .MuiButtonGroup-root .MuiButton-contained:hover {
-  background: var(--taro-btn) !important;
-  border: 1px solid var(--taro) !important;
+  background: linear-gradient(135deg, #8868f4 0%, #6c4bd8 100%) !important;
+  border: 1px solid var(--taro-light) !important;
   color: #ffffff !important;
   font-weight: 600 !important;
+  box-shadow: 0 0 12px rgba(167, 139, 250, .38), inset 0 1px 0 rgba(255, 255, 255, .26) !important;
 }
-.MuiButtonGroup-root .MuiButton-contained .MuiSvgIcon-root { color: #ffffff !important; }
+.MuiButtonGroup-root .MuiButton-contained .MuiSvgIcon-root,
+.MuiButtonGroup-root .MuiButton-contained .MuiTypography-root { color: #ffffff !important; }
 
 .MuiIconButton-root {
   background: transparent !important;
-  border-radius: 8px !important;
+  border-radius: 9px !important;
   box-shadow: none !important;
 }
-.MuiIconButton-root:hover { background: var(--taro-soft) !important; }
+.MuiIconButton-root:hover {
+  background: var(--taro-soft) !important;
+  box-shadow: inset 0 0 0 1px rgba(196, 178, 255, .24) !important;
+}
 .MuiIconButton-root:active { background: var(--taro-mid) !important; }
 .MuiIconButton-root .MuiSvgIcon-root { color: var(--moon-700) !important; }
 
 /* ===================================================================
-   8. 弹窗 / 菜单 / 提示气泡 / 通知（100% 不透明深空暗紫底）
+   8. 弹窗 / 菜单 / 提示气泡 / 通知（100% 不透明星光观测舱）
    =================================================================== */
 .MuiDialog-root .MuiDialog-paper.MuiPaper-root,
 .MuiPopover-root .MuiPaper-root,
 .MuiPopper-root .MuiPaper-root,
 .MuiMenu-paper.MuiPaper-root,
 .MuiAutocomplete-popper .MuiPaper-root {
-  background: #211d3a !important;
-  background-color: #211d3a !important;
+  background: #1f1b38 !important;
+  background-color: #1f1b38 !important;
   color: var(--moon-900) !important;
-  border: 1.5px solid var(--line-strong) !important;
-  border-radius: 14px !important;
+  border: 1.5px solid rgba(204, 188, 255, .42) !important;
+  border-radius: 16px !important;
   box-shadow: var(--pop-shadow) !important;
 }
 .MuiDialog-root .MuiDialogContent-root {
-  background-color: #211d3a !important;
+  background-color: #1f1b38 !important;
   color: var(--moon-900) !important;
 }
-.MuiBackdrop-root:not(.MuiBackdrop-invisible) { background-color: rgba(8, 6, 20, .62) !important; }
+.MuiBackdrop-root:not(.MuiBackdrop-invisible) { background-color: rgba(7, 5, 18, .66) !important; }
 .MuiDialogTitle-root {
-  font-size: 16px !important;
+  font-size: 16.5px !important;
   font-weight: 600 !important;
   color: var(--moon-900) !important;
-  background: #292447 !important;
-  border-bottom: 1px solid var(--line) !important;
+  background: linear-gradient(90deg, rgba(167, 139, 250, .20) 0%, #272247 62%, rgba(66, 220, 168, .10) 100%) !important;
+  border-bottom: 1px dashed rgba(196, 178, 255, .28) !important;
+  box-shadow: inset 4px 0 0 var(--star-gold) !important;
   margin-bottom: 8px !important;
 }
 .MuiDialogActions-root {
-  background: #211d3a !important;
-  border-top: 1px solid var(--line) !important;
+  background: #1f1b38 !important;
+  border-top: 1px dashed rgba(196, 178, 255, .24) !important;
   padding: 10px 16px !important;
 }
-.MuiMenuItem-root { color: var(--moon-900) !important; border-radius: 7px !important; margin: 2px 6px !important; }
+.MuiMenuItem-root { color: var(--moon-900) !important; border-radius: 8px !important; margin: 2px 6px !important; }
 .MuiMenuItem-root:hover { background: var(--taro-soft) !important; }
 .MuiMenuItem-root.Mui-selected,
-.MuiMenuItem-root.Mui-selected:hover { background: var(--taro-mid) !important; color: var(--moon-900) !important; font-weight: 600 !important; }
+.MuiMenuItem-root.Mui-selected:hover {
+  background: linear-gradient(90deg, rgba(167, 139, 250, .32), rgba(124, 92, 230, .20)) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: inset 3px 0 0 var(--taro-light) !important;
+}
+.MuiMenuItem-root.Mui-selected .MuiTypography-root,
+.MuiMenuItem-root.Mui-selected .MuiListItemText-primary,
+.MuiMenuItem-root.Mui-selected .MuiSvgIcon-root { color: #ffffff !important; }
 
 .MuiTooltip-tooltip {
-  background: #2e2952 !important;
+  background: #2b254f !important;
   color: var(--moon-900) !important;
-  border: 1px solid var(--line-strong) !important;
+  border: 1px solid rgba(213, 197, 255, .42) !important;
   font-size: 12px !important;
-  border-radius: 7px !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 14px rgba(5, 3, 16, .48) !important;
 }
-.MuiTooltip-arrow { color: #2e2952 !important; }
+.MuiTooltip-arrow { color: #2b254f !important; }
 
 .MuiSnackbarContent-root, .MuiAlert-root {
-  background: #242040 !important;
+  background: #231e3f !important;
   color: var(--moon-900) !important;
-  border: 1px solid var(--line-strong) !important;
-  border-radius: 11px !important;
+  border: 1px solid rgba(204, 188, 255, .36) !important;
+  border-radius: 12px !important;
   box-shadow: var(--pop-shadow) !important;
 }
-.MuiAlert-standardError, .MuiAlert-filledError { background: #3b1e2d !important; border-color: rgba(223, 82, 106, .45) !important; }
-.MuiAlert-standardSuccess, .MuiAlert-filledSuccess { background: #193530 !important; border-color: rgba(66, 220, 168, .40) !important; }
-.MuiAlert-standardWarning, .MuiAlert-filledWarning { background: #382e1e !important; border-color: rgba(245, 194, 107, .40) !important; }
+.MuiAlert-standardError, .MuiAlert-filledError { background: #3b1e2d !important; border-color: rgba(223, 82, 106, .50) !important; }
+.MuiAlert-standardSuccess, .MuiAlert-filledSuccess { background: #173430 !important; border-color: rgba(66, 220, 168, .48) !important; }
+.MuiAlert-standardWarning, .MuiAlert-filledWarning { background: #382e1e !important; border-color: rgba(245, 216, 150, .48) !important; }
 .MuiAlert-icon .MuiSvgIcon-root { color: var(--moon-900) !important; }
 
 /* ===================================================================
-   9. 特定页面适配：设置列表 / 代理节点 / 订阅卡片 / 连接·规则·日志
+   9. 特定页面适配：设置列表 / 代理节点 / 星图订阅卡 / 连接·规则·日志
    =================================================================== */
 .MuiList-root { background: transparent !important; }
 .MuiListSubheader-root {
   font-size: 15px !important;
   font-weight: 600 !important;
   color: var(--taro-light) !important;
-  background: rgba(37, 33, 64, .75) !important;
-  border-bottom: 1px solid var(--line) !important;
+  background: linear-gradient(90deg, rgba(167, 139, 250, .16) 0%, rgba(36, 31, 66, .76) 100%) !important;
+  border-bottom: 1px dashed rgba(196, 178, 255, .26) !important;
+  border-left: 3.5px solid var(--star-gold) !important;
   padding-top: 8px !important;
   padding-bottom: 8px !important;
   margin-bottom: 4px !important;
@@ -693,28 +830,36 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   margin: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  border-bottom: 1px solid var(--line) !important;
+  border-bottom: 1px dashed rgba(192, 174, 255, .18) !important;
 }
 .base-container .MuiList-root .MuiListItem-root > .MuiListItemButton-root { border-bottom: none !important; }
 .base-container .MuiList-root > .MuiListItem-root:last-child { border-bottom: none !important; }
 .base-container .MuiList-root .MuiListItem-root:hover,
-.base-container .MuiList-root .MuiListItemButton-root:hover { background: rgba(167, 139, 250, .08) !important; }
+.base-container .MuiList-root .MuiListItemButton-root:hover { background: rgba(167, 139, 250, .09) !important; }
 .base-container .MuiList-root .MuiListItemButton-root.Mui-selected {
   background: var(--taro-soft) !important;
-  box-shadow: inset 3px 0 0 0 var(--taro) !important;
+  box-shadow: inset 3.5px 0 0 0 var(--taro-light) !important;
 }
 
+/* 代理分组标题栏：星轨观测头带 */
 .base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root {
-  background: var(--card) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 11px !important;
-  margin: 2px 2px 4px !important;
+  background: linear-gradient(90deg, #221d3e 0%, #1c1833 100%) !important;
+  border: 1px solid rgba(196, 178, 255, .24) !important;
+  border-left: 4px solid var(--taro) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 3px 12px rgba(5, 3, 16, .28), inset 0 1px 0 rgba(232, 222, 255, .12) !important;
+  margin: 2px 3px 5px !important;
 }
-.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root:hover { background: var(--card-hi) !important; }
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root:hover {
+  background: linear-gradient(90deg, #2a244c 0%, #221d3e 100%) !important;
+  border-color: var(--line-strong) !important;
+}
+/* 代理节点卡片：深空星舱 + 极光选中点亮 */
 .base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root {
   background: var(--card) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 10px !important;
+  border: 1px solid rgba(192, 174, 255, .18) !important;
+  border-radius: 11px !important;
+  box-shadow: 0 2px 8px rgba(5, 3, 16, .24), inset 0 1px 0 rgba(232, 222, 255, .08) !important;
   width: 100% !important;
   margin-left: 0 !important;
 }
@@ -723,9 +868,10 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   border-color: var(--line-strong) !important;
 }
 .base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root.Mui-selected {
-  background: var(--taro-mid) !important;
-  border: 1px solid var(--taro) !important;
-  border-left: 4px solid var(--taro) !important;
+  background: linear-gradient(120deg, rgba(167, 139, 250, .28) 0%, rgba(38, 33, 68, .94) 72%, rgba(66, 220, 168, .12) 100%) !important;
+  border: 1px solid var(--taro-light) !important;
+  border-left: 4.5px solid var(--mint) !important;
+  box-shadow: 0 0 14px rgba(167, 139, 250, .22), inset 0 1px 0 rgba(255, 255, 255, .18) !important;
 }
 /* 代理节点上的协议小标签（TypeBox <span>），防止浅色模式下偏暗难辨 */
 .base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root span {
@@ -733,41 +879,45 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   border-color: var(--line-strong);
 }
 
+/* 订阅卡片：星图航线舱卡 */
 .base-container .MuiBox-root:has(> .MuiBox-root > .MuiBox-root[aria-selected]) { overflow: visible !important; padding: 6px !important; }
 .base-container .MuiBox-root[aria-selected] {
-  border-radius: 12px !important;
+  border-radius: 14px !important;
   color: var(--moon-700) !important;
-  margin: 3px 3px 7px !important;
+  margin: 3px 4px 8px !important;
   width: auto !important;
 }
 .base-container .MuiBox-root[aria-selected="false"] {
-  background: var(--card) !important;
-  border: 1px solid var(--line) !important;
+  background-color: var(--card) !important;
+  background-image: radial-gradient(circle at 95% 12%, rgba(167, 139, 250, .14), transparent 52%), linear-gradient(168deg, #211d3a 0%, #19162e 100%) !important;
+  border: 1px solid rgba(192, 174, 255, .20) !important;
   box-shadow: var(--card-shadow) !important;
 }
 .base-container .MuiBox-root[aria-selected="false"]:hover { background: var(--card-hi) !important; border-color: var(--line-strong) !important; }
 .base-container .MuiBox-root[aria-selected="true"] {
-  background: linear-gradient(135deg, rgba(167, 139, 250, .24), rgba(37, 33, 64, .95)) !important;
-  border: 1px solid var(--taro) !important;
-  border-left: 4px solid var(--taro) !important;
-  box-shadow: var(--card-shadow) !important;
+  background: linear-gradient(130deg, rgba(167, 139, 250, .30) 0%, rgba(36, 31, 66, .95) 66%, rgba(66, 220, 168, .14) 100%) !important;
+  border: 1.5px solid var(--taro-light) !important;
+  border-left: 5px solid var(--taro-light) !important;
+  box-shadow: 0 6px 22px rgba(5, 3, 16, .45), 0 0 16px rgba(167, 139, 250, .24), inset 0 1px 0 rgba(255, 255, 255, .20) !important;
 }
 .base-container .MuiBox-root[aria-selected] h2 { color: var(--moon-900) !important; }
-.base-container .MuiBox-root[aria-selected="true"] h2 { color: var(--taro-light) !important; }
+.base-container .MuiBox-root[aria-selected="true"] h2 { color: var(--star-gold) !important; }
 .base-content > .MuiBox-root > .MuiBox-root > .MuiGrid-container > .MuiGrid-root > .MuiBox-root {
   background: var(--card) !important;
-  border: 1px solid var(--line) !important;
-  border-radius: 12px !important;
-  margin: 3px 3px 8px !important;
+  border: 1px solid rgba(192, 174, 255, .20) !important;
+  border-radius: 13px !important;
+  box-shadow: var(--card-shadow) !important;
+  margin: 3px 4px 9px !important;
 }
 .base-content > .MuiBox-root > .MuiBox-root > .MuiGrid-container > .MuiGrid-root > .MuiBox-root:hover {
   background: var(--card-hi) !important;
   border-color: var(--line-strong) !important;
 }
 
+/* 连接 / 日志 / 规则页 */
 .base-container.no-padding .base-content > .MuiBox-root:first-child:has(.MuiOutlinedInput-root) {
   background: var(--space-nav) !important;
-  border-bottom: 1px solid var(--line) !important;
+  border-bottom: 1px solid rgba(196, 178, 255, .22) !important;
   margin: 0 !important;
   padding: 6px 12px 8px !important;
   height: auto !important;
@@ -775,72 +925,88 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   box-sizing: border-box;
 }
 .base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > div {
-  background: rgba(29, 26, 51, .92) !important;
+  background: rgba(29, 25, 52, .93) !important;
   color: var(--moon-900) !important;
-  border-bottom: 1px solid var(--line) !important;
+  border-bottom: 1px dashed rgba(192, 174, 255, .16) !important;
 }
 .base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > div {
-  background: rgba(24, 21, 43, .92) !important;
+  background: rgba(23, 20, 42, .93) !important;
 }
 .MuiInputBase-root .MuiSvgIcon-root[aria-label="active"] {
   background: var(--taro-btn) !important;
   color: #ffffff !important;
-  border-radius: 5px !important;
+  border-radius: 6px !important;
 }
 
 /* ===================================================================
-   10. 输入框 / 选择器
+   10. 输入框 / 选择器（深空凹槽输入窗）
    =================================================================== */
-.MuiOutlinedInput-root { background: var(--card-deep) !important; color: var(--moon-900) !important; border-radius: 9px !important; box-shadow: none !important; }
-.MuiOutlinedInput-notchedOutline { border: 1px solid var(--line-strong) !important; border-radius: 9px !important; }
+.MuiOutlinedInput-root { background: var(--card-deep) !important; color: var(--moon-900) !important; border-radius: 10px !important; box-shadow: var(--pod-well) !important; }
+.MuiOutlinedInput-notchedOutline { border: 1px solid var(--line-strong) !important; border-radius: 10px !important; }
 .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,
-.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border: 1.5px solid var(--taro) !important; }
-.MuiInputLabel-root, .MuiInputLabel-root.Mui-focused { color: var(--moon-500) !important; }
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border: 1.5px solid var(--taro-light) !important; }
+.MuiInputLabel-root, .MuiInputLabel-root.Mui-focused { color: var(--star-gold) !important; }
 .MuiInputBase-input { color: var(--moon-900) !important; }
 .MuiInputBase-input.Mui-disabled { -webkit-text-fill-color: var(--moon-500) !important; }
-.MuiInputBase-input::placeholder { color: var(--moon-500); opacity: .78; }
-.MuiFilledInput-root, .MuiInput-root { background: var(--card-deep) !important; color: var(--moon-900) !important; border-radius: 9px !important; }
+.MuiInputBase-input::placeholder { color: var(--moon-500); opacity: .74; }
+.MuiFilledInput-root, .MuiInput-root { background: var(--card-deep) !important; color: var(--moon-900) !important; border-radius: 10px !important; }
 .MuiInput-underline:before { border-bottom: 1px solid var(--line-strong) !important; }
-.MuiInput-underline:after { border-bottom: 2px solid var(--taro) !important; }
-.MuiSelect-icon { color: var(--moon-700) !important; }
+.MuiInput-underline:after { border-bottom: 2px solid var(--taro-light) !important; }
+.MuiSelect-icon { color: var(--taro-light) !important; }
 
 /* ===================================================================
-   11. 标签 / 进度条 / 分割线 / 表格 / Tabs
+   11. 星尘胶囊标签 / 极光进度条 / 星轨分割线 / 表格 / Tabs
    =================================================================== */
 .MuiChip-root {
-  background: var(--taro-soft) !important;
+  background: rgba(167, 139, 250, .15) !important;
   color: var(--moon-900) !important;
-  border: 1px solid var(--line-strong) !important;
+  border: 1px solid rgba(204, 188, 255, .32) !important;
   border-radius: 999px !important;
-  box-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14) !important;
 }
-.MuiChip-colorSuccess { background: var(--mint-soft) !important; border-color: rgba(66, 220, 168, .38) !important; color: #7ef2ca !important; }
-.MuiChip-colorError { background: var(--danger-soft) !important; border-color: rgba(223, 82, 106, .42) !important; color: #ff9eb0 !important; }
-.MuiChip-outlined { background: var(--card-deep) !important; }
-.MuiChip-root .MuiChip-icon, .MuiChip-root .MuiChip-deleteIcon { color: var(--moon-700) !important; }
+.MuiChip-colorSuccess { background: var(--mint-soft) !important; border-color: rgba(66, 220, 168, .48) !important; color: #8af0cb !important; }
+.MuiChip-colorError { background: var(--danger-soft) !important; border-color: rgba(223, 82, 106, .48) !important; color: #ff99ab !important; }
+.MuiChip-outlined { background: transparent !important; }
+.MuiChip-root .MuiChip-icon, .MuiChip-root .MuiChip-deleteIcon { color: var(--taro-light) !important; }
 
-.MuiLinearProgress-root { height: 7px !important; border-radius: 999px !important; background: var(--card-deep) !important; box-shadow: none !important; }
-.MuiLinearProgress-bar { border-radius: 999px !important; background: linear-gradient(90deg, #8b6cf6, #c4b5fd) !important; }
-.MuiCircularProgress-root { color: var(--taro) !important; }
-.MuiDivider-root { border-color: var(--line) !important; }
-.MuiTabs-indicator { background-color: var(--taro) !important; height: 2.5px !important; border-radius: 2px !important; }
-.MuiTab-root { color: var(--moon-700) !important; border-radius: 7px !important; }
-.MuiTab-root.Mui-selected { color: var(--moon-900) !important; font-weight: 600 !important; background: var(--taro-soft) !important; }
+/* 香芋→薄荷星尘极光进度条 */
+.MuiLinearProgress-root {
+  height: 8px !important;
+  border-radius: 999px !important;
+  background: var(--card-deep) !important;
+  border: 1px solid rgba(196, 178, 255, .24) !important;
+  box-shadow: var(--pod-well) !important;
+}
+.MuiLinearProgress-bar {
+  border-radius: 999px !important;
+  background: linear-gradient(90deg, #7c5ce6 0%, #c0a8ff 54%, #42dca8 100%) !important;
+  box-shadow: 0 0 10px rgba(167, 139, 250, .55) !important;
+}
+.MuiCircularProgress-root { color: var(--taro-light) !important; }
+.MuiDivider-root { border-color: rgba(196, 178, 255, .22) !important; border-style: dashed !important; }
+.MuiTabs-indicator {
+  background: linear-gradient(90deg, var(--taro-light), var(--mint)) !important;
+  height: 3px !important;
+  border-radius: 3px !important;
+  box-shadow: 0 0 8px rgba(167, 139, 250, .60) !important;
+}
+.MuiTab-root { color: var(--moon-700) !important; border-radius: 8px 8px 0 0 !important; }
+.MuiTab-root.Mui-selected { color: #ffffff !important; font-weight: 600 !important; background: var(--taro-soft) !important; }
 
-.MuiTableCell-root { border-bottom: 1px solid var(--line) !important; color: var(--moon-900) !important; }
-.MuiTableHead-root .MuiTableCell-root, .MuiDataGrid-columnHeaders { background: var(--card-hi) !important; color: var(--moon-900) !important; font-weight: 600 !important; }
+.MuiTableCell-root { border-bottom: 1px dashed var(--line) !important; color: var(--moon-900) !important; }
+.MuiTableHead-root .MuiTableCell-root, .MuiDataGrid-columnHeaders { background: #221d3e !important; color: var(--star-gold) !important; font-weight: 600 !important; }
 .MuiDataGrid-root { border: none !important; background: var(--card) !important; }
 
 /* ===================================================================
-   12. 深空极简滚动条
+   12. 月光悬浮滚动条
    =================================================================== */
 ::-webkit-scrollbar { width: 8px !important; height: 8px !important; background: transparent !important; }
-::-webkit-scrollbar-track { background: transparent !important; }
+::-webkit-scrollbar-track { background: rgba(19, 16, 38, .40) !important; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(167, 139, 250, .30) !important;
+  background: rgba(186, 168, 255, .36) !important;
   border-radius: 999px !important;
   border: 2px solid transparent;
   background-clip: content-box !important;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(167, 139, 250, .58) !important; }
+::-webkit-scrollbar-thumb:hover { background: var(--taro-light) !important; }
 ::-webkit-scrollbar-corner { background: transparent !important; }
