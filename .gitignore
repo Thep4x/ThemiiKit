@@ -6,14 +6,49 @@ output/
 # Built shareable release archives
 dist/
 *.zip
+*.7z
+*.rar
+*.tar.gz
+
+# Secrets, environment & local Clash Verge configs / subscriptions (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.secret*
+profiles/
+subscriptions/
+clash-config*.yaml
+clash-config*.yml
+config.local.yaml
+config.local.yml
+
+# Logs & temporary scratch files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+*~
+tmp/
+temp/
+.cache/
 
 # OS & editor files
 .DS_Store
 Thumbs.db
+Desktop.ini
 desktop.ini
-*.tmp
-*.bak
-*.swp
-*~
 .vscode/
 .idea/
+.cursor/
+.claude/
+*.sublime-*
+
+# Tooling caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
