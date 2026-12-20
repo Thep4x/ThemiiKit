@@ -1,8 +1,9 @@
 /* =====================================================================
-   Cinnabar Ink Tea · Song Porcelain & Seal Theme for Clash Verge Rev
+   Cinnabar Ink Tea · Song Porcelain & Carved Seal Theme for Clash Verge Rev
    ---------------------------------------------------------------------
-   风格：新中式青瓷水墨（天青冰裂宣纸底 × 宋版双线装裱瓷卡 × 端砚描金侧栏
-         × 雕刻朱砂印章徽标 × 竖格题跋信笺 × 白玉朱砂印拨栓开关 × 青瓷玉圭分栏）
+   风格：新中式 × 日系和风青瓷朱砂（天青青海波和纸底纹 × 描金青海波端砚漆屏侧栏
+         × 阳刻朱砂篆印书眉 × 宋瓷双线七宝连环花菱卡 × 雕玉朱砂印推栓开关
+         × 青瓷花窗匾额分栏 × 宋版函套朱砂闲章订阅卡 × 青瓷竹节进度与滚动条）
    适用版本：Clash Verge Rev (Tauri v2 + MUI)
    · 标题使用「钟齐志莽行书」（洒脱行草韵味），正文与列表使用「汇文明朝体」
      （保证节点名、数字与设置项清晰易读），保留 twemoji mozilla 彩色国旗。
@@ -26,14 +27,14 @@
   --porcelain-2:  #ebf2ef;   /* 浅天青 · 卡片标题栏 / 茶牌底 */
   --porcelain-3:  #dce7e3;   /* 青瓷厚边 · 陶瓷底唇阴影 */
   --line:         #c6d6d0;   /* 冰裂细釉线 */
-  --line-strong:  #9eb6ae;   /* 清晰瓷边线 */
+  --line-strong:  #99b3aa;   /* 清晰瓷边线 */
   --cinnabar:     #c23c2c;   /* 朱砂印泥 · 主强调 / 印章 / 主按钮（配白字 > 5.3:1） */
   --cinnabar-dk:  #9b2b1e;   /* 深朱砂 · 悬停 / 漆器厚边 */
   --cinnabar-lt:  #ef6655;   /* 亮朱砂 · 深色侧栏猫猫与选中竖印 */
   --cinnabar-sft: #fae9e6;   /* 淡朱砂水晕 · 选中浅底 */
   --celadon:      #33756c;   /* 秘色青瓷 · 翡翠珠灯 / 播放图标 / 节点分组柱 */
   --celadon-sft:  #e0f0ed;   /* 淡青瓷底 */
-  --gold-line:    rgba(196, 174, 128, .30); /* 端砚描金细线 */
+  --gold-line:    rgba(196, 174, 128, .34); /* 端砚描金细线 */
   --track-off:    #d4e1dd;   /* 开关关闭玉槽 */
   --warn-soft:    #f6edd2;   /* 宣黄提示 */
 
@@ -46,18 +47,18 @@
     0 3px 0 0 var(--porcelain-3),
     0 6px 16px rgba(28, 36, 38, .07),
     inset 0 0 0 3px var(--porcelain),
-    inset 0 0 0 4px rgba(174, 194, 188, .38);
+    inset 0 0 0 4px rgba(164, 188, 180, .42);
   --porcelain-tile:
-    0 2px 0 0 #c5d5cf,
+    0 2px 0 0 #c2d4ce,
     inset 0 1px 0 0 #ffffff;
   --porcelain-well:
     inset 0 2px 5px rgba(28, 36, 38, .08),
     inset 0 -1px 0 rgba(255, 255, 255, .75);
   --pop-shadow:
     0 16px 36px rgba(22, 30, 32, .24),
-    0 3px 0 0 #c6d6d0,
+    0 3px 0 0 #c2d4ce,
     inset 0 0 0 4px var(--porcelain),
-    inset 0 0 0 5px rgba(174, 194, 188, .50);
+    inset 0 0 0 5px rgba(164, 188, 180, .54);
 
   --background-color: var(--glaze-bg) !important;
   --background-color-alpha: rgba(194, 60, 44, .12) !important;
@@ -67,8 +68,8 @@
   --divider-color: var(--line) !important;
   --primary-main: var(--cinnabar) !important;
   --window-border-color: var(--line-strong) !important;
-  --scrollbar-bg: transparent !important;
-  --scrollbar-thumb: #93aba3 !important;
+  --scrollbar-bg: #dde8e4 !important;
+  --scrollbar-thumb: #8ea9a0 !important;
   --border-radius: 6px !important;
 
   color-scheme: light;
@@ -84,13 +85,20 @@ html, body, #root {
   -webkit-font-smoothing: antialiased;
 }
 
-body *:not(.monaco-editor):not(.monaco-editor *):not(svg):not(svg *):not(code):not(pre):not(kbd) {
+button, select, input:not(.inputarea),
+.MuiTypography-root, .MuiButtonBase-root, .MuiButton-root, .MuiToggleButton-root,
+.MuiInputBase-root, .MuiInputBase-input, .MuiInputLabel-root, .MuiFormLabel-root,
+.MuiFormHelperText-root, .MuiFormControlLabel-label, .MuiListItemText-primary,
+.MuiListItemText-secondary, .MuiListSubheader-root, .MuiMenuItem-root,
+.MuiAutocomplete-option, .MuiChip-root, .MuiTab-root, .MuiTableCell-root,
+.MuiTooltip-tooltip, .MuiAlert-root, .MuiSnackbarContent-root,
+.MuiDialogTitle-root, .MuiDialogContentText-root {
   font-family: var(--body-font) !important;
 }
 
 code, pre, kbd,
 .MuiTableCell-root code,
-.MuiDataGrid-root *,
+.MuiDataGrid-root, .MuiDataGrid-cell, .MuiDataGrid-columnHeader,
 [class*="log"] .data,
 [class*="log"] .time {
   font-family: var(--mono-font) !important;
@@ -99,7 +107,7 @@ code, pre, kbd,
 /* 大标题与章节眉使用钟齐志莽行书，字号稍大显露笔意 */
 h1, h2, h3,
 .MuiTypography-h1, .MuiTypography-h2, .MuiTypography-h3, .MuiTypography-h4, .MuiTypography-h5,
-.MuiDialogTitle-root, .MuiDialogTitle-root *,
+.MuiDialogTitle-root, .MuiDialogTitle-root .MuiTypography-root,
 .MuiListSubheader-root,
 .base-page > header > .MuiTypography-root,
 .base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child) .MuiTypography-h6 {
@@ -121,14 +129,19 @@ h1, h2, h3,
 .MuiFormHelperText-root { color: var(--ink-3) !important; }
 .MuiListItemText-primary,
 .MuiFormControlLabel-label,
+.MuiFormLabel-root,
 .MuiDialogContentText-root { color: var(--ink) !important; }
+.MuiFormControlLabel-root.Mui-disabled .MuiFormControlLabel-label { color: var(--ink-3) !important; }
+.MuiInputAdornment-root,
+.MuiInputAdornment-root .MuiTypography-root { color: var(--ink-3) !important; }
 .MuiSvgIcon-root { color: var(--ink-2); }
 .MuiSvgIcon-colorAction,
-.MuiSvgIcon-colorDisabled { color: var(--ink-2) !important; }
+.MuiSvgIcon-colorDisabled,
+.MuiSvgIcon-root[data-testid="InboxRoundedIcon"] { color: var(--ink-2) !important; }
 a { color: var(--cinnabar) !important; }
 
 /* ===================================================================
-   2. 整体骨架（天青宣纸冰裂细纹画布 + 宋版书眉双线顶栏）
+   2. 整体骨架（天青宣纸冰裂细纹画布 + 阳刻朱砂篆印宋版书眉）
    =================================================================== */
 body .layout.MuiPaper-root,
 body .layout.MuiPaper-root:hover {
@@ -138,6 +151,11 @@ body .layout.MuiPaper-root:hover {
   border-radius: 0 !important;
   box-shadow: none !important;
   background-color: var(--glaze-bg) !important;
+  background-image:
+    radial-gradient(ellipse at 90% 8%, rgba(51, 117, 108, .09), transparent 46%),
+    radial-gradient(ellipse at 12% 92%, rgba(194, 60, 44, .045), transparent 44%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg stroke='%2333756c' stroke-opacity='0.12' stroke-width='1'%3E%3Ccircle cx='0' cy='0' r='30' fill='%23e8f0ed'/%3E%3Ccircle cx='0' cy='0' r='21' fill='none'/%3E%3Ccircle cx='0' cy='0' r='12' fill='none'/%3E%3Ccircle cx='60' cy='0' r='30' fill='%23e8f0ed'/%3E%3Ccircle cx='60' cy='0' r='21' fill='none'/%3E%3Ccircle cx='60' cy='0' r='12' fill='none'/%3E%3Ccircle cx='30' cy='15' r='30' fill='%23e8f0ed'/%3E%3Ccircle cx='30' cy='15' r='21' fill='none'/%3E%3Ccircle cx='30' cy='15' r='12' fill='none'/%3E%3Ccircle cx='0' cy='30' r='30' fill='%23e8f0ed'/%3E%3Ccircle cx='0' cy='30' r='21' fill='none'/%3E%3Ccircle cx='0' cy='30' r='12' fill='none'/%3E%3Ccircle cx='60' cy='30' r='30' fill='%23e8f0ed'/%3E%3Ccircle cx='60' cy='30' r='21' fill='none'/%3E%3Ccircle cx='60' cy='30' r='12' fill='none'/%3E%3Ccircle cx='30' cy='45' r='30' fill='%23e8f0ed'/%3E%3Ccircle cx='30' cy='45' r='21' fill='none'/%3E%3Ccircle cx='30' cy='45' r='12' fill='none'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%, 100% 100%, 60px 30px !important;
 }
 
 .layout .layout-content__right .the-content { top: 0 !important; right: 0 !important; bottom: 0 !important; }
@@ -157,29 +175,20 @@ body .layout.MuiPaper-root:hover {
 .windows.layout .the_titlebar .MuiIconButton-root:last-child:hover { background: var(--cinnabar) !important; box-shadow: none !important; }
 .windows.layout .the_titlebar .MuiIconButton-root:last-child:hover .MuiSvgIcon-root { color: #ffffff !important; }
 
-/* 天青釉色底：淡雅宣纸交叉丝纹 + 远山青岚微晕（fixed 锁齐纹路零错缝） */
+/* 右侧滚动画布透明透出根容器「青海波」细纹，零错缝且避免主线程滚动重绘 */
 .layout-content__right,
 .base-container,
-.base-container > section {
-  background-color: var(--glaze-bg) !important;
-  background-image:
-    repeating-linear-gradient(45deg, rgba(51, 117, 108, .026) 0 1px, transparent 1px 16px),
-    repeating-linear-gradient(-45deg, rgba(164, 142, 102, .022) 0 1px, transparent 1px 16px),
-    radial-gradient(ellipse at 90% 8%, rgba(51, 117, 108, .09), transparent 46%),
-    radial-gradient(ellipse at 12% 92%, rgba(194, 60, 44, .05), transparent 44%),
-    linear-gradient(180deg, #e4edeb 0%, #edf3f1 100%) !important;
-  background-attachment: fixed !important;
-}
+.base-container > section,
 .base-page { background: transparent !important; }
 
-/* 页面顶部标题栏：宋版双线书眉 + 题首方寸朱砂小印 */
+/* 页面顶部标题栏：宋版双线书眉 + 题首阳刻朱砂篆印方章 + 句尾青瓷云菱 */
 .base-page > header {
   background: var(--porcelain) !important;
   background-image: linear-gradient(180deg, #fcfefd 0%, #f5f9f7 100%) !important;
   border-bottom: 1.5px solid var(--line-strong) !important;
   box-shadow:
     inset 0 -3px 0 #f4f8f6,
-    inset 0 -4px 0 rgba(194, 60, 44, .28),
+    inset 0 -4px 0 rgba(194, 60, 44, .30),
     0 3px 12px rgba(28, 36, 38, .05) !important;
   z-index: 3;
 }
@@ -188,27 +197,39 @@ body .layout.MuiPaper-root:hover {
   color: var(--ink) !important;
   text-shadow: 1px 1px 0 rgba(255, 255, 255, .9);
 }
+/* 题首阳刻朱砂篆印方章 SVG */
 .base-page > header > .MuiTypography-root::before {
   content: "";
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 19px;
+  height: 19px;
   margin-right: 10px;
   vertical-align: middle;
   transform: translateY(-2px);
-  border-radius: 2px;
-  background: var(--cinnabar);
-  box-shadow: 0 0 0 1.5px var(--porcelain), 0 0 0 2.5px rgba(194, 60, 44, .52);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect x='1' y='1' width='20' height='20' rx='3' fill='%23c23c2c'/%3E%3Crect x='3.4' y='3.4' width='15.2' height='15.2' rx='1.5' fill='none' stroke='%23fff8f6' stroke-width='1.2'/%3E%3Cpath fill='none' stroke='%23fff8f6' stroke-width='1.35' stroke-linecap='square' d='M6.5 7.5h9M11 7.5v7.5M7 11.2h8M7 14.8h8'/%3E%3C/svg%3E") center / contain no-repeat;
 }
+/* 题尾青瓷回纹小菱饰 */
+.base-page > header > .MuiTypography-root::after {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-left: 10px;
+  vertical-align: middle;
+  transform: translateY(-1px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpolygon points='10,1 19,10 10,19 1,10' fill='none' stroke='%2333756c' stroke-width='1.8'/%3E%3Crect x='7.8' y='7.8' width='4.4' height='4.4' fill='%2333756c'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.base-page > header .MuiBox-root { color: var(--ink) !important; }
 
 /* ===================================================================
-   3. 侧边栏（端砚墨青漆屏 + 描金竖纹 + 墨池流量牌 + 朱砂名帖）
+   3. 侧边栏（端砚墨青描金青海波漆屏 + 描金角饰墨池牌 + 朱砂名帖）
    =================================================================== */
 .layout-content__left {
   background-color: var(--inkstone) !important;
   background-image:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, .016) 0 1px, transparent 1px 12px),
-    linear-gradient(180deg, #1f2b2d 0%, #182224 100%) !important;
+    linear-gradient(180deg, rgba(31, 43, 45, .44) 0%, rgba(20, 29, 31, .62) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='30' viewBox='0 0 60 30'%3E%3Cg stroke='%23c4ae80' stroke-opacity='0.11' stroke-width='0.95'%3E%3Ccircle cx='0' cy='0' r='30' fill='%231b2628'/%3E%3Ccircle cx='0' cy='0' r='21' fill='none'/%3E%3Ccircle cx='0' cy='0' r='12' fill='none'/%3E%3Ccircle cx='60' cy='0' r='30' fill='%231b2628'/%3E%3Ccircle cx='60' cy='0' r='21' fill='none'/%3E%3Ccircle cx='60' cy='0' r='12' fill='none'/%3E%3Ccircle cx='30' cy='15' r='30' fill='%231b2628'/%3E%3Ccircle cx='30' cy='15' r='21' fill='none'/%3E%3Ccircle cx='30' cy='15' r='12' fill='none'/%3E%3Ccircle cx='0' cy='30' r='30' fill='%231b2628'/%3E%3Ccircle cx='0' cy='30' r='21' fill='none'/%3E%3Ccircle cx='0' cy='30' r='12' fill='none'/%3E%3Ccircle cx='60' cy='30' r='30' fill='%231b2628'/%3E%3Ccircle cx='60' cy='30' r='21' fill='none'/%3E%3Ccircle cx='60' cy='30' r='12' fill='none'/%3E%3Ccircle cx='30' cy='45' r='30' fill='%231b2628'/%3E%3Ccircle cx='30' cy='45' r='21' fill='none'/%3E%3Ccircle cx='30' cy='45' r='12' fill='none'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100%, 60px 30px !important;
   border-right: 2px solid #101719 !important;
   box-shadow:
     inset -1px 0 0 var(--gold-line),
@@ -221,7 +242,7 @@ body .layout.MuiPaper-root:hover {
 
 .layout-content__left .the-logo {
   color: #edf3f1 !important;
-  border-bottom: 1px solid rgba(196, 174, 128, .22);
+  border-bottom: 1px solid rgba(196, 174, 128, .26);
   box-shadow: 0 1px 0 rgba(0, 0, 0, .28);
   margin-bottom: 6px !important;
 }
@@ -247,9 +268,14 @@ body .layout.MuiPaper-root:hover {
 .layout-content__left .MuiListItemText-primary { color: #d4e0dc !important; }
 .layout-content__left .MuiSvgIcon-root { color: #8fa6a0 !important; }
 
-/* 侧栏底部实时流量：端砚墨池描金计流牌 */
+/* 侧栏底部实时流量：端砚墨池描金计流牌 + 金线回纹角标 */
 .layout-content__left .the-traffic {
-  background: var(--inkstone-dp) !important;
+  background-color: var(--inkstone-dp) !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23c4ae80' stroke-opacity='0.52' stroke-width='1.2' d='M1 13V1h12M4.5 9.5V4.5h5'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath fill='none' stroke='%23c4ae80' stroke-opacity='0.52' stroke-width='1.2' d='M13 1v12H1M9.5 4.5v5h-5'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: left 4px top 4px, right 4px bottom 4px !important;
   border: 1px solid var(--gold-line) !important;
   border-radius: 5px !important;
   margin: 5px 10px 3px !important;
@@ -257,11 +283,11 @@ body .layout.MuiPaper-root:hover {
   box-shadow: inset 0 2px 6px rgba(0, 0, 0, .38), inset 0 0 0 2px rgba(196, 174, 128, .06) !important;
 }
 .layout-content__left .the-traffic > div { padding: 0 10px !important; }
-.layout.layout--nav-collapsed .layout-content__left .the-traffic { margin: 4px 4px 2px !important; }
+.layout.layout--nav-collapsed .layout-content__left .the-traffic { background-image: none !important; margin: 4px 4px 2px !important; }
 .layout.layout--nav-collapsed .layout-content__left .the-traffic > div { padding: 0 4px !important; }
-.layout-content__left .the-traffic * { color: #dad2bd !important; }
+.layout-content__left .the-traffic * { color: #dfd6be !important; }
 
-/* 侧栏导航项：文人名帖 × 朱砂漆牌选中态 */
+/* 侧栏导航项：文人名帖 × 朱砂漆牌选中态 + 右侧朱砂小花印 */
 .layout-content__left .MuiListItemButton-root {
   background: transparent !important;
   border: 1px solid transparent !important;
@@ -269,42 +295,53 @@ body .layout.MuiPaper-root:hover {
   margin: 3px 10px !important;
   padding-top: 7px !important;
   padding-bottom: 7px !important;
-  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease !important;
+  transition: background-color .15s ease, border-color .15s ease !important;
 }
 .layout.layout--nav-collapsed .layout-content__left .MuiListItemButton-root { margin: 6px auto !important; padding: 0 !important; border-radius: 6px !important; }
 .layout-content__left .MuiListItemButton-root:hover {
   background: var(--inkstone-hi) !important;
-  border-color: rgba(196, 174, 128, .22) !important;
+  border-color: rgba(196, 174, 128, .24) !important;
 }
 .layout-content__left .MuiListItemButton-root.Mui-selected,
 .layout-content__left .MuiListItemButton-root.Mui-selected:hover {
-  background: linear-gradient(90deg, rgba(194, 60, 44, .34) 0%, rgba(194, 60, 44, .14) 100%) !important;
-  border: 1px solid rgba(239, 102, 85, .44) !important;
+  background-color: rgba(194, 60, 44, .26) !important;
+  background-image: linear-gradient(90deg, rgba(194, 60, 44, .36) 0%, rgba(194, 60, 44, .12) 100%) !important;
+  border: 1px solid rgba(239, 102, 85, .48) !important;
   box-shadow:
     inset 4px 0 0 0 var(--cinnabar-lt),
     inset 0 1px 0 rgba(255, 232, 224, .14),
     0 2px 8px rgba(10, 14, 15, .28) !important;
+}
+.layout:not(.layout--nav-collapsed) .layout-content__left .MuiListItemButton-root.Mui-selected {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 18 18'%3E%3Cpolygon points='9,1 17,9 9,17 1,9' fill='%23ef6655'/%3E%3Cpolygon points='9,4.5 13.5,9 9,13.5 4.5,9' fill='none' stroke='%23fff3ee' stroke-width='1.1'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, rgba(194, 60, 44, .36) 0%, rgba(194, 60, 44, .12) 100%) !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: right 10px center, left top !important;
 }
 .layout-content__left .MuiListItemButton-root.Mui-selected .MuiTypography-root,
 .layout-content__left .MuiListItemButton-root.Mui-selected .MuiListItemText-primary { color: #ffffff !important; font-weight: 600 !important; }
 .layout-content__left .MuiListItemButton-root.Mui-selected .MuiSvgIcon-root { color: var(--cinnabar-lt) !important; }
 
 /* ===================================================================
-   4. 卡片 / 面板（宋版双线装裱瓷卡 + 雕刻朱砂印章 + 青瓷玉环小卡）
+   4. 卡片 / 面板（宋版双线装裱青瓷回纹角饰卡 + 雕刻朱砂方印 + 青瓷玉环小卡）
    =================================================================== */
 body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   background-color: var(--porcelain) !important;
   background-image: none !important;
   color: var(--ink) !important;
-  border: 1px solid #b6cac3 !important;
+  border: 1px solid #b0c6be !important;
   border-radius: 6px !important;
   box-shadow: var(--porcelain-card) !important;
 }
 
+/* 首页 / 设置页顶层瓷卡：宋式青瓷素雅回纹角饰 */
 .base-content > .MuiGrid-container > .MuiGrid-root > * {
   background-color: var(--porcelain) !important;
-  background-image: none !important;
-  border: 1px solid #b6cac3 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%2333756c' stroke-opacity='0.24' stroke-width='1.4' d='M21 3v18H3M17 9v8H9M13 13v2h2'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 7px bottom 7px !important;
+  border: 1px solid #b0c6be !important;
   border-radius: 6px !important;
   box-shadow: var(--porcelain-card) !important;
   margin: 4px 4px 14px !important;
@@ -313,13 +350,16 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 }
 .base-content > .MuiGrid-container > .MuiGrid-root > :only-child { height: calc(100% - 18px) !important; }
 
-/* 首页 EnhancedCard 标题栏：青瓷斜纹釉带 + 细白高光线 */
+/* 首页 EnhancedCard 标题栏：新中式 × 日系「七宝连环」青瓷花菱眉带 + 鱼尾角饰 */
 .base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child) {
   background-color: #eaf2ef !important;
   background-image:
-    repeating-linear-gradient(-45deg, rgba(51, 117, 108, .035) 0 4px, transparent 4px 10px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14' viewBox='0 0 26 14'%3E%3Cpath fill='none' stroke='%2333756c' stroke-opacity='0.30' stroke-width='1.2' d='M1 7h6l4-5 4 5-4 5-4-5m10 0h8'/%3E%3Crect x='9.5' y='5.5' width='3' height='3' fill='%23c23c2c' fill-opacity='0.50'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%2333756c' stroke-opacity='0.095' stroke-width='1'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='32' cy='0' r='16'/%3E%3Ccircle cx='0' cy='32' r='16'/%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3C/g%3E%3C/svg%3E"),
     linear-gradient(180deg, #eef5f2 0%, #e4eeea 100%) !important;
-  border-bottom: 1.5px solid #b8cbc5 !important;
+  background-repeat: no-repeat, repeat, no-repeat !important;
+  background-position: right 14px center, 0 0, 0 0 !important;
+  border-bottom: 1.5px solid #b4c9c2 !important;
   box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .75), inset 0 1px 0 rgba(255, 255, 255, .85) !important;
   min-height: 52px;
 }
@@ -337,7 +377,7 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   background: linear-gradient(145deg, #cf4635 0%, #aa2d1f 100%) !important;
   border: 1px solid #8f2216 !important;
   box-shadow:
-    inset 0 0 0 2px rgba(255, 248, 246, .42),
+    inset 0 0 0 2px rgba(255, 248, 246, .46),
     0 2px 5px rgba(170, 45, 31, .28) !important;
 }
 .base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child)
@@ -345,13 +385,14 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   color: #ffffff !important;
 }
 
-/* 首页「流量统计」内嵌小卡：青瓷釉顶茶垫 + 秘色青玉环徽标 */
+/* 首页「流量统计」内嵌小卡：青瓷釉顶宣纸竖格茶垫 + 秘色青玉环徽标 */
 .base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root {
-  background: var(--porcelain-0) !important;
+  background-color: var(--porcelain-0) !important;
+  background-image: repeating-linear-gradient(90deg, transparent 0 23px, rgba(153, 179, 170, .14) 23px 24px) !important;
   border: 1px solid var(--line) !important;
   border-top: 2.5px solid var(--celadon) !important;
   border-radius: 5px !important;
-  box-shadow: 0 2px 0 0 #dce7e3, inset 0 1px 0 #ffffff !important;
+  box-shadow: 0 2px 0 0 #d5e2dd, inset 0 1px 0 #ffffff !important;
   margin: 3px !important;
 }
 .base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root > .MuiGrid-root:first-child {
@@ -359,7 +400,7 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   height: 30px !important;
   border-radius: 50% !important;
   background: var(--celadon-sft) !important;
-  border: 1.5px solid rgba(51, 117, 108, .42) !important;
+  border: 1.5px solid rgba(51, 117, 108, .44) !important;
   box-shadow: inset 0 0 0 2px #ffffff !important;
 }
 .base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root > .MuiGrid-root:first-child .MuiSvgIcon-root {
@@ -369,7 +410,7 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 /* 首页「当前节点」卡片：宣纸竖格信息条 + 瓷框下拉选单 */
 .base-content > .MuiGrid-container .MuiBox-root:has(+ .MuiBox-root [role="combobox"]) {
   background-color: #f4f8f6 !important;
-  background-image: repeating-linear-gradient(90deg, transparent 0 23px, rgba(158, 182, 174, .16) 23px 24px) !important;
+  background-image: repeating-linear-gradient(90deg, transparent 0 23px, rgba(153, 179, 170, .16) 23px 24px) !important;
   border: 1px dashed var(--line-strong) !important;
   border-radius: 5px !important;
   box-shadow: var(--porcelain-well) !important;
@@ -383,9 +424,35 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 .MuiBox-root:has(> [role="combobox"]):hover > fieldset,
 .MuiBox-root:has(> [role="combobox"]):focus-within > fieldset { border: 1.5px solid var(--cinnabar) !important; }
 .MuiBox-root:has(> [role="combobox"]) > fieldset > legend { color: var(--celadon) !important; background: var(--porcelain) !important; padding: 0 6px !important; }
+.MuiBox-root:has(> [role="combobox"]) [role="combobox"] { color: var(--ink) !important; }
+.MuiBox-root:has(> [role="combobox"]) [role="combobox"].Mui-disabled { color: var(--ink-3) !important; }
+.MuiBox-root:has(> [role="combobox"]) .MuiSvgIcon-root { color: var(--celadon) !important; }
+
+/* 首页「网络测试」内嵌小卡（TestBox）：宣纸竖格青瓷茶签 */
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]) {
+  background-color: var(--porcelain-0) !important;
+  background-image: repeating-linear-gradient(90deg, transparent 0 21px, rgba(153, 179, 170, .12) 21px 22px) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-top: 2px solid var(--celadon) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 2px 0 0 #d5e2dd !important;
+  transition: border-color .14s ease, background-color .14s ease !important;
+}
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]):hover {
+  background-color: #fffaf8 !important;
+  border-color: var(--cinnabar) !important;
+}
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]) [data-sortable-handle],
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]) [data-sortable-handle] .MuiBox-root {
+  color: var(--ink) !important;
+}
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]) .the-check {
+  color: var(--cinnabar) !important;
+}
 
 /* ===================================================================
-   5. 首页「网络设置 / 代理模式」：青瓷茶牌 × 朱砂丝线 × 竖格题跋笺 × 青瓷茶盘
+   5. 首页「网络设置 / 代理模式」：宋瓷茶牌 × 朱砂丝线 × 竖格题跋笺 × 青瓷茶盘
    =================================================================== */
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) { padding: 2px 0 0 !important; gap: 9px !important; }
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root { margin-top: 10px !important; margin-bottom: 10px !important; }
@@ -394,27 +461,36 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root {
   background: linear-gradient(180deg, #f7fbf9 0%, #ebf2ef 100%) !important;
   color: var(--ink-2) !important;
-  border: 1px solid #b6cac3 !important;
+  border: 1px solid #b2c7c0 !important;
   border-radius: 5px !important;
-  box-shadow: 0 3px 0 0 #c1d3cd, inset 0 1px 0 #ffffff !important;
+  box-shadow: 0 3px 0 0 #c0d2cc, inset 0 1px 0 #ffffff !important;
   margin: 2px 2px 6px !important;
-  transition: transform .13s ease, background-color .13s ease, border-color .13s ease, box-shadow .13s ease !important;
+  transition: transform .13s ease, background-color .13s ease, border-color .13s ease !important;
 }
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root:hover {
   background: linear-gradient(180deg, #fff8f6 0%, #faeae7 100%) !important;
-  border-color: rgba(194, 60, 44, .50) !important;
+  border-color: rgba(194, 60, 44, .52) !important;
   transform: translateY(-1px) !important;
 }
-/* 选中：按压落印的朱砂镶边茶牌 */
+/* 选中：按压落印的朱砂镶边茶牌 + 右下朱砂方印暗戳 */
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2,
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2:hover {
-  background: linear-gradient(180deg, #fef4f2 0%, #f9e2de 100%) !important;
+  background-color: #fbe9e5 !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 16 16'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='none' stroke='%23c23c2c' stroke-opacity='0.28' stroke-width='1.3'/%3E%3Cpath fill='none' stroke='%23c23c2c' stroke-opacity='0.28' stroke-width='1.2' d='M4.5 5.5h7M8 5.5v5.5M5 8.5h6'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fef4f2 0%, #f9e2de 100%) !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: right 6px bottom 5px, 0 0 !important;
   border: 1.5px solid var(--cinnabar) !important;
   transform: translateY(2px) !important;
   box-shadow:
     0 1px 0 0 #cf938a,
-    inset 0 0 0 2px rgba(255, 255, 255, .72),
+    inset 0 0 0 2px rgba(255, 255, 255, .74),
     inset 0 -2px 0 rgba(194, 60, 44, .14) !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root .MuiTypography-root,
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root .MuiSvgIcon-root {
+  color: var(--ink-2) !important;
 }
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2 .MuiTypography-root,
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2 .MuiSvgIcon-root {
@@ -439,16 +515,20 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   box-shadow: 0 0 0 2px var(--porcelain), 0 1px 3px rgba(32, 82, 75, .38) !important;
 }
 
-/* 说明框：传统竖格信笺题跋条 */
+/* 说明框：传统竖格信笺题跋条 + 右侧朱砂回纹小印 */
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root > .MuiTypography-caption {
   background-color: var(--porcelain-0) !important;
-  background-image: repeating-linear-gradient(90deg, transparent 0 23px, rgba(158, 182, 174, .15) 23px 24px) !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20'%3E%3Crect x='2' y='2' width='16' height='16' rx='2' fill='none' stroke='%23c23c2c' stroke-opacity='0.34' stroke-width='1.4'/%3E%3Crect x='6' y='6' width='8' height='8' fill='none' stroke='%23c23c2c' stroke-opacity='0.34' stroke-width='1.2'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(153, 179, 170, .15) 23px 24px) !important;
+  background-repeat: no-repeat, repeat !important;
+  background-position: right 10px center, 0 0 !important;
   color: var(--ink-2) !important;
   border: 1px solid var(--line) !important;
   border-left: 3.5px solid var(--cinnabar) !important;
   border-radius: 5px !important;
   box-shadow: var(--porcelain-well) !important;
-  padding: 7px 11px !important;
+  padding: 7px 32px 7px 11px !important;
   font-size: 12.5px !important;
 }
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root > .MuiTypography-caption .MuiSvgIcon-root {
@@ -456,9 +536,10 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   opacity: 1 !important;
 }
 
-/* 开关托盘：内凹青瓷茶盘 */
+/* 开关托盘：内凹青瓷七宝和纸茶盘 */
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root {
-  background: #eaf1ee !important;
+  background-color: #eaf1ee !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%2333756c' stroke-opacity='0.08' stroke-width='1'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='32' cy='0' r='16'/%3E%3Ccircle cx='0' cy='32' r='16'/%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3C/g%3E%3C/svg%3E") !important;
   border: 1px dashed var(--line-strong) !important;
   border-radius: 5px !important;
   box-shadow: var(--porcelain-well) !important;
@@ -470,9 +551,9 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 .base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root [data-testid="PauseCircleOutlineRoundedIcon"] { color: var(--ink-3) !important; opacity: .55; }
 
 /* ===================================================================
-   6. 宋瓷漆匣 × 白玉朱砂印推栓开关（方寸雕玉滑块 + 漆器滑槽 + 竖/环刻度）
+   6. 宋瓷漆匣 × 雕刻白玉朱砂篆印推栓开关（青瓷回纹玉块 ↔ 阳刻朱砂小印）
    =================================================================== */
-.MuiSwitch-root { width: 54px !important; height: 26px !important; padding: 0 !important; margin: 0 4px !important; overflow: visible !important; flex-shrink: 0; cursor: pointer; }
+.MuiSwitch-root { width: 56px !important; height: 28px !important; padding: 0 !important; margin: 0 4px !important; overflow: visible !important; flex-shrink: 0; cursor: pointer; }
 .MuiSwitch-root .MuiSwitch-track {
   box-sizing: border-box !important;
   width: 100% !important;
@@ -481,9 +562,9 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   border-radius: 4px !important;
   opacity: 1 !important;
   background-color: var(--track-off) !important;
-  border: 1.5px solid #8ea89f !important;
-  box-shadow: inset 0 2px 4px rgba(28, 36, 38, .15), 0 1px 0 #ffffff !important;
-  transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+  border: 1.5px solid #88a49b !important;
+  box-shadow: inset 0 2px 4px rgba(28, 36, 38, .16), 0 1px 0 #ffffff !important;
+  transition: background-color .18s ease, border-color .18s ease !important;
 }
 .MuiSwitch-root .MuiSwitch-track::before,
 .MuiSwitch-root .MuiSwitch-track::after { content: "" !important; position: absolute !important; top: 50% !important; transform: translateY(-50%) !important; transition: opacity .15s ease !important; }
@@ -493,50 +574,47 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 .MuiSwitch-root .MuiSwitch-switchBase { padding: 0 !important; margin: 0 !important; top: 4px !important; left: 4px !important; color: transparent !important; background: transparent !important; transition: transform .18s cubic-bezier(.25, .8, .25, 1) !important; }
 .MuiSwitch-root .MuiSwitch-switchBase:hover { background: transparent !important; }
 
-/* 关闭态滑块：温润青瓷方玉块（带双线细框） */
+/* 关闭态滑块：雕青瓷回纹方玉块 */
 .MuiSwitch-root .MuiSwitch-thumb {
   box-sizing: border-box !important;
-  width: 18px !important;
-  height: 18px !important;
+  width: 20px !important;
+  height: 20px !important;
   border-radius: 3px !important;
   background-color: #fafcfb !important;
-  background-image: linear-gradient(145deg, #ffffff 0%, #ebf2ef 100%) !important;
-  border: 1px solid #8fa8a0 !important;
-  box-shadow:
-    inset 0 0 0 2px #ffffff,
-    inset 0 0 0 3px rgba(51, 117, 108, .38),
-    0 1px 3px rgba(28, 36, 38, .26) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='2.5' y='2.5' width='15' height='15' rx='1.5' fill='none' stroke='%2333756c' stroke-opacity='0.65' stroke-width='1.3'/%3E%3Crect x='6.5' y='6.5' width='7' height='7' fill='none' stroke='%2333756c' stroke-opacity='0.55' stroke-width='1.2'/%3E%3C/svg%3E") !important;
+  background-size: 16px 16px !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  border: 1.5px solid #88a49b !important;
+  box-shadow: 0 1px 3px rgba(28, 36, 38, .26) !important;
 }
 .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked { transform: translateX(28px) !important; }
-/* 开启态轨道：朱砂大漆推槽 */
+/* 开启态轨道：朱砂大漆描金推槽 */
 .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
   background: linear-gradient(180deg, #c94030 0%, #ab2e20 100%) !important;
   border-color: #841f14 !important;
-  box-shadow: inset 0 2px 4px rgba(70, 14, 8, .28), 0 0 8px rgba(194, 60, 44, .22) !important;
+  box-shadow: inset 0 2px 4px rgba(70, 14, 8, .28), inset 0 0 0 1px rgba(255, 224, 184, .18), 0 0 8px rgba(194, 60, 44, .22) !important;
   opacity: 1 !important;
 }
 .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track::before { opacity: 1 !important; }
 .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track::after { opacity: 0 !important; }
-/* 开启态滑块：落印朱砂白玉印（中心方寸朱砂印芯 + 细红印边） */
+/* 开启态滑块：阳刻朱砂篆印白玉章 */
 .MuiSwitch-root .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb {
   background-color: #fffdfb !important;
-  background-image: linear-gradient(var(--cinnabar), var(--cinnabar)) !important;
-  background-size: 6px 6px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='2.2' y='2.2' width='15.6' height='15.6' rx='2' fill='%23c23c2c'/%3E%3Crect x='4.3' y='4.3' width='11.4' height='11.4' rx='1' fill='none' stroke='%23fff8f6' stroke-width='1.1'/%3E%3Cpath fill='none' stroke='%23fff8f6' stroke-width='1.2' d='M6.8 7.6h6.4M10 7.6v5.2M7.2 10.4h5.6'/%3E%3C/svg%3E") !important;
+  background-size: 16px 16px !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
   border-color: #841f14 !important;
-  box-shadow:
-    inset 0 0 0 2px #fffdfb,
-    inset 0 0 0 3px rgba(194, 60, 44, .48),
-    0 1px 3px rgba(70, 14, 8, .36) !important;
+  box-shadow: 0 1px 3px rgba(70, 14, 8, .38) !important;
 }
 .MuiSwitch-root .MuiSwitch-switchBase.Mui-disabled + .MuiSwitch-track { opacity: .45 !important; }
 
-.MuiSwitch-sizeSmall { width: 42px !important; height: 22px !important; }
+.MuiSwitch-sizeSmall { width: 44px !important; height: 22px !important; }
 .MuiSwitch-sizeSmall .MuiSwitch-switchBase { top: 3px !important; left: 3px !important; }
-.MuiSwitch-sizeSmall .MuiSwitch-thumb { width: 16px !important; height: 16px !important; }
-.MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked { transform: translateX(20px) !important; }
-.MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb { background-size: 5px 5px !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-thumb { width: 16px !important; height: 16px !important; background-size: 12px 12px !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked { transform: translateX(22px) !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb { background-size: 12px 12px !important; }
 .MuiSwitch-sizeSmall .MuiSwitch-track::before { left: 7px !important; height: 7px !important; }
 .MuiSwitch-sizeSmall .MuiSwitch-track::after { right: 6px !important; width: 4px !important; height: 4px !important; }
 
@@ -552,7 +630,7 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   border: 1px solid var(--line-strong) !important;
   border-radius: 5px !important;
   box-shadow: var(--porcelain-tile) !important;
-  transition: transform .10s ease, background-color .13s ease, border-color .13s ease, box-shadow .13s ease !important;
+  transition: transform .10s ease, background-color .13s ease, border-color .13s ease !important;
 }
 .MuiButton-root:hover, .MuiToggleButton-root:hover, .MuiFab-root:hover {
   background: linear-gradient(180deg, #fff9f8 0%, #faeae7 100%) !important;
@@ -567,7 +645,7 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   background: linear-gradient(180deg, #cf4635 0%, #b53223 100%) !important;
   border-color: #8f2216 !important;
   color: #ffffff !important;
-  box-shadow: 0 2px 0 0 #7b1d12, inset 0 0 0 1.5px rgba(255, 250, 248, .22) !important;
+  box-shadow: 0 2px 0 0 #7b1d12, inset 0 0 0 1.5px rgba(255, 250, 248, .26) !important;
 }
 .MuiButton-contained .MuiSvgIcon-root,
 .MuiButton-contained .MuiTypography-root,
@@ -607,7 +685,8 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   color: #b52b27 !important;
 }
 .MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped):hover { background: var(--cinnabar-sft) !important; color: #b52b27 !important; box-shadow: none !important; }
-.MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped) .MuiSvgIcon-root { color: #b52b27 !important; }
+.MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped) .MuiSvgIcon-root,
+.MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped) .MuiTypography-root { color: #b52b27 !important; }
 
 /* 青瓷玉圭分段切换条：凹槽托盘 + 浮起白玉朱砂底线片 */
 .MuiButtonGroup-root {
@@ -650,6 +729,7 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
    8. 弹窗 / 菜单 / 提示气泡 / 通知（100% 不透明宋瓷双线卷匣）
    =================================================================== */
 .MuiDialog-root .MuiDialog-paper.MuiPaper-root,
+.MuiDrawer-paper.MuiPaper-root,
 .MuiPopover-root .MuiPaper-root,
 .MuiPopper-root .MuiPaper-root,
 .MuiMenu-paper.MuiPaper-root,
@@ -657,25 +737,73 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   background: #fafcfb !important;
   background-color: #fafcfb !important;
   color: var(--ink) !important;
-  border: 1.5px solid #8fa8a0 !important;
+  border: 1.5px solid #8aa59c !important;
   border-radius: 8px !important;
   box-shadow: var(--pop-shadow) !important;
 }
 .MuiDialog-root .MuiDialogContent-root { background-color: #fafcfb !important; color: var(--ink) !important; }
+.MuiDialog-root .MuiDialogContent-root > .MuiBox-root,
+.MuiDialog-root .MuiDialogContent-root :is(h1, h2, h3, h4, h5, h6, td, th, dt, dd),
+.MuiDialog-root .MuiDialogContent-root p:not(.MuiFormHelperText-root),
+.MuiDialog-root .MuiDialogContent-root li:not(.MuiMenuItem-root) { color: var(--ink) !important; }
+.MuiDialog-root .MuiDialogContent-root blockquote { color: var(--ink-2) !important; border-left-color: var(--celadon) !important; }
+.MuiDialog-root .MuiDialogContent-root code,
+.MuiDialog-root .MuiDialogContent-root pre { background-color: var(--porcelain-2) !important; color: var(--cinnabar) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root { background-color: transparent !important; color: var(--ink) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root .MuiListItemText-secondary span:not([class*="Mui"]) { color: var(--ink-2) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiDivider-vertical),
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has([data-sortable-handle]),
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiCheckbox-root) {
+  background-color: var(--porcelain-0) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 6px !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiDivider-vertical):hover,
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has([data-sortable-handle]):hover,
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiCheckbox-root):hover {
+  background-color: var(--celadon-sft) !important;
+  border-color: var(--celadon) !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root { background-color: transparent !important; color: var(--ink) !important; border-radius: 5px !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root:hover { background-color: rgba(235, 242, 239, .82) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root.Mui-selected { background-color: var(--cinnabar-sft) !important; box-shadow: inset 3.5px 0 0 0 var(--cinnabar) !important; }
+.MuiDialog-root fieldset.MuiBox-root { border-color: var(--line-strong) !important; background: var(--porcelain-0) !important; }
+.MuiDialog-root fieldset.MuiBox-root > legend { background-color: #fafcfb !important; background-image: none !important; color: var(--celadon) !important; padding: 0 6px !important; }
+.MuiDialog-root .list { background-color: var(--porcelain-0) !important; border-color: var(--line-strong) !important; }
+.MuiDialog-root .list .item { background-color: var(--porcelain-2) !important; color: var(--ink) !important; border-color: var(--line-strong) !important; }
+.MuiDialog-root .list .delimiter { color: var(--ink-3) !important; }
+.MuiDialog-root .MuiListItemText-primary span[style*="gray"] { color: var(--ink-3) !important; }
+.MuiDialog-root [data-setting-target*="allowedOrigins"] div[style*="background"] { background-color: var(--porcelain-2) !important; border: 1px solid var(--line-strong) !important; }
+.MuiDialog-root [data-setting-target*="allowedOrigins"] div[style*="color"] { color: var(--ink-2) !important; }
+.MuiDialog-root [data-settings-dialog="network-interface-viewer"] .MuiBox-root { color: var(--ink) !important; }
+.MuiDialog-root [data-settings-dialog="network-interface-viewer"] .MuiBox-root:has(> .MuiIconButton-root) { background: var(--porcelain-0) !important; border: 1px solid var(--line-strong) !important; }
+.MuiAccordionSummary-root, .MuiAccordionDetails-root { color: var(--ink) !important; }
 .MuiBackdrop-root:not(.MuiBackdrop-invisible) { background-color: rgba(24, 32, 34, .44) !important; }
+
+/* 弹窗标题：青瓷七宝连环釉带 + 右侧阳刻朱砂方印暗戳（不干扰 flex 排版） */
 .MuiDialogTitle-root {
   font-size: 21px !important;
   color: var(--ink) !important;
   background-color: #eaf2ef !important;
-  background-image: repeating-linear-gradient(-45deg, rgba(51, 117, 108, .035) 0 4px, transparent 4px 10px) !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Crect x='2' y='2' width='18' height='18' rx='2.5' fill='none' stroke='%23c23c2c' stroke-opacity='0.34' stroke-width='1.5'/%3E%3Crect x='5' y='5' width='12' height='12' rx='1' fill='none' stroke='%23c23c2c' stroke-opacity='0.32' stroke-width='1.1'/%3E%3Cpath fill='none' stroke='%23c23c2c' stroke-opacity='0.34' stroke-width='1.2' d='M7.5 8.5h7M11 8.5v5.5M8 11.5h6'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%2333756c' stroke-opacity='0.09' stroke-width='1'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='32' cy='0' r='16'/%3E%3Ccircle cx='0' cy='32' r='16'/%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat, repeat !important;
+  background-position: right 16px center, 0 0 !important;
   border-bottom: 1.5px solid #b8cbc5 !important;
   box-shadow: inset 4px 0 0 var(--cinnabar), inset 0 -2px 0 rgba(194, 60, 44, .22) !important;
   margin-bottom: 8px !important;
 }
 .MuiDialogActions-root { background: #fafcfb !important; border-top: 1px dashed var(--line-strong) !important; padding: 10px 16px !important; }
-.MuiMenuItem-root { color: var(--ink) !important; border-radius: 4px !important; margin: 2px 6px !important; }
-.MuiMenuItem-root:hover { background: var(--porcelain-2) !important; }
-.MuiMenuItem-root.Mui-selected, .MuiMenuItem-root.Mui-selected:hover {
+.MuiMenuItem-root,
+.MuiAutocomplete-option { color: var(--ink) !important; border-radius: 4px !important; margin: 2px 6px !important; }
+.MuiMenuItem-root:hover,
+.MuiAutocomplete-option:hover,
+.MuiAutocomplete-option.Mui-focused { background: var(--porcelain-2) !important; }
+.MuiMenuItem-root.Mui-selected,
+.MuiMenuItem-root.Mui-selected:hover,
+.MuiAutocomplete-option[aria-selected="true"],
+.MuiAutocomplete-option[aria-selected="true"].Mui-focused {
   background: var(--cinnabar-sft) !important;
   color: var(--cinnabar) !important;
   font-weight: 600 !important;
@@ -684,6 +812,7 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
 .MuiMenuItem-root.Mui-selected .MuiTypography-root,
 .MuiMenuItem-root.Mui-selected .MuiListItemText-primary,
 .MuiMenuItem-root.Mui-selected .MuiSvgIcon-root { color: var(--cinnabar) !important; }
+.MuiAutocomplete-noOptions, .MuiAutocomplete-loading { color: var(--ink-3) !important; }
 
 .MuiTooltip-tooltip {
   background: var(--inkstone) !important;
@@ -702,32 +831,49 @@ body .MuiSnackbarContent-root, body .MuiAlert-root {
   border-radius: 6px !important;
   box-shadow: var(--pop-shadow) !important;
 }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message,
+body .MuiSnackbarContent-root .MuiSnackbarContent-message .MuiBox-root { color: var(--ink-2) !important; line-height: 1.65; }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message b,
+body .MuiSnackbarContent-root .MuiSnackbarContent-message strong { color: var(--cinnabar) !important; font-weight: 700 !important; }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message div > span:not([class*="Mui"]) { color: var(--ink) !important; }
+body .MuiAlert-root .MuiAlert-message { color: var(--ink) !important; }
+body .MuiAlert-standardInfo, body .MuiAlert-filledInfo { background: #e6f0f5 !important; border-color: #9ec0cf !important; }
 body .MuiAlert-standardError, body .MuiAlert-filledError { background: var(--cinnabar-sft) !important; border-color: #df9d93 !important; }
 body .MuiAlert-standardSuccess, body .MuiAlert-filledSuccess { background: var(--celadon-sft) !important; border-color: #8cc2b8 !important; }
 body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(--warn-soft) !important; border-color: #d6c38c !important; }
 .MuiAlert-icon .MuiSvgIcon-root { color: var(--ink-2) !important; }
 
 /* ===================================================================
-   9. 特定页面适配：设置列表 / 代理节点 / 订阅书签卡 / 连接·规则·日志
+   9. 特定页面适配：设置列表 / 青瓷花窗代理节点 / 宋版函套订阅卡 / 连接·规则·日志
    =================================================================== */
 .MuiList-root { background: transparent !important; }
 .MuiListSubheader-root {
   font-size: 20px !important;
   color: var(--ink) !important;
   background-color: #ebf2ef !important;
-  background-image: repeating-linear-gradient(90deg, transparent 0 23px, rgba(158, 182, 174, .16) 23px 24px) !important;
+  background-image: repeating-linear-gradient(90deg, transparent 0 23px, rgba(153, 179, 170, .16) 23px 24px) !important;
   border-bottom: 1.5px solid #b8cbc5 !important;
   border-left: 4px solid var(--cinnabar) !important;
   padding-top: 8px !important;
   padding-bottom: 8px !important;
   margin-bottom: 4px !important;
 }
+.MuiListSubheader-root::before {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 8px;
+  vertical-align: middle;
+  transform: translateY(-2px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='1' y='1' width='16' height='16' rx='2.5' fill='%23c23c2c'/%3E%3Crect x='3.4' y='3.4' width='11.2' height='11.2' rx='1' fill='none' stroke='%23fff8f6' stroke-width='1.1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .base-container .MuiList-root .MuiListItem-root,
 .base-container .MuiList-root .MuiListItemButton-root {
   margin: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  border-bottom: 1px dashed rgba(158, 182, 174, .58) !important;
+  border-bottom: 1px dashed rgba(153, 179, 170, .58) !important;
 }
 .base-container .MuiList-root .MuiListItem-root > .MuiListItemButton-root { border-bottom: none !important; }
 .base-container .MuiList-root > .MuiListItem-root:last-child { border-bottom: none !important; }
@@ -735,18 +881,29 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
 .base-container .MuiList-root .MuiListItemButton-root:hover { background: rgba(235, 242, 239, .82) !important; }
 .base-container .MuiList-root .MuiListItemButton-root.Mui-selected { background: var(--cinnabar-sft) !important; box-shadow: inset 3.5px 0 0 0 var(--cinnabar) !important; }
 
-/* 代理分组标题栏：青瓷玉柱饰边 */
+/* 代理分组标题栏：青瓷七宝花窗匾额（玉柱左边 + 七宝暗纹 + 花窗回纹） */
 .base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root {
-  background: linear-gradient(180deg, #fcfefd 0%, #eff5f3 100%) !important;
+  background-color: #f4f9f7 !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cpath fill='none' stroke='%2333756c' stroke-opacity='0.24' stroke-width='1.3' d='M3 3h16v16H3zM7 7h8v8H7z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%2333756c' stroke-opacity='0.075' stroke-width='1'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='32' cy='0' r='16'/%3E%3Ccircle cx='0' cy='32' r='16'/%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, #fcfefd 0%, #eff5f3 100%) !important;
+  background-repeat: no-repeat, repeat, no-repeat !important;
+  background-position: right 14px center, 0 0, 0 0 !important;
   border: 1px solid #b4c8c1 !important;
-  border-left: 4px solid var(--celadon) !important;
+  border-left: 5px solid var(--celadon) !important;
   border-radius: 6px !important;
   box-shadow: 0 2px 0 0 #d3e1dc, inset 0 1px 0 #ffffff !important;
   margin: 2px 3px 5px !important;
 }
 .base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root:hover {
-  background: linear-gradient(180deg, #ffffff 0%, #e6f0ed 100%) !important;
+  background-color: #eaf3f0 !important;
   border-color: var(--celadon) !important;
+}
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root .MuiListItemText-secondary span { color: var(--ink-3) !important; }
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root .MuiListItemText-secondary .MuiBox-root {
+  color: var(--celadon);
+  border-color: var(--line-strong);
 }
 /* 代理节点卡片：青瓷牌签 + 选中落红印 */
 .base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root {
@@ -767,22 +924,36 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
   border-left: 5px solid var(--cinnabar) !important;
   box-shadow: 0 2px 0 0 #e2beb7, inset 0 1px 0 #ffffff !important;
 }
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root .MuiListItemText-secondary > .MuiBox-root { color: var(--ink) !important; }
 .base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root span {
   color: var(--ink-2);
   border-color: var(--line-strong);
 }
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root .the-check { color: var(--cinnabar) !important; }
+.base-container.no-padding .MuiPaper-root .MuiBox-root:has(> .MuiBox-root [data-testid="DragIndicatorIcon"]) {
+  background-color: var(--porcelain-0) !important;
+  color: var(--ink) !important;
+  border-color: var(--line-strong) !important;
+}
 
-/* 订阅卡片：宋版线装茶笺卡 */
+/* 订阅卡片：新中式 × 和风青瓷七宝函套卡（七宝花菱暗纹 + 选中态右下朱砂圆闲章） */
 .base-container .MuiBox-root:has(> .MuiBox-root > .MuiBox-root[aria-selected]) { overflow: visible !important; padding: 6px !important; }
 .base-container .MuiBox-root[aria-selected] { border-radius: 6px !important; color: var(--ink-2) !important; margin: 3px 4px 8px !important; width: auto !important; }
+.base-container .MuiBox-root[aria-selected] .MuiSvgIcon-root { color: var(--ink-2) !important; }
 .base-container .MuiBox-root[aria-selected="false"] {
-  background: linear-gradient(155deg, #ffffff 0%, #f7fbf9 100%) !important;
-  border: 1px solid #b6cac3 !important;
+  background-color: var(--porcelain) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%2333756c' stroke-opacity='0.065' stroke-width='1'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='32' cy='0' r='16'/%3E%3Ccircle cx='0' cy='32' r='16'/%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3C/g%3E%3C/svg%3E") !important;
+  border: 1px solid #b0c6be !important;
   box-shadow: var(--porcelain-card) !important;
 }
-.base-container .MuiBox-root[aria-selected="false"]:hover { background: var(--porcelain-0) !important; border-color: var(--celadon) !important; }
+.base-container .MuiBox-root[aria-selected="false"]:hover { background-color: var(--porcelain-0) !important; border-color: var(--celadon) !important; }
 .base-container .MuiBox-root[aria-selected="true"] {
-  background: linear-gradient(135deg, #fdeee9 0%, #fafcfb 68%) !important;
+  background-color: #fdf2ef !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='14' fill='none' stroke='%23c23c2c' stroke-opacity='0.22' stroke-width='2'/%3E%3Ccircle cx='18' cy='18' r='10.5' fill='none' stroke='%23c23c2c' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath fill='none' stroke='%23c23c2c' stroke-opacity='0.22' stroke-width='1.5' d='M13 13h10M18 13v10M14 18h8M14 23h8'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23c23c2c' stroke-opacity='0.06' stroke-width='1'%3E%3Ccircle cx='16' cy='16' r='16'/%3E%3Ccircle cx='0' cy='0' r='16'/%3E%3Ccircle cx='32' cy='0' r='16'/%3E%3Ccircle cx='0' cy='32' r='16'/%3E%3Ccircle cx='32' cy='32' r='16'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat, repeat !important;
+  background-position: right 10px bottom 8px, 0 0 !important;
   border: 1.5px solid var(--cinnabar) !important;
   border-left: 5px solid var(--cinnabar) !important;
   box-shadow: 0 3px 0 0 #deb8b0, 0 6px 14px rgba(194, 60, 44, .10), inset 0 0 0 2px rgba(255, 255, 255, .65) !important;
@@ -791,32 +962,79 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
 .base-container .MuiBox-root[aria-selected="true"] h2 { color: var(--cinnabar) !important; }
 .base-content > .MuiBox-root > .MuiBox-root > .MuiGrid-container > .MuiGrid-root > .MuiBox-root {
   background: var(--porcelain) !important;
-  border: 1px solid #b6cac3 !important;
+  color: var(--ink-2) !important;
+  border: 1px solid #b0c6be !important;
   border-radius: 6px !important;
   box-shadow: var(--porcelain-card) !important;
   margin: 3px 4px 9px !important;
 }
 .base-content > .MuiBox-root > .MuiBox-root > .MuiGrid-container > .MuiGrid-root > .MuiBox-root:hover { background: var(--porcelain-0) !important; border-color: var(--celadon) !important; }
 
-/* 连接 / 日志 / 规则页 */
+/* 连接 / 日志 / 规则页（兼容 v2.4 与 v2.5+ 列表与虚拟表） */
 .base-container.no-padding .base-content > .MuiBox-root:first-child:has(.MuiOutlinedInput-root) {
   background: var(--porcelain-2) !important;
-  border-bottom: 1.5px solid #b8cbc5 !important;
+  border-bottom: 1.5px solid #b4c9c2 !important;
   margin: 0 !important;
   padding: 6px 12px 8px !important;
   height: auto !important;
   min-height: 44px;
   box-sizing: border-box;
 }
-.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > div {
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li) {
   background: rgba(250, 252, 251, .95) !important;
   color: var(--ink) !important;
   border-bottom: 1px dashed var(--line) !important;
 }
-.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > div {
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > :is(div, li) {
   background: rgba(240, 246, 244, .95) !important;
 }
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li):hover {
+  background: var(--celadon-sft) !important;
+}
+.base-container.no-padding [data-index] > div:has(> .data) {
+  margin: 0 !important;
+  padding: 8px 14px !important;
+}
+.base-container.no-padding [data-index] > div .data { color: var(--ink) !important; }
+.base-container.no-padding [data-index] > div .time { color: var(--ink-3) !important; }
+.base-container.no-padding [data-index] > div .type {
+  color: var(--celadon) !important;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: var(--celadon-sft);
+}
+.base-container.no-padding [data-index] > div .type[data-type="info"],
+.base-container.no-padding [data-index] > div .type[data-type="inf"] { color: var(--celadon) !important; background: var(--celadon-sft); }
+.base-container.no-padding [data-index] > div .type[data-type="warning"],
+.base-container.no-padding [data-index] > div .type[data-type="warn"] { color: #9c6a00 !important; background: var(--warn-soft); }
+.base-container.no-padding [data-index] > div .type[data-type="error"],
+.base-container.no-padding [data-index] > div .type[data-type="err"] { color: var(--cinnabar) !important; background: var(--cinnabar-sft); }
+.base-container.no-padding [data-index] > div .highlight { background-color: var(--warn-soft) !important; color: var(--ink) !important; border-radius: 2px; padding: 0 2px; }
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li) span:not(.time):not(.type):not(.data):not(.highlight):not([class*="Mui"]) {
+  color: var(--ink-2) !important;
+  border-color: var(--line-strong) !important;
+  background: var(--porcelain-0) !important;
+}
+.base-container.no-padding div:has(> div > div > div > [data-connection-field]) { background: var(--glaze-bg) !important; }
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) > div {
+  background-color: var(--porcelain-2) !important;
+  border-bottom: 1.5px solid #b4c9c2 !important;
+}
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) > div > div,
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) button { color: var(--ink) !important; }
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) button:hover { background: var(--cinnabar-sft) !important; color: var(--cinnabar) !important; }
+.base-container.no-padding div:has(> [data-connection-field]) {
+  background: rgba(250, 252, 251, .95) !important;
+  color: var(--ink) !important;
+  border-bottom: 1px dashed var(--line) !important;
+}
+.base-container.no-padding div:has(> [data-connection-field]):nth-child(even) { background: rgba(240, 246, 244, .95) !important; }
+.base-container.no-padding div:has(> [data-connection-field]):hover { background: var(--celadon-sft) !important; }
+.base-container.no-padding [data-connection-field] { color: var(--ink) !important; }
 .MuiInputBase-root .MuiSvgIcon-root[aria-label="active"] { background: var(--cinnabar) !important; color: #ffffff !important; border-radius: 3px !important; }
+.MuiInputBase-root svg[aria-label="active"] path { fill: #ffffff !important; }
+.MuiInputBase-root svg[aria-label="inactive"] path { fill: var(--ink-3) !important; }
+.MuiInputBase-root svg[aria-label="inactive"]:hover path { fill: var(--cinnabar) !important; }
 
 /* ===================================================================
    10. 输入框 / 选择器（白瓷凹槽）
@@ -825,41 +1043,46 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
 .MuiOutlinedInput-notchedOutline { border: 1px solid var(--line-strong) !important; border-radius: 5px !important; }
 .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,
 .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border: 1.5px solid var(--cinnabar) !important; }
-.MuiInputLabel-root, .MuiInputLabel-root.Mui-focused { color: var(--ink-3) !important; }
+.MuiInputLabel-root, .MuiInputLabel-root.Mui-focused { color: var(--celadon) !important; }
 .MuiInputBase-input { color: var(--ink) !important; }
 .MuiInputBase-input.Mui-disabled { -webkit-text-fill-color: var(--ink-3) !important; }
 .MuiInputBase-input::placeholder { color: var(--ink-3); opacity: .72; }
 .MuiFilledInput-root, .MuiInput-root { background: var(--porcelain-0) !important; color: var(--ink) !important; border-radius: 5px !important; }
 .MuiInput-underline:before { border-bottom: 1px solid var(--line-strong) !important; }
 .MuiInput-underline:after { border-bottom: 2px solid var(--cinnabar) !important; }
-.MuiSelect-icon { color: var(--ink-2) !important; }
+.MuiSelect-icon { color: var(--celadon) !important; }
 
 /* ===================================================================
-   11. 标签牌签 / 进度条 / 分割线 / 表格 / Tabs
+   11. 文人题签牌 / 青瓷竹节朱砂进度条 / 分割线 / 表格 / Tabs
    =================================================================== */
 .MuiChip-root {
   background: var(--porcelain-2) !important;
   color: var(--ink) !important;
-  border: 1px solid #a8beb7 !important;
+  border: 1px solid #a4bcb4 !important;
   border-radius: 4px !important;
-  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .65) !important;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .72), 0 1px 0 0 #d5e2dd !important;
 }
-.MuiChip-colorSuccess { background: var(--celadon-sft) !important; border-color: #84beb4 !important; color: #1d554d !important; }
-.MuiChip-colorError { background: var(--cinnabar-sft) !important; border-color: #e09c92 !important; color: var(--cinnabar) !important; }
+.MuiChip-colorSuccess { background: var(--celadon-sft) !important; border-color: #7eb8ad !important; color: #1b544c !important; }
+.MuiChip-colorError { background: var(--cinnabar-sft) !important; border-color: #df9b91 !important; color: var(--cinnabar) !important; }
+.MuiChip-colorWarning { background: var(--warn-soft) !important; border-color: #d6c38c !important; color: #7c5200 !important; }
+.MuiChip-colorInfo { background: #e6f0f5 !important; border-color: #96bac9 !important; color: #22546b !important; }
+.MuiChip-colorPrimary { background: var(--cinnabar) !important; border-color: var(--cinnabar-dk) !important; color: #ffffff !important; }
 .MuiChip-outlined { background: var(--porcelain-0) !important; }
-.MuiChip-root .MuiChip-icon, .MuiChip-root .MuiChip-deleteIcon { color: var(--ink-2) !important; }
+.MuiChip-root .MuiChip-icon, .MuiChip-root .MuiChip-deleteIcon { color: currentColor !important; }
 
-/* 青瓷渐变朱砂进度槽 */
+/* 青瓷竹节渐变朱砂进度槽（竹节分段刻纹） */
 .MuiLinearProgress-root {
-  height: 8px !important;
+  height: 10px !important;
   border-radius: 3px !important;
-  background: #e2ece8 !important;
+  background: #e1ebe7 !important;
   border: 1px solid var(--line-strong) !important;
   box-shadow: var(--porcelain-well) !important;
 }
 .MuiLinearProgress-bar {
   border-radius: 2px !important;
-  background: linear-gradient(90deg, var(--celadon) 0%, #8f5c4a 52%, var(--cinnabar) 100%) !important;
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(255, 255, 255, .36) 14px 16px),
+    linear-gradient(90deg, var(--celadon) 0%, #8f5c4a 52%, var(--cinnabar) 100%) !important;
 }
 .MuiCircularProgress-root { color: var(--cinnabar) !important; }
 .MuiDivider-root { border-color: var(--line-strong) !important; border-style: dashed !important; }
@@ -868,19 +1091,52 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
 .MuiTab-root.Mui-selected { color: var(--cinnabar) !important; font-weight: 600 !important; background: var(--cinnabar-sft) !important; }
 
 .MuiTableCell-root { border-bottom: 1px dashed var(--line) !important; color: var(--ink) !important; }
-.MuiTableHead-root .MuiTableCell-root, .MuiDataGrid-columnHeaders { background: var(--porcelain-2) !important; color: var(--ink) !important; font-weight: 600 !important; }
-.MuiDataGrid-root { border: none !important; background: var(--porcelain) !important; }
+.MuiTableHead-root .MuiTableCell-root,
+.MuiDataGrid-columnHeaders,
+.MuiDataGrid-container--top [role="row"],
+.MuiDataGrid-columnHeader,
+.MuiDataGrid-filler,
+.MuiDataGrid-scrollbarFiller { background: var(--porcelain-2) !important; color: var(--ink) !important; font-weight: 600 !important; }
+.MuiDataGrid-root {
+  --DataGrid-containerBackground: var(--porcelain-2) !important;
+  --DataGrid-rowBorderColor: var(--line) !important;
+  border: none !important;
+  background: var(--porcelain) !important;
+  color: var(--ink) !important;
+}
+.MuiDataGrid-columnHeaderTitle,
+.MuiDataGrid-sortIcon,
+.MuiDataGrid-menuIconButton { color: var(--cinnabar) !important; }
+.MuiDataGrid-cell { color: var(--ink) !important; border-color: var(--line) !important; }
+.MuiDataGrid-row:nth-child(even) { background: rgba(240, 246, 244, .88) !important; }
+.MuiDataGrid-row:hover { background: var(--celadon-sft) !important; }
+.MuiDataGrid-row.Mui-selected,
+.MuiDataGrid-row.Mui-selected:hover { background: var(--cinnabar-sft) !important; }
+.MuiDataGrid-overlay, .MuiDataGrid-footerContainer, .MuiDataGrid-panelContent { background: var(--porcelain) !important; color: var(--ink) !important; }
 
 /* ===================================================================
-   12. 青瓷竹节滚动条
+   12. 青瓷竹节滚动条（含细腻竹节环纹）
    =================================================================== */
-::-webkit-scrollbar { width: 9px !important; height: 9px !important; background: transparent !important; }
-::-webkit-scrollbar-track { background: rgba(206, 219, 215, .28) !important; border-left: 1px solid rgba(158, 182, 174, .35); }
+::-webkit-scrollbar { width: 10px !important; height: 10px !important; background: #dde8e4 !important; }
+::-webkit-scrollbar-track { background: #e1ece8 !important; border-left: 1px solid var(--line-strong); }
 ::-webkit-scrollbar-thumb {
-  background: #9eb6ae !important;
-  border-radius: 4px !important;
-  border: 2px solid transparent;
-  background-clip: content-box !important;
+  background-color: #8ca89f !important;
+  background-image: repeating-linear-gradient(180deg, transparent 0 18px, rgba(255, 255, 255, .42) 18px 20px, rgba(51, 117, 108, .35) 20px 21px) !important;
+  border-radius: 5px !important;
+  border: 2px solid #e1ece8;
 }
-::-webkit-scrollbar-thumb:hover { background: var(--cinnabar) !important; }
-::-webkit-scrollbar-corner { background: transparent !important; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--cinnabar) !important; }
+::-webkit-scrollbar-corner { background: #e1ece8 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .layout-content__left .MuiListItemButton-root,
+  .base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]),
+  .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root,
+  .MuiSwitch-root .MuiSwitch-track,
+  .MuiSwitch-root .MuiSwitch-track::before,
+  .MuiSwitch-root .MuiSwitch-track::after,
+  .MuiSwitch-root .MuiSwitch-switchBase,
+  .MuiButton-root, .MuiToggleButton-root, .MuiFab-root {
+    transition: none !important;
+  }
+}

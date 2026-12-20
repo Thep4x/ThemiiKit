@@ -1,0 +1,1390 @@
+/* =====================================================================
+   Taro Galaxy Light · Daytime Candy Storybook Theme for Clash Verge Rev
+   ---------------------------------------------------------------------
+   风格：零 3D 平涂儿童绘本 · 晨光香芋糖果星轨（与夜航版互为日夜绘本双子；
+         无立体高光、无毛玻璃、全平涂深紫墨线与剪纸硬偏移 × 云朵/糖果/小幽灵手绘暗纹
+         × 粉彩小彩旗页眉 × 星星云朵标题 × 淡彩/彩虹糖果月相开关 × 糖果斜纹进度条）
+   适用版本：Clash Verge Rev (Tauri v2 + MUI)
+   · 顶层 @keyframes 兼具星芒轻闪动效与避开 @scope 限制；全页面强制淡芋亮底高对比深芋墨字，
+     即使软件处于深色模式也能完整呈现清甜清晰的日间绘本效果，不会出现白底白字冲突。
+   · 使用系统现代无衬线字体，免装字体，保留 twemoji mozilla 彩色国旗。
+   · 建议在 Clash Verge「设置 → 主题设置」中将主题色改为 #7c5ce6。
+   ===================================================================== */
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 1; transform: translateY(-2px) scale(1); }
+  50% { opacity: .60; transform: translateY(-2px) scale(.88); }
+}
+
+:root,
+[data-css-injection-root] {
+  --ink-900:     #2f2350;                   /* 绘本深芋墨 · 主文字与插画描边（vs 奶白 > 12.8:1） */
+  --ink-700:     #584982;                   /* 焙芋紫灰 · 次文字 / 图标（> 7.2:1） */
+  --ink-500:     #6f6199;                   /* 薰衣草雾 · 辅助说明文字（> 5.0:1） */
+  --ink-cut:     #d1c3f4;                   /* 平涂剪纸影 · 零模糊硬偏移色 */
+  --sky-bg:      #f6f1ff;                   /* 晨雾香芋纸 · 页面主底 */
+  --sky-nav:     #ede4fe;                   /* 绘本淡紫布脊 · 侧边栏 / 标题栏 */
+  --card:        #fffdff;                   /* 平涂奶盖白卡 · 卡片主面 */
+  --card-hi:     #f4ecff;                   /* 悬停轻芋面 */
+  --card-deep:   #efe6fd;                   /* 缝线布兜浅芋面 · 输入框 / 内嵌统计卡 / 开关口袋 */
+  --line:        #b7a4e6;                   /* 柔紫绘本细边 */
+  --line-strong: #6e59a8;                   /* 清晰绘本主墨线 */
+  --taro:        #8563f2;                   /* 香芋魔法紫 · 强调 / 聚焦描边 */
+  --taro-deep:   #5d3cc9;                   /* 浓香芋字 · 激活态文字与链接（vs 白卡 > 7.2:1） */
+  --taro-btn:    #7856e8;                   /* 香芋实心钮 · 主按钮（配白字 > 5.2:1） */
+  --taro-soft:   #efe8ff;                   /* 平涂浅芋底 */
+  --taro-mid:    #e0d4ff;                   /* 平涂选中芋底 */
+  --honey:       #f5aa2a;                   /* 糖果蜂蜜金 · 点睛贴纸 / 笑脸星星 / 彩旗 */
+  --honey-ink:   #945900;                   /* 深焦糖金字 · 警告徽章与日志（> 5.3:1） */
+  --honey-soft:  #fff4d8;                   /* 奶油布丁浅底 */
+  --mint:        #20b085;                   /* 糖果薄荷绿 · 脉冲灯 / 糖果条纹 / 播放图标 */
+  --mint-ink:    #107355;                   /* 深薄荷字 · 成功徽章文字（> 5.6:1） */
+  --mint-soft:   #e3f8f1;                   /* 淡薄荷底 */
+  --danger:      #e04e6e;                   /* 莓果糖红 · 危险按钮（配白字 > 4.6:1） */
+  --danger-ink:  #a62241;                   /* 深莓红字 · 错误徽章文字 */
+  --danger-soft: #fde9ee;                   /* 淡莓红底 */
+  --warn-soft:   #fff3d6;                   /* 暖糖提示底 */
+
+  /* 零 3D、零模糊：纯 2D 儿童绘本剪纸硬偏移 */
+  --card-shadow: 4px 4px 0 0 var(--ink-cut);
+  --tile-shadow: 3px 3px 0 0 var(--ink-cut);
+  --btn-lip:     0 3px 0 0 #c4b3ef;
+  --pop-shadow:  6px 6px 0 0 rgba(58, 40, 114, .22);
+
+  --ui-font:   "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+  --mono-font: "Cascadia Mono", "JetBrains Mono", "SF Mono", Consolas, "Microsoft YaHei UI", "twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji", monospace;
+
+  --background-color: var(--sky-bg) !important;
+  --background-color-alpha: rgba(133, 99, 242, .14) !important;
+  --selection-color: var(--taro-mid) !important;
+  --scroller-color: var(--line) !important;
+  --scroller-hover-color: var(--taro) !important;
+  --divider-color: var(--line) !important;
+  --primary-main: var(--taro-btn) !important;
+  --window-border-color: var(--line-strong) !important;
+  --scrollbar-bg: var(--sky-bg) !important;
+  --scrollbar-thumb: var(--line) !important;
+  --border-radius: 14px !important;
+
+  color-scheme: light;
+}
+
+/* ===================================================================
+   1. 全局字体与白日绘本文字层级（排除 Monaco 编辑器）
+   =================================================================== */
+html, body, #root {
+  font-family: var(--ui-font) !important;
+  color: var(--ink-900) !important;
+  background-color: var(--sky-bg) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, select, input:not(.inputarea),
+.MuiTypography-root, .MuiButtonBase-root, .MuiButton-root, .MuiToggleButton-root,
+.MuiInputBase-root, .MuiInputBase-input, .MuiInputLabel-root, .MuiFormLabel-root,
+.MuiFormHelperText-root, .MuiFormControlLabel-label, .MuiListItemText-primary,
+.MuiListItemText-secondary, .MuiListSubheader-root, .MuiMenuItem-root,
+.MuiAutocomplete-option, .MuiChip-root, .MuiTab-root, .MuiTableCell-root,
+.MuiTooltip-tooltip, .MuiAlert-root, .MuiSnackbarContent-root,
+.MuiDialogTitle-root, .MuiDialogContentText-root {
+  font-family: var(--ui-font) !important;
+}
+
+code, pre, kbd,
+.MuiTableCell-root code,
+.MuiDataGrid-root, .MuiDataGrid-cell, .MuiDataGrid-columnHeader,
+[class*="log"] .data,
+[class*="log"] .time {
+  font-family: var(--mono-font) !important;
+}
+
+.MuiTypography-root, .MuiButton-root, .MuiListItemText-root, .MuiTab-root, .MuiChip-root {
+  text-transform: none !important;
+}
+
+::selection { background: var(--taro-mid); color: var(--ink-900); }
+
+.MuiTypography-root { color: var(--ink-900) !important; }
+.MuiTypography-colorTextSecondary,
+.MuiListItemText-secondary,
+.MuiTypography-caption,
+.MuiFormHelperText-root { color: var(--ink-500) !important; }
+.MuiListItemText-primary,
+.MuiFormControlLabel-label,
+.MuiFormLabel-root,
+.MuiDialogContentText-root { color: var(--ink-900) !important; }
+.MuiFormControlLabel-root.Mui-disabled .MuiFormControlLabel-label { color: var(--ink-500) !important; }
+.MuiInputAdornment-root,
+.MuiInputAdornment-root .MuiTypography-root { color: var(--ink-500) !important; }
+.MuiSvgIcon-root { color: var(--ink-700); }
+.MuiSvgIcon-colorAction,
+.MuiSvgIcon-colorDisabled,
+.MuiSvgIcon-root[data-testid="InboxRoundedIcon"] { color: var(--ink-700) !important; }
+a { color: var(--taro-deep) !important; }
+
+/* ===================================================================
+   2. 整体骨架（糖果云朵小幽灵手绘暗纹壁纸 + 粉彩小彩旗顶栏 + 星云标题）
+   =================================================================== */
+body .layout.MuiPaper-root,
+body .layout.MuiPaper-root:hover {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background-color: var(--sky-bg) !important;
+  /* 平涂白日绘本暗纹：软绵云朵 / 包纸糖果 / 小小幽灵 / 弯月 / 四角星与彩豆 */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill-opacity='0.14'%3E%3Cpath fill='%238563f2' d='M28 46h28a7 7 0 0 0 0-14 9 9 0 0 0-17-3 7 7 0 0 0-11 6 6 6 0 0 0 0 11z'/%3E%3Cpath fill='%23f5aa2a' d='M162 28a12 12 0 1 0 10 18 9.2 9.2 0 1 1-10-18z'/%3E%3Cg transform='translate(106 112) rotate(-18)' fill='%23e04e6e'%3E%3Crect x='5' y='4' width='16' height='10' rx='5'/%3E%3Cpolygon points='0,3 6,9 0,15'/%3E%3Cpolygon points='26,3 20,9 26,15'/%3E%3C/g%3E%3Cpath fill='%238563f2' d='M48 148c-7 0-12 5-12 12v11l4-2.6 4 2.6 4-2.6 4 2.6 4-2.6 4 2.6v-11c0-7-5-12-12-12z'/%3E%3Cpath fill='%23f5aa2a' d='M184 148l2.2 5.6 5.6 2.2-5.6 2.2-2.2 5.6-2.2-5.6-5.6-2.2 5.6-2.2z'/%3E%3Cpath fill='%2320b085' d='M104 38l1.8 4.4 4.4 1.8-4.4 1.8-1.8 4.4-1.8-4.4-4.4-1.8 4.4-1.8z'/%3E%3Ccircle cx='28' cy='106' r='2.6' fill='%23f5aa2a'/%3E%3Ccircle cx='178' cy='96' r='2.4' fill='%2320b085'/%3E%3Ccircle cx='126' cy='190' r='2.6' fill='%238563f2'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 220px 220px !important;
+}
+
+.layout .layout-content__right .the-content {
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+}
+
+/* 自绘标题栏：平涂香芋绘本顶边栏 */
+.layout .the_titlebar {
+  background: var(--sky-nav) !important;
+  border-bottom: 2px solid var(--line) !important;
+  box-shadow: none !important;
+  padding: 0 10px !important;
+  align-items: center !important;
+}
+.layout .the_titlebar .MuiIconButton-root {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 9px !important;
+}
+.layout .the_titlebar .MuiSvgIcon-root { color: var(--ink-700) !important; }
+.layout .the_titlebar .MuiIconButton-root:hover {
+  background: var(--card) !important;
+  box-shadow: inset 0 0 0 2px var(--line-strong) !important;
+}
+.windows.layout .the_titlebar .MuiIconButton-root:last-child:hover { background: var(--danger) !important; box-shadow: none !important; }
+.windows.layout .the_titlebar .MuiIconButton-root:last-child:hover .MuiSvgIcon-root { color: #ffffff !important; }
+
+.layout-content__right,
+.base-container,
+.base-container > section,
+.base-page { background: transparent !important; }
+
+/* 页面顶部标题栏：平涂白瓷绘本页眉 + 顶部粉彩小彩旗花边 + 星星糖图标 */
+.base-page > header {
+  background-color: var(--card) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='7' viewBox='0 0 48 7'%3E%3Cpolygon points='0,0 16,0 8,7' fill='%238563f2' fill-opacity='0.65'/%3E%3Cpolygon points='16,0 32,0 24,7' fill='%23f5aa2a' fill-opacity='0.82'/%3E%3Cpolygon points='32,0 48,0 40,7' fill='%2320b085' fill-opacity='0.62'/%3E%3C/svg%3E") !important;
+  background-repeat: repeat-x !important;
+  background-position: top left !important;
+  backdrop-filter: none !important;
+  border-bottom: 2px solid var(--line-strong) !important;
+  box-shadow: 0 3px 0 0 var(--ink-cut) !important;
+  z-index: 3;
+}
+.base-page > header > .MuiTypography-root {
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: .4px;
+  color: var(--ink-900) !important;
+  text-shadow: none !important;
+}
+/* 绘本云朵与蜂蜜星星糖前导图标 */
+.base-page > header > .MuiTypography-root::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  vertical-align: middle;
+  transform: translateY(-2px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd25a' stroke='%232f2350' stroke-width='1.5' stroke-linejoin='round' d='M15.2 3.2l1.6 3.7 3.9.4-2.9 2.6.8 3.9-3.4-2-3.4 2 .8-3.9-2.9-2.6 3.9-.4z'/%3E%3Cpath fill='%23e7dcff' stroke='%232f2350' stroke-width='1.5' stroke-linejoin='round' d='M6 20h10.5a3.5 3.5 0 0 0 0-7 4.4 4.4 0 0 0-8.4-1.1A3.6 3.6 0 0 0 6 20z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* 末尾轻闪蜂蜜四角星点缀 */
+.base-page > header > .MuiTypography-root::after {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-left: 8px;
+  vertical-align: middle;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5aa2a' d='M12 1L15 9L23 12L15 15L12 23L9 15L1 12L9 9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  transform: translateY(-2px);
+  animation: star-twinkle 2.2s ease-in-out 2;
+}
+.base-page > header .MuiBox-root { color: var(--ink-900) !important; }
+
+/* ===================================================================
+   3. 侧边栏（晨紫绘本布脊 + 虚线车缝边 + 糖果书签导航 + 星图流量卡）
+   =================================================================== */
+.layout-content__left {
+  background-color: var(--sky-nav) !important;
+  /* 右缘内侧手工虚线车缝线 */
+  background-image: repeating-linear-gradient(180deg, rgba(110, 89, 168, .32) 0 6px, transparent 6px 12px) !important;
+  background-size: 2px 12px !important;
+  background-repeat: repeat-y !important;
+  background-position: right 4px top 0 !important;
+  border-right: 2px solid var(--line-strong) !important;
+  box-shadow: none !important;
+}
+.layout.layout--nav-collapsed .layout-content__left {
+  background-image: none !important;
+  border-right: 2px solid var(--line-strong) !important;
+}
+.layout-content__left .the-logo,
+.layout-content__left .the-menu { background: transparent !important; }
+
+.layout-content__left .the-logo {
+  color: var(--ink-900) !important;
+  border-bottom: 2px dashed var(--line);
+  margin-bottom: 6px !important;
+}
+/* 适配 Clash 猫猫图标与文字 Logo：平涂深芋描色，无论深浅模式都清晰 */
+.layout-content__left .the-logo > div svg,
+.layout-content__left .the-logo > div svg path {
+  fill: var(--ink-900) !important;
+  color: var(--ink-900) !important;
+}
+.layout-content__left .the-logo > div svg:first-child,
+.layout-content__left .the-logo > div svg:first-child path {
+  fill: var(--taro-deep) !important;
+  color: var(--taro-deep) !important;
+}
+.layout-content__left .the-logo > div svg { filter: none !important; }
+.layout-content__left .the-logo .the-newbtn {
+  background: var(--taro-btn) !important;
+  border: 1.5px solid var(--ink-900) !important;
+  color: #ffffff !important;
+}
+.layout-content__left .the-logo .the-newbtn,
+.layout-content__left .the-logo .the-newbtn * { filter: none !important; }
+
+.layout-content__left .MuiTypography-root,
+.layout-content__left .MuiListItemText-primary { color: var(--ink-700) !important; font-weight: 500; }
+.layout-content__left .MuiSvgIcon-root { color: var(--ink-500) !important; }
+
+/* 侧栏底部实时流量：平涂绘本缝线贴纸卡 + 右上角小星芒 */
+.layout-content__left .the-traffic {
+  background-color: var(--card) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5aa2a' fill-opacity='0.78' d='M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2Z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 8px top 6px !important;
+  border: 2px dashed var(--line-strong) !important;
+  border-radius: 14px !important;
+  margin: 6px 10px 4px !important;
+  padding: 6px 0 !important;
+  box-shadow: var(--tile-shadow) !important;
+}
+.layout-content__left .the-traffic > div { padding: 0 10px !important; }
+.layout.layout--nav-collapsed .layout-content__left .the-traffic {
+  background-image: none !important;
+  margin: 4px 4px 2px !important;
+  border-radius: 10px !important;
+}
+.layout.layout--nav-collapsed .layout-content__left .the-traffic > div { padding: 0 4px !important; }
+.layout-content__left .the-traffic * {
+  color: var(--taro-deep) !important;
+}
+
+/* 侧栏导航项：平涂奶油书签胶囊 */
+.layout-content__left .MuiListItemButton-root {
+  background: transparent !important;
+  border: 2px solid transparent !important;
+  border-radius: 13px !important;
+  margin: 4px 12px 4px 10px !important;
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  transition: background-color .14s ease, border-color .14s ease !important;
+}
+.layout.layout--nav-collapsed .layout-content__left .MuiListItemButton-root {
+  margin: 6px auto !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+}
+.layout-content__left .MuiListItemButton-root:hover {
+  background: rgba(255, 253, 255, .78) !important;
+  border-color: var(--line) !important;
+}
+.layout-content__left .MuiListItemButton-root.Mui-selected,
+.layout-content__left .MuiListItemButton-root.Mui-selected:hover {
+  background-color: var(--honey-soft) !important;
+  border: 2px solid var(--ink-900) !important;
+  box-shadow:
+    inset 4px 0 0 0 var(--taro-btn),
+    var(--tile-shadow) !important;
+}
+/* 展开侧栏时在选中项右侧点缀一颗小小包纸糖果 */
+.layout:not(.layout--nav-collapsed) .layout-content__left .MuiListItemButton-root.Mui-selected {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cg transform='rotate(-22 12 12)'%3E%3Cpolygon points='2,7 7,12 2,17' fill='%23f5aa2a' stroke='%232f2350' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpolygon points='22,7 17,12 22,17' fill='%23f5aa2a' stroke='%232f2350' stroke-width='1.4' stroke-linejoin='round'/%3E%3Crect x='6' y='7' width='12' height='10' rx='5' fill='%238563f2' stroke='%232f2350' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+}
+.layout-content__left .MuiListItemButton-root.Mui-selected .MuiTypography-root,
+.layout-content__left .MuiListItemButton-root.Mui-selected .MuiListItemText-primary {
+  color: var(--ink-900) !important;
+  font-weight: 700 !important;
+}
+.layout-content__left .MuiListItemButton-root.Mui-selected .MuiSvgIcon-root {
+  color: var(--taro-deep) !important;
+  filter: none !important;
+}
+
+/* ===================================================================
+   4. 卡片 / 面板（零 3D 平涂奶盖画卡 + 波点眉带 + 贴纸圆章 + 缝线统计卡）
+   =================================================================== */
+body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
+  background-color: var(--card) !important;
+  background-image: none !important;
+  color: var(--ink-900) !important;
+  border: 2px solid var(--line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+.base-content > .MuiGrid-container > .MuiGrid-root > * {
+  background-color: var(--card) !important;
+  background-image: none !important;
+  border: 2px solid var(--line-strong) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--card-shadow) !important;
+  margin: 4px 6px 14px 4px !important;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.base-content > .MuiGrid-container > .MuiGrid-root > :only-child {
+  height: calc(100% - 18px) !important;
+}
+
+/* 首页 EnhancedCard 标题栏：平涂香芋粉彩波点眉带 + 虚线车缝底 */
+.base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child) {
+  background-color: #f3ecff !important;
+  background-image:
+    radial-gradient(circle, rgba(245, 170, 42, .26) 1.5px, transparent 1.5px),
+    radial-gradient(circle, rgba(133, 99, 242, .18) 1.5px, transparent 1.5px) !important;
+  background-size: 22px 22px !important;
+  background-position: 0 0, 11px 11px !important;
+  border-bottom: 2px dashed var(--line-strong) !important;
+  box-shadow: none !important;
+  min-height: 52px;
+}
+.base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child) .MuiTypography-h6 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: .3px;
+  color: var(--ink-900) !important;
+  text-shadow: none !important;
+}
+.base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child) .MuiTypography-h6::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: middle;
+  transform: translateY(-1px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5aa2a' d='M12 1L15 9L23 12L15 15L12 23L9 15L1 12L9 9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* 卡片左上角：平涂圆贴纸徽章（深芋描边 + 零模糊剪纸影） */
+.base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child)
+  > .MuiBox-root:first-child > .MuiBox-root:first-child {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: var(--honey-soft) !important;
+  border: 2px solid var(--ink-900) !important;
+  box-shadow: 2px 2px 0 0 var(--ink-cut) !important;
+}
+.base-content > .MuiGrid-container > .MuiGrid-root > .MuiBox-root > .MuiBox-root:first-child:not(:only-child)
+  > .MuiBox-root:first-child > .MuiBox-root:first-child .MuiSvgIcon-root {
+  color: var(--taro-deep) !important;
+}
+
+/* 首页「流量统计」内嵌小卡：平涂绘本字卡 + 顶色条 + 贴纸圆标 */
+.base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root {
+  background-color: var(--card-deep) !important;
+  background-image: none !important;
+  border: 2px solid var(--line) !important;
+  border-top: 3px solid var(--taro) !important;
+  border-radius: 13px !important;
+  box-shadow: 2px 2px 0 0 var(--ink-cut) !important;
+  margin: 3px !important;
+}
+.base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root > .MuiGrid-root:first-child {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 50% !important;
+  background: var(--honey-soft) !important;
+  border: 2px solid var(--honey) !important;
+  box-shadow: none !important;
+}
+.base-content > .MuiGrid-container > .MuiGrid-root .MuiGrid-container .MuiPaper-root > .MuiGrid-root:first-child .MuiSvgIcon-root {
+  color: var(--honey-ink) !important;
+}
+
+/* 首页「当前节点」卡片：虚线缝线信息签 + 平涂描边选单 */
+.base-content > .MuiGrid-container .MuiBox-root:has(+ .MuiBox-root [role="combobox"]) {
+  background: var(--card-deep) !important;
+  border: 2px dashed var(--line-strong) !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+}
+.MuiBox-root:has(> [role="combobox"]) {
+  background: var(--card) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+.MuiBox-root:has(> [role="combobox"]) > fieldset {
+  border: 2px solid var(--line-strong) !important;
+  border-radius: 12px !important;
+}
+.MuiBox-root:has(> [role="combobox"]):hover > fieldset,
+.MuiBox-root:has(> [role="combobox"]):focus-within > fieldset {
+  border: 2px solid var(--taro) !important;
+}
+.MuiBox-root:has(> [role="combobox"]) > fieldset > legend {
+  color: var(--taro-deep) !important;
+  background: var(--card) !important;
+  padding: 0 6px !important;
+}
+.MuiBox-root:has(> [role="combobox"]) [role="combobox"] { color: var(--ink-900) !important; }
+.MuiBox-root:has(> [role="combobox"]) [role="combobox"].Mui-disabled { color: var(--ink-500) !important; }
+.MuiBox-root:has(> [role="combobox"]) .MuiSvgIcon-root { color: var(--taro-deep) !important; }
+
+/* 首页「网络测试」内嵌小卡（TestBox）：平涂绘本小卡片 */
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]) {
+  background: var(--card-deep) !important;
+  color: var(--ink-900) !important;
+  border: 2px solid var(--line) !important;
+  border-radius: 13px !important;
+  box-shadow: 2px 2px 0 0 var(--ink-cut) !important;
+  transition: transform .12s ease, border-color .12s ease, background-color .12s ease !important;
+}
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]):hover {
+  background: var(--card) !important;
+  border-color: var(--taro) !important;
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 0 var(--ink-cut) !important;
+}
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]) [data-sortable-handle],
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]) [data-sortable-handle] .MuiBox-root {
+  color: var(--ink-900) !important;
+}
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]) .the-check {
+  color: var(--taro-deep) !important;
+}
+
+/* ===================================================================
+   5. 首页「网络设置 / 代理模式」：平涂剪纸页签 × 实色连线 × 绘本便签 × 缝线布兜
+   =================================================================== */
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) {
+  padding: 2px 0 0 !important;
+  gap: 10px !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root {
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+/* 未选中：平涂奶油纸卡钮 */
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root {
+  background: var(--card) !important;
+  color: var(--ink-700) !important;
+  border: 2px solid var(--line-strong) !important;
+  border-radius: 13px !important;
+  box-shadow: 0 4px 0 0 var(--ink-cut) !important;
+  margin: 2px 2px 6px !important;
+  transition: transform .12s ease, background-color .12s ease, border-color .12s ease !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root:hover {
+  background: var(--taro-soft) !important;
+  border-color: var(--taro) !important;
+  transform: translateY(-1px) !important;
+}
+/* 选中：平涂香芋实心按压页签 + 深芋墨线 */
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2,
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2:hover {
+  background: var(--taro-btn) !important;
+  border: 2px solid var(--ink-900) !important;
+  transform: translateY(2px) !important;
+  box-shadow: 0 2px 0 0 #b7a2eb !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root .MuiTypography-root,
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root .MuiSvgIcon-root {
+  color: var(--ink-700) !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2 .MuiTypography-root,
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2 .MuiSvgIcon-root {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+/* 绘本实色连接柱 */
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root.MuiPaper-elevation2::after {
+  width: 3px !important;
+  height: 12px !important;
+  bottom: -14px !important;
+  background: var(--taro-btn) !important;
+  box-shadow: none !important;
+}
+
+/* 平涂薄荷糖豆贴纸状态点（无 3D 高光球） */
+.base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root > .MuiBox-root {
+  width: 9px !important;
+  height: 9px !important;
+  top: 6px !important;
+  right: 6px !important;
+  border-radius: 50% !important;
+  background: var(--mint) !important;
+  box-shadow: 0 0 0 2px var(--card) !important;
+}
+
+/* 绘本便签说明框：蜂蜜金书签边 + 右侧小星芒暗戳 */
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root > .MuiTypography-caption {
+  background-color: var(--honey-soft) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5aa2a' fill-opacity='0.65' d='M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px center !important;
+  color: var(--ink-900) !important;
+  border: 2px solid var(--line) !important;
+  border-left: 5px solid var(--honey) !important;
+  border-radius: 12px !important;
+  box-shadow: 2px 2px 0 0 var(--ink-cut) !important;
+  padding: 7px 30px 7px 11px !important;
+  font-size: 12px !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root > .MuiTypography-caption .MuiSvgIcon-root {
+  color: var(--honey-ink) !important;
+  opacity: 1 !important;
+}
+
+/* 缝线布兜开关区 */
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root {
+  background-color: var(--card-deep) !important;
+  background-image: none !important;
+  border: 2px dashed var(--line-strong) !important;
+  border-radius: 13px !important;
+  box-shadow: none !important;
+  margin-top: 4px !important;
+  padding: 6px 10px !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root .MuiBox-root {
+  background: transparent !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root [data-testid="PlayCircleOutlineRoundedIcon"] {
+  color: var(--mint) !important;
+  filter: none !important;
+}
+.base-content > .MuiGrid-container .MuiStack-root:has(> .MuiPaper-root) + .MuiBox-root + .MuiBox-root [data-testid="PauseCircleOutlineRoundedIcon"] {
+  color: var(--ink-500) !important;
+  opacity: .6;
+}
+
+/* ===================================================================
+   6. 平涂糖果绘本开关（关闭：马卡龙淡彩条纹糖果 / 开启：炫彩彩虹旋涡糖果）
+   =================================================================== */
+.MuiSwitch-root {
+  width: 58px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  margin: 0 4px !important;
+  overflow: visible !important;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.MuiSwitch-root .MuiSwitch-track {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 100% !important;
+  position: relative !important;
+  border-radius: 999px !important;
+  opacity: 1 !important;
+  background-color: #e4dafb !important;
+  background-image: none !important;
+  border: 2px solid var(--line-strong) !important;
+  box-shadow: 0 2px 0 0 var(--ink-cut) !important;
+  transition: background-color .18s ease, border-color .18s ease !important;
+}
+.MuiSwitch-root .MuiSwitch-track::before,
+.MuiSwitch-root .MuiSwitch-track::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  transition: opacity .15s ease !important;
+}
+/* 左开刻度：奶油蜂蜜四角星 ；右关刻度：香芋弯月 */
+.MuiSwitch-root .MuiSwitch-track::before {
+  left: 9px !important;
+  width: 11px !important;
+  height: 11px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffe38a' d='M12 1L15 9L23 12L15 15L12 23L9 15L1 12L9 9Z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  opacity: 0 !important;
+}
+.MuiSwitch-root .MuiSwitch-track::after {
+  right: 8px !important;
+  width: 10px !important;
+  height: 10px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%236e59a8' d='M14.5 3a9 9 0 1 0 6.5 14.5A7.2 7.2 0 1 1 14.5 3z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+  opacity: .88 !important;
+}
+.MuiSwitch-root .MuiSwitch-switchBase {
+  padding: 0 !important;
+  margin: 0 !important;
+  top: 3px !important;
+  left: 3px !important;
+  color: transparent !important;
+  background: transparent !important;
+  transition: transform .18s cubic-bezier(.25, .8, .25, 1) !important;
+}
+.MuiSwitch-root .MuiSwitch-switchBase:hover { background: transparent !important; }
+
+/* 关闭态滑块：淡色波纹马卡龙糖果（斜波五色淡彩分布，与开启态放射彩虹旋涡明显区隔） */
+.MuiSwitch-root .MuiSwitch-thumb {
+  box-sizing: border-box !important;
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 50% !important;
+  background-color: #fff6d9 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg transform='rotate(-28 12 12)'%3E%3Crect x='-6' y='-6' width='36' height='36' fill='%23ffd6e4'/%3E%3Cpath fill='%23fff0bd' d='M-6 5.5q9 2.2 18 0t18 0V30H-6z'/%3E%3Cpath fill='%23c8f0e2' d='M-6 10.2q9 2.2 18 0t18 0V30H-6z'/%3E%3Cpath fill='%23cfe6ff' d='M-6 14.9q9 2.2 18 0t18 0V30H-6z'/%3E%3Cpath fill='%23dfd1ff' d='M-6 19.6q9 2.2 18 0t18 0V30H-6z'/%3E%3Cpath fill='none' stroke='%23fffdff' stroke-width='0.9' d='M-6 5.5q9 2.2 18 0t18 0M-6 10.2q9 2.2 18 0t18 0M-6 14.9q9 2.2 18 0t18 0M-6 19.6q9 2.2 18 0t18 0'/%3E%3C/g%3E%3C/svg%3E") !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  border: 2px solid var(--line-strong) !important;
+  box-shadow: none !important;
+}
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked { transform: translateX(30px) !important; }
+/* 开启态轨道：纯平涂香芋魔法紫 */
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: var(--taro-btn) !important;
+  border-color: var(--ink-900) !important;
+  box-shadow: 0 2px 0 0 #baa6ee !important;
+  opacity: 1 !important;
+}
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track::before { opacity: 1 !important; }
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track::after { opacity: 0 !important; }
+/* 开启态滑块：Fluent 扁平彩虹旋涡糖果（MIT 开源矢量，铺满圆形贴纸） */
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb {
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 20 20'%3E%3Cpath fill='%235092ff' d='M3.39 6.92A10 10 0 0 1 7.14 3.26C13.35 6.72 12 12 12 12c-2.04-3.21-3.99-4.74-8.61-5.08z'/%3E%3Cpath fill='%2300d26a' d='M2 11.91a9.9 9.9 0 0 1 1.42-5.04C10.3 6.97 12 12 12 12c-3.33-1.75-5.71-2.09-10-.09z'/%3E%3Cpath fill='%23fcd53f' d='M3.29 16.92A10 10 0 0 1 2 11.84C8.01 8.49 12 12 12 12c-3.78.09-6.02 1.15-8.71 4.92z'/%3E%3Cpath fill='%23ff9f2e' d='M6.92 20.62a10 10 0 0 1-3.66-3.75C6.79 10.96 12 12 12 12c-3.22 1.9-4.58 4.03-5.08 8.62z'/%3E%3Cpath fill='%23f837a2' d='M6.87 20.58C6.97 13.7 12 12 12 12c-1.83 3.3-2.03 5.77-.09 10a9.9 9.9 0 0 1-5.04-1.42z'/%3E%3Cpath fill='%23c790f1' d='M11.84 22C8.49 15.99 12 12 12 12c.17 3.84 1.18 6.1 4.92 8.71A10 10 0 0 1 11.84 22z'/%3E%3Cpath fill='%235092ff' d='M16.87 20.74C10.96 17.21 12 12 12 12c2.09 3.32 3.97 4.75 8.61 5.08a10 10 0 0 1-3.74 3.66z'/%3E%3Cpath fill='%2300d26a' d='M20.58 17.13C13.7 17.03 12 12 12 12c3.34 1.8 5.85 2.09 10 .09a9.9 9.9 0 0 1-1.42 5.04z'/%3E%3Cpath fill='%23fcd53f' d='M22 12.16A10 10 0 0 0 20.71 7.08C18.04 10.96 15.79 11.88 12 12c0 0 3.99 3.51 10 .16z'/%3E%3Cpath fill='%23ff9f2e' d='M17.08 3.39a10 10 0 0 1 3.66 3.74C17.21 13.04 12 12 12 12c3.11-1.93 4.71-3.77 5.08-8.61z'/%3E%3Cpath fill='%23f837a2' d='M17.13 3.42A9.9 9.9 0 0 0 12.1 2c2.14 4.27 1.64 6.84-.1 10 0 0 5.03-1.7 5.13-8.58z'/%3E%3Cpath fill='%23c790f1' d='M12.16 2A10 10 0 0 0 7.08 3.29C11.23 5.88 12.12 8.22 12 12c0 0 3.51-3.99.16-10z'/%3E%3C/svg%3E") !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  border: 2px solid var(--ink-900) !important;
+  box-shadow: none !important;
+}
+.MuiSwitch-root .MuiSwitch-switchBase.Mui-disabled + .MuiSwitch-track { opacity: .45 !important; }
+
+.MuiSwitch-sizeSmall { width: 46px !important; height: 22px !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-switchBase { top: 2px !important; left: 2px !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-thumb { width: 18px !important; height: 18px !important; background-size: 100% 100% !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked { transform: translateX(24px) !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-switchBase.Mui-checked .MuiSwitch-thumb { background-size: 100% 100% !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-track::before { left: 6px !important; width: 8px !important; height: 8px !important; }
+.MuiSwitch-sizeSmall .MuiSwitch-track::after { right: 6px !important; width: 8px !important; height: 8px !important; }
+
+.MuiCheckbox-root, .MuiRadio-root { color: var(--ink-500) !important; background: transparent !important; }
+.MuiCheckbox-root.Mui-checked, .MuiRadio-root.Mui-checked { color: var(--taro-btn) !important; }
+
+/* ===================================================================
+   7. 按钮 & 绘本分段页签条 & 图标按钮（纯 2D 剪纸描边，零 3D 高光）
+   =================================================================== */
+.MuiButton-root, .MuiToggleButton-root, .MuiFab-root {
+  color: var(--ink-900) !important;
+  background: var(--card) !important;
+  border: 2px solid var(--line-strong) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--btn-lip) !important;
+  font-weight: 600 !important;
+  transition: transform .10s ease, background-color .12s ease, border-color .12s ease !important;
+}
+.MuiButton-root:hover, .MuiToggleButton-root:hover, .MuiFab-root:hover {
+  background: var(--taro-soft) !important;
+  border-color: var(--taro) !important;
+  box-shadow: var(--btn-lip) !important;
+}
+.MuiButton-root:active, .MuiToggleButton-root:active, .MuiFab-root:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #c4b3ef !important;
+}
+/* 主按钮：平涂香芋实心钮 + 深芋描边 */
+.MuiButton-contained, .MuiButton-containedPrimary,
+.MuiToggleButton-root.Mui-selected {
+  background: var(--taro-btn) !important;
+  border-color: var(--ink-900) !important;
+  color: #ffffff !important;
+  box-shadow: var(--btn-lip) !important;
+}
+.MuiButton-contained .MuiSvgIcon-root,
+.MuiButton-contained .MuiTypography-root,
+.MuiButton-containedPrimary .MuiTypography-root,
+.MuiToggleButton-root.Mui-selected .MuiSvgIcon-root,
+.MuiToggleButton-root.Mui-selected .MuiTypography-root { color: #ffffff !important; }
+.MuiButton-contained:hover, .MuiButton-containedPrimary:hover,
+.MuiToggleButton-root.Mui-selected:hover {
+  background: #6745dc !important;
+  border-color: var(--ink-900) !important;
+  color: #ffffff !important;
+}
+.MuiButton-containedError, .MuiButton-colorError {
+  background: var(--danger) !important;
+  border-color: var(--ink-900) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 0 0 #eab5c1 !important;
+}
+.MuiButton-containedError:hover, .MuiButton-colorError:hover {
+  background: #c73b5b !important;
+  color: #ffffff !important;
+}
+.MuiButton-containedError .MuiSvgIcon-root,
+.MuiButton-containedError .MuiTypography-root,
+.MuiButton-colorError .MuiSvgIcon-root,
+.MuiButton-colorError .MuiTypography-root { color: #ffffff !important; }
+.MuiButton-root.Mui-disabled { opacity: .45; }
+
+.MuiButton-text:not(.MuiButtonGroup-grouped) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: var(--taro-deep) !important;
+}
+.MuiButton-text:not(.MuiButtonGroup-grouped):hover {
+  background: var(--taro-soft) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: var(--danger-ink) !important;
+}
+.MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped):hover {
+  background: var(--danger-soft) !important;
+  color: var(--danger-ink) !important;
+  box-shadow: none !important;
+}
+.MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped) .MuiSvgIcon-root,
+.MuiButton-text.MuiButton-colorError:not(.MuiButtonGroup-grouped) .MuiTypography-root { color: var(--danger-ink) !important; }
+
+/* 平涂绘本分段页签条 */
+.MuiButtonGroup-root {
+  background: var(--card-deep) !important;
+  border: 2px solid var(--line-strong) !important;
+  border-radius: 13px !important;
+  box-shadow: var(--btn-lip) !important;
+  padding: 3px !important;
+  gap: 3px !important;
+}
+.MuiButtonGroup-root .MuiButtonGroup-grouped,
+.MuiButtonGroup-root .MuiButton-root,
+.MuiButtonGroup-root .MuiIconButton-root {
+  margin: 0 !important;
+  min-width: 0;
+  border: 2px solid transparent !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: var(--ink-700) !important;
+}
+.MuiButtonGroup-root .MuiButton-root:hover,
+.MuiButtonGroup-root .MuiIconButton-root:hover {
+  background: rgba(255, 253, 255, .82) !important;
+  color: var(--ink-900) !important;
+}
+.MuiButtonGroup-root .MuiButton-contained,
+.MuiButtonGroup-root .MuiButton-contained:hover {
+  background: var(--taro-btn) !important;
+  border: 2px solid var(--ink-900) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+.MuiButtonGroup-root .MuiButton-contained .MuiSvgIcon-root,
+.MuiButtonGroup-root .MuiButton-contained .MuiTypography-root { color: #ffffff !important; }
+
+.MuiIconButton-root {
+  background: transparent !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+.MuiIconButton-root:hover {
+  background: var(--taro-soft) !important;
+  box-shadow: inset 0 0 0 2px var(--line) !important;
+}
+.MuiIconButton-root:active { background: var(--taro-mid) !important; }
+.MuiIconButton-root .MuiSvgIcon-root { color: var(--ink-700) !important; }
+
+/* ===================================================================
+   8. 弹窗 / 菜单 / 提示气泡 / 通知 / 连接详情卡（100% 不透明平涂糖果绘本盒）
+   =================================================================== */
+.MuiDialog-root .MuiDialog-paper.MuiPaper-root,
+.MuiDrawer-paper.MuiPaper-root,
+.MuiPopover-root .MuiPaper-root,
+.MuiPopper-root .MuiPaper-root,
+.MuiMenu-paper.MuiPaper-root,
+.MuiAutocomplete-popper .MuiPaper-root {
+  background: #fffdff !important;
+  background-color: #fffdff !important;
+  color: var(--ink-900) !important;
+  border: 2.5px solid var(--ink-900) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--pop-shadow) !important;
+}
+.MuiDialog-root .MuiDialogContent-root {
+  background-color: #fffdff !important;
+  color: var(--ink-900) !important;
+}
+/* 弹窗内正文 / 更新日志 Markdown / 表单文字：防止深色模式变白隐身 */
+.MuiDialog-root .MuiDialogContent-root > .MuiBox-root,
+.MuiDialog-root .MuiDialogContent-root :is(h1, h2, h3, h4, h5, h6, td, th, dt, dd),
+.MuiDialog-root .MuiDialogContent-root p:not(.MuiFormHelperText-root),
+.MuiDialog-root .MuiDialogContent-root li:not(.MuiMenuItem-root) {
+  color: var(--ink-900) !important;
+}
+.MuiDialog-root .MuiDialogContent-root blockquote {
+  color: var(--ink-700) !important;
+  border-left-color: var(--honey) !important;
+}
+.MuiDialog-root .MuiDialogContent-root code,
+.MuiDialog-root .MuiDialogContent-root pre {
+  background-color: var(--card-deep) !important;
+  color: var(--taro-deep) !important;
+}
+/* 弹窗内列表 */
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root {
+  background-color: transparent !important;
+  color: var(--ink-900) !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root .MuiListItemText-secondary span:not([class*="Mui"]) {
+  color: var(--ink-700) !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiDivider-vertical),
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has([data-sortable-handle]),
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiCheckbox-root) {
+  background-color: var(--card-deep) !important;
+  border: 2px solid var(--line) !important;
+  border-radius: 12px !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiDivider-vertical):hover,
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has([data-sortable-handle]):hover,
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiCheckbox-root):hover {
+  background-color: var(--card-hi) !important;
+  border-color: var(--taro) !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root {
+  background-color: transparent !important;
+  color: var(--ink-900) !important;
+  border-radius: 10px !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root:hover {
+  background-color: var(--taro-soft) !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root.Mui-selected {
+  background-color: var(--taro-mid) !important;
+  box-shadow: inset 4px 0 0 0 var(--taro-deep) !important;
+}
+/* 弹窗内特殊控件 */
+.MuiDialog-root fieldset.MuiBox-root {
+  border: 2px dashed var(--line-strong) !important;
+  background: var(--card-deep) !important;
+}
+.MuiDialog-root fieldset.MuiBox-root > legend {
+  background-color: #fffdff !important;
+  background-image: none !important;
+  color: var(--taro-deep) !important;
+  padding: 0 6px !important;
+}
+.MuiDialog-root .list {
+  background-color: var(--card-deep) !important;
+  border: 2px solid var(--line-strong) !important;
+}
+.MuiDialog-root .list .item {
+  background-color: #ffffff !important;
+  color: var(--ink-900) !important;
+  border: 1.5px solid var(--line-strong) !important;
+}
+.MuiDialog-root .list .delimiter { color: var(--ink-500) !important; }
+.MuiDialog-root .MuiListItemText-primary span[style*="gray"] { color: var(--ink-500) !important; }
+.MuiDialog-root [data-setting-target*="allowedOrigins"] div[style*="background"] {
+  background-color: var(--card-deep) !important;
+  border: 2px solid var(--line) !important;
+}
+.MuiDialog-root [data-setting-target*="allowedOrigins"] div[style*="color"] {
+  color: var(--ink-700) !important;
+}
+.MuiDialog-root [data-settings-dialog="network-interface-viewer"] .MuiBox-root {
+  color: var(--ink-900) !important;
+}
+.MuiDialog-root [data-settings-dialog="network-interface-viewer"] .MuiBox-root:has(> .MuiIconButton-root) {
+  background: var(--card-deep) !important;
+  border: 2px solid var(--line) !important;
+}
+.MuiAccordionSummary-root,
+.MuiAccordionDetails-root { color: var(--ink-900) !important; }
+.MuiBackdrop-root:not(.MuiBackdrop-invisible) { background-color: rgba(47, 35, 80, .36) !important; }
+
+/* 弹窗标题：平涂粉彩波点绘本眉带 + 右侧云朵星星贴纸（不干扰 flex 排版） */
+.MuiDialogTitle-root {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  color: var(--ink-900) !important;
+  background-color: #f3ecff !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5aa2a' fill-opacity='0.65' d='M15 3.5l1.5 3.5 3.7.4-2.8 2.4.8 3.7-3.2-1.8-3.2 1.8.8-3.7-2.8-2.4 3.7-.4z'/%3E%3Cpath fill='%238563f2' fill-opacity='0.35' d='M6 19.5h10a3.2 3.2 0 0 0 0-6.4 4.2 4.2 0 0 0-8-1A3.4 3.4 0 0 0 6 19.5z'/%3E%3C/svg%3E"),
+    radial-gradient(circle, rgba(245, 170, 42, .22) 1.5px, transparent 1.5px) !important;
+  background-repeat: no-repeat, repeat !important;
+  background-position: right 16px center, 0 0 !important;
+  background-size: 22px 22px, 20px 20px !important;
+  border-bottom: 2px dashed var(--line-strong) !important;
+  box-shadow: inset 5px 0 0 var(--honey) !important;
+  margin-bottom: 8px !important;
+}
+.MuiDialogActions-root {
+  background: #fffdff !important;
+  border-top: 2px dashed var(--line) !important;
+  padding: 10px 16px !important;
+}
+.MuiMenuItem-root,
+.MuiAutocomplete-option { color: var(--ink-900) !important; border-radius: 10px !important; margin: 2px 6px !important; }
+.MuiMenuItem-root:hover,
+.MuiAutocomplete-option:hover,
+.MuiAutocomplete-option.Mui-focused { background: var(--taro-soft) !important; }
+.MuiMenuItem-root.Mui-selected,
+.MuiMenuItem-root.Mui-selected:hover,
+.MuiAutocomplete-option[aria-selected="true"],
+.MuiAutocomplete-option[aria-selected="true"].Mui-focused {
+  background: var(--honey-soft) !important;
+  color: var(--ink-900) !important;
+  font-weight: 700 !important;
+  box-shadow: inset 4px 0 0 var(--taro-btn) !important;
+}
+.MuiMenuItem-root.Mui-selected .MuiTypography-root,
+.MuiMenuItem-root.Mui-selected .MuiListItemText-primary,
+.MuiMenuItem-root.Mui-selected .MuiSvgIcon-root { color: var(--taro-deep) !important; }
+.MuiAutocomplete-noOptions,
+.MuiAutocomplete-loading { color: var(--ink-500) !important; }
+
+.MuiTooltip-tooltip {
+  background: var(--ink-900) !important;
+  color: #fff9ec !important;
+  border: 2px solid var(--honey) !important;
+  font-size: 12px !important;
+  border-radius: 10px !important;
+  box-shadow: 3px 3px 0 0 var(--ink-cut) !important;
+}
+.MuiTooltip-arrow { color: var(--ink-900) !important; }
+
+body .MuiSnackbarContent-root, body .MuiAlert-root {
+  background: #fffdff !important;
+  color: var(--ink-900) !important;
+  border: 2px solid var(--ink-900) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--pop-shadow) !important;
+}
+/* 连接详情弹出卡（ConnectionDetail）：强覆盖内联文字，键值分层清晰 */
+body .MuiSnackbarContent-root .MuiSnackbarContent-message,
+body .MuiSnackbarContent-root .MuiSnackbarContent-message .MuiBox-root {
+  color: var(--ink-700) !important;
+  line-height: 1.65;
+}
+body .MuiSnackbarContent-root .MuiSnackbarContent-message b,
+body .MuiSnackbarContent-root .MuiSnackbarContent-message strong {
+  color: var(--taro-deep) !important;
+  font-weight: 700 !important;
+}
+body .MuiSnackbarContent-root .MuiSnackbarContent-message div > span:not([class*="Mui"]) {
+  color: var(--ink-900) !important;
+}
+body .MuiAlert-root .MuiAlert-message { color: var(--ink-900) !important; }
+body .MuiAlert-standardInfo, body .MuiAlert-filledInfo { background: #edf5ff !important; border-color: #4a86e8 !important; }
+body .MuiAlert-standardError, body .MuiAlert-filledError { background: var(--danger-soft) !important; border-color: var(--danger) !important; }
+body .MuiAlert-standardSuccess, body .MuiAlert-filledSuccess { background: var(--mint-soft) !important; border-color: var(--mint) !important; }
+body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(--warn-soft) !important; border-color: var(--honey) !important; }
+.MuiAlert-icon .MuiSvgIcon-root { color: var(--ink-700) !important; }
+
+/* ===================================================================
+   9. 特定页面适配：设置列表 / 代理节点 / 绘本订阅卡 / 连接·规则·日志
+   =================================================================== */
+.MuiList-root { background: transparent !important; }
+.MuiListSubheader-root {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: var(--taro-deep) !important;
+  background-color: #f3ecff !important;
+  border-bottom: 2px dashed var(--line-strong) !important;
+  border-left: 4px solid var(--honey) !important;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 4px !important;
+}
+.MuiListSubheader-root::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  vertical-align: middle;
+  transform: translateY(-1px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5aa2a' d='M12 1L15 9L23 12L15 15L12 23L9 15L1 12L9 9Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.base-container .MuiList-root .MuiListItem-root,
+.base-container .MuiList-root .MuiListItemButton-root {
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-bottom: 1.5px dashed var(--line) !important;
+}
+.base-container .MuiList-root .MuiListItem-root > .MuiListItemButton-root { border-bottom: none !important; }
+.base-container .MuiList-root > .MuiListItem-root:last-child { border-bottom: none !important; }
+.base-container .MuiList-root .MuiListItem-root:hover,
+.base-container .MuiList-root .MuiListItemButton-root:hover { background: var(--taro-soft) !important; }
+.base-container .MuiList-root .MuiListItemButton-root.Mui-selected {
+  background: var(--taro-mid) !important;
+  box-shadow: inset 4px 0 0 0 var(--taro-btn) !important;
+}
+
+/* 代理分组标题栏：平涂糖果章节书签条 */
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root {
+  background-color: #f6f0ff !important;
+  background-image: radial-gradient(circle, rgba(245, 170, 42, .22) 1.2px, transparent 1.2px) !important;
+  background-size: 18px 18px !important;
+  border: 2px solid var(--line-strong) !important;
+  border-left: 6px solid var(--taro-btn) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--tile-shadow) !important;
+  margin: 3px 5px 6px 3px !important;
+}
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root:hover {
+  background-color: var(--honey-soft) !important;
+  border-color: var(--ink-900) !important;
+}
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root .MuiListItemText-secondary span {
+  color: var(--ink-500) !important;
+}
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root .MuiListItemText-secondary .MuiBox-root {
+  color: var(--taro-deep);
+  border-color: var(--line-strong);
+}
+/* 代理节点卡片：平涂圆角奶盖卡 + 薄荷糖书签选中态 */
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root {
+  background: var(--card) !important;
+  border: 2px solid var(--line) !important;
+  border-radius: 13px !important;
+  box-shadow: 2px 2px 0 0 var(--ink-cut) !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+}
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root:hover {
+  background: var(--card-hi) !important;
+  border-color: var(--taro) !important;
+}
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root.Mui-selected {
+  background: var(--honey-soft) !important;
+  border: 2px solid var(--ink-900) !important;
+  border-left: 6px solid var(--mint) !important;
+  box-shadow: 3px 3px 0 0 var(--ink-cut) !important;
+}
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root .MuiListItemText-secondary > .MuiBox-root {
+  color: var(--ink-900) !important;
+}
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root span {
+  color: var(--ink-700);
+  border-color: var(--line-strong);
+}
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root .the-check {
+  color: var(--taro-deep) !important;
+}
+/* 链式代理节点卡片 */
+.base-container.no-padding .MuiPaper-root .MuiBox-root:has(> .MuiBox-root [data-testid="DragIndicatorIcon"]) {
+  background-color: var(--card-deep) !important;
+  color: var(--ink-900) !important;
+  border: 2px solid var(--line-strong) !important;
+}
+
+/* 订阅卡片：平涂精装糖果绘本封面卡 + 选中态右下角星星糖贴纸 */
+.base-container .MuiBox-root:has(> .MuiBox-root > .MuiBox-root[aria-selected]) { overflow: visible !important; padding: 6px !important; }
+.base-container .MuiBox-root[aria-selected] {
+  border-radius: 16px !important;
+  color: var(--ink-700) !important;
+  margin: 3px 6px 9px 3px !important;
+  width: auto !important;
+}
+.base-container .MuiBox-root[aria-selected] .MuiSvgIcon-root { color: var(--ink-700) !important; }
+.base-container .MuiBox-root[aria-selected="false"] {
+  background-color: var(--card) !important;
+  background-image: none !important;
+  border: 2px solid var(--line-strong) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+.base-container .MuiBox-root[aria-selected="false"]:hover {
+  background-color: var(--card-hi) !important;
+  border-color: var(--taro) !important;
+}
+.base-container .MuiBox-root[aria-selected="true"] {
+  background-color: var(--honey-soft) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 36 36'%3E%3Cpath fill='%23f5aa2a' fill-opacity='0.34' d='M21 6l2.4 5.6 6 .5-4.5 4 1.3 5.9-5.2-3-5.2 3 1.3-5.9-4.5-4 6-.5z'/%3E%3Cpath fill='%238563f2' fill-opacity='0.24' d='M7 28h14a4.5 4.5 0 0 0 0-9 5.8 5.8 0 0 0-11-1.5A4.7 4.7 0 0 0 7 28z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 10px bottom 8px !important;
+  border: 2px solid var(--ink-900) !important;
+  border-left: 6px solid var(--taro-btn) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+.base-container .MuiBox-root[aria-selected] h2 { color: var(--ink-900) !important; }
+.base-container .MuiBox-root[aria-selected="true"] h2 { color: var(--taro-deep) !important; }
+.base-content > .MuiBox-root > .MuiBox-root > .MuiGrid-container > .MuiGrid-root > .MuiBox-root {
+  background: var(--card) !important;
+  color: var(--ink-700) !important;
+  border: 2px solid var(--line) !important;
+  border-radius: 15px !important;
+  box-shadow: var(--tile-shadow) !important;
+  margin: 3px 6px 9px 3px !important;
+}
+.base-content > .MuiBox-root > .MuiBox-root > .MuiGrid-container > .MuiGrid-root > .MuiBox-root:hover {
+  background: var(--card-hi) !important;
+  border-color: var(--taro) !important;
+}
+
+/* 连接 / 日志 / 规则页（同时兼容 v2.4 与 v2.5+ 列表及表格视图） */
+.base-container.no-padding .base-content > .MuiBox-root:first-child:has(.MuiOutlinedInput-root) {
+  background: var(--sky-nav) !important;
+  border-bottom: 2px dashed var(--line-strong) !important;
+  margin: 0 !important;
+  padding: 6px 12px 8px !important;
+  height: auto !important;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li) {
+  background: #fffdff !important;
+  color: var(--ink-900) !important;
+  border-bottom: 1.5px dashed var(--line) !important;
+}
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > :is(div, li) {
+  background: #f5effe !important;
+}
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li):hover {
+  background: var(--honey-soft) !important;
+}
+/* 日志页（LogItem） */
+.base-container.no-padding [data-index] > div:has(> .data) {
+  margin: 0 !important;
+  padding: 8px 14px !important;
+}
+.base-container.no-padding [data-index] > div .data { color: var(--ink-900) !important; }
+.base-container.no-padding [data-index] > div .time { color: var(--ink-500) !important; }
+.base-container.no-padding [data-index] > div .type {
+  color: var(--taro-deep) !important;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--taro-soft);
+}
+.base-container.no-padding [data-index] > div .type[data-type="info"],
+.base-container.no-padding [data-index] > div .type[data-type="inf"] {
+  color: #1c65b8 !important;
+  background: #e6f0ff;
+}
+.base-container.no-padding [data-index] > div .type[data-type="warning"],
+.base-container.no-padding [data-index] > div .type[data-type="warn"] {
+  color: var(--honey-ink) !important;
+  background: var(--honey-soft);
+}
+.base-container.no-padding [data-index] > div .type[data-type="error"],
+.base-container.no-padding [data-index] > div .type[data-type="err"] {
+  color: var(--danger-ink) !important;
+  background: var(--danger-soft);
+}
+.base-container.no-padding [data-index] > div .type[data-type="debug"] {
+  color: var(--ink-700) !important;
+  background: var(--card-deep);
+}
+.base-container.no-padding [data-index] > div .highlight {
+  background-color: #ffe399 !important;
+  color: var(--ink-900) !important;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+/* 连接页列表视图元数据标签 */
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li) span:not(.time):not(.type):not(.data):not(.highlight):not([class*="Mui"]) {
+  color: var(--ink-700) !important;
+  border-color: var(--line) !important;
+  background: var(--card-deep) !important;
+}
+/* 规则页行层次 */
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > div > .MuiTypography-body2:first-child {
+  color: var(--ink-500) !important;
+}
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > div > .MuiBox-root > .MuiTypography-body2:first-of-type {
+  color: var(--ink-700) !important;
+}
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > div > .MuiBox-root > .MuiTypography-body2:last-of-type {
+  color: var(--taro-deep) !important;
+}
+/* 连接页表格视图（v2.5+ 自定义虚拟表） */
+.base-container.no-padding div:has(> div > div > div > [data-connection-field]) {
+  background: var(--sky-bg) !important;
+}
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) > div {
+  background-color: #ece3fc !important;
+  border-bottom: 2px solid var(--line-strong) !important;
+}
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) > div > div,
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) button {
+  color: var(--taro-deep) !important;
+}
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) button:hover {
+  background: var(--taro-mid) !important;
+  color: var(--ink-900) !important;
+}
+.base-container.no-padding div:has(> [data-connection-field]) {
+  background: #fffdff !important;
+  color: var(--ink-900) !important;
+  border-bottom: 1.5px dashed var(--line) !important;
+}
+.base-container.no-padding div:has(> [data-connection-field]):nth-child(even) {
+  background: #f5effe !important;
+}
+.base-container.no-padding div:has(> [data-connection-field]):hover {
+  background: var(--honey-soft) !important;
+}
+.base-container.no-padding [data-connection-field] {
+  color: var(--ink-900) !important;
+}
+.base-container.no-padding [data-connection-field="time"],
+.base-container.no-padding [data-connection-field="source"],
+.base-container.no-padding [data-connection-field="type"] {
+  color: var(--ink-700) !important;
+}
+/* 搜索框 Aa / ab / .* 切换按钮 */
+.MuiInputBase-root .MuiSvgIcon-root[aria-label="active"] {
+  background: var(--taro-btn) !important;
+  color: #ffffff !important;
+  border-radius: 6px !important;
+}
+.MuiInputBase-root svg[aria-label="active"] path { fill: #ffffff !important; }
+.MuiInputBase-root svg[aria-label="inactive"] path { fill: var(--ink-500) !important; }
+.MuiInputBase-root svg[aria-label="inactive"]:hover path { fill: var(--ink-900) !important; }
+
+/* ===================================================================
+   10. 输入框 / 选择器（平涂圆角绘本输入窗）
+   =================================================================== */
+.MuiOutlinedInput-root { background: #ffffff !important; color: var(--ink-900) !important; border-radius: 12px !important; box-shadow: none !important; }
+.MuiOutlinedInput-notchedOutline { border: 2px solid var(--line-strong) !important; border-radius: 12px !important; }
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border: 2px solid var(--taro) !important; }
+.MuiInputLabel-root, .MuiInputLabel-root.Mui-focused { color: var(--taro-deep) !important; }
+.MuiInputBase-input { color: var(--ink-900) !important; }
+.MuiInputBase-input.Mui-disabled { -webkit-text-fill-color: var(--ink-500) !important; }
+.MuiInputBase-input::placeholder { color: var(--ink-500); opacity: .76; }
+.MuiFilledInput-root, .MuiInput-root { background: #ffffff !important; color: var(--ink-900) !important; border-radius: 12px !important; }
+.MuiInput-underline:before { border-bottom: 2px solid var(--line-strong) !important; }
+.MuiInput-underline:after { border-bottom: 2px solid var(--taro) !important; }
+.MuiSelect-icon { color: var(--taro-deep) !important; }
+
+/* ===================================================================
+   11. 绘本贴纸标签 / 糖果斜纹进度条 / 分割线 / 表格 / Tabs
+   =================================================================== */
+.MuiChip-root {
+  background: var(--taro-soft) !important;
+  color: var(--ink-900) !important;
+  border: 1.5px solid var(--line-strong) !important;
+  border-radius: 999px !important;
+  box-shadow: 2px 2px 0 0 var(--ink-cut) !important;
+}
+.MuiChip-colorSuccess { background: var(--mint-soft) !important; border-color: var(--mint) !important; color: var(--mint-ink) !important; }
+.MuiChip-colorError { background: var(--danger-soft) !important; border-color: var(--danger) !important; color: var(--danger-ink) !important; }
+.MuiChip-colorWarning { background: var(--honey-soft) !important; border-color: var(--honey) !important; color: var(--honey-ink) !important; }
+.MuiChip-colorInfo { background: #e8f1ff !important; border-color: #4a86e8 !important; color: #1a58a3 !important; }
+.MuiChip-colorPrimary { background: var(--taro-btn) !important; border-color: var(--ink-900) !important; color: #ffffff !important; }
+.MuiChip-outlined { background: #ffffff !important; }
+.MuiChip-root .MuiChip-icon, .MuiChip-root .MuiChip-deleteIcon { color: currentColor !important; }
+
+/* 香芋蜂蜜糖果斜条纹进度条（纯平涂，无 3D 阴影） */
+.MuiLinearProgress-root {
+  height: 11px !important;
+  border-radius: 999px !important;
+  background: var(--card-deep) !important;
+  border: 2px solid var(--line-strong) !important;
+  box-shadow: 0 2px 0 0 var(--ink-cut) !important;
+}
+.MuiLinearProgress-bar {
+  border-radius: 999px !important;
+  background-color: var(--taro) !important;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--taro) 0 8px,
+    #ffcf5c 8px 14px,
+    #49cc9f 14px 20px
+  ) !important;
+  box-shadow: none !important;
+}
+.MuiCircularProgress-root { color: var(--taro-btn) !important; }
+.MuiDivider-root { border-color: var(--line) !important; border-style: dashed !important; border-bottom-width: 1.5px !important; }
+.MuiTabs-indicator {
+  background: var(--taro-btn) !important;
+  height: 3.5px !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+.MuiTab-root { color: var(--ink-700) !important; border-radius: 10px 10px 0 0 !important; font-weight: 600 !important; }
+.MuiTab-root.Mui-selected { color: var(--taro-deep) !important; background: var(--taro-soft) !important; }
+
+.MuiTableCell-root { border-bottom: 1.5px dashed var(--line) !important; color: var(--ink-900) !important; }
+.MuiTableHead-root .MuiTableCell-root,
+.MuiDataGrid-columnHeaders,
+.MuiDataGrid-container--top [role="row"],
+.MuiDataGrid-columnHeader,
+.MuiDataGrid-filler,
+.MuiDataGrid-scrollbarFiller {
+  background: #ece3fc !important;
+  color: var(--taro-deep) !important;
+  font-weight: 700 !important;
+}
+.MuiDataGrid-root {
+  --DataGrid-containerBackground: #ece3fc !important;
+  --DataGrid-rowBorderColor: var(--line) !important;
+  border: none !important;
+  background: var(--card) !important;
+  color: var(--ink-900) !important;
+}
+.MuiDataGrid-columnHeaderTitle,
+.MuiDataGrid-sortIcon,
+.MuiDataGrid-menuIconButton { color: var(--taro-deep) !important; }
+.MuiDataGrid-cell { color: var(--ink-900) !important; border-color: var(--line) !important; }
+.MuiDataGrid-row:nth-child(even) { background: #f5effe !important; }
+.MuiDataGrid-row:hover { background: var(--honey-soft) !important; }
+.MuiDataGrid-row.Mui-selected,
+.MuiDataGrid-row.Mui-selected:hover { background: var(--taro-mid) !important; }
+.MuiDataGrid-overlay,
+.MuiDataGrid-footerContainer,
+.MuiDataGrid-panelContent {
+  background: var(--card) !important;
+  color: var(--ink-900) !important;
+}
+
+/* ===================================================================
+   12. 绘本描边圆角滚动条
+   =================================================================== */
+::-webkit-scrollbar { width: 10px !important; height: 10px !important; background: var(--sky-bg) !important; }
+::-webkit-scrollbar-track { background: var(--sky-bg) !important; border-left: 1.5px dashed var(--line); }
+::-webkit-scrollbar-thumb {
+  background: var(--line) !important;
+  border: 2px solid var(--sky-bg);
+  border-radius: 999px !important;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--taro-btn) !important; }
+::-webkit-scrollbar-corner { background: var(--sky-bg) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .base-page > header > .MuiTypography-root::after { animation: none !important; }
+  .layout-content__left .MuiListItemButton-root,
+  .base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]),
+  .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root,
+  .MuiSwitch-root .MuiSwitch-track,
+  .MuiSwitch-root .MuiSwitch-track::before,
+  .MuiSwitch-root .MuiSwitch-track::after,
+  .MuiSwitch-root .MuiSwitch-switchBase,
+  .MuiButton-root, .MuiToggleButton-root, .MuiFab-root {
+    transition: none !important;
+  }
+}

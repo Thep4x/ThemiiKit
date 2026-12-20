@@ -21,8 +21,9 @@ Clash theme/
 │   ├─ theme.json            ← 清单：名称、版本、强调色、用到哪些字体
 │   └─ theme.css             ← 纯样式，不含 @font-face、不含本机路径
 ├─ fonts/<font-id>/          ← 共享字体池，一个字体一个文件夹，多个主题可复用
-│   ├─ font.json             ← 清单：文件名、授权、localNames
+│   ├─ font.json             ← 清单：文件名、授权、localNames、可选 subsets 按需分片
 │   ├─ *.ttf / *.otf / *.woff2
+│   ├─ subsets/*.woff2       ← （可选）WOFF2 unicode-range 分片，asset 模式按需加载降内存
 │   └─ LICENSE*.txt          ← 必须有，否则 validate/pack 报错
 ├─ tools/
 │   ├─ build.ps1             ← 生成 CSS（交互菜单 / 命令行）→ output/
@@ -82,11 +83,33 @@ Clash theme/
   - 通用卡片边框请用 `body .MuiPaper-root`（权重 `0,1,1` 压过末尾规则 `0,1,0`；同理 `.MuiAlert-root` / `.MuiSnackbarContent-root` 也需带 `body ` 前缀）；
   - 弹窗背景请用 `.MuiDialog-root .MuiDialog-paper.MuiPaper-root` 并给不透明背景色，避免透明重影。
 - 开关（`base-switch.tsx`）开启/关闭轨道务必提供高辨识度对比（建议加 `::before`/`::after` 的 I/O 刻度）。
-- 全局字体规则要排除 `.monaco-editor`、`svg`、`code/pre/kbd`，否则编辑器光标错位。
+- 全局字体规则不要用全 DOM 通配符 `body *:not(.monaco-editor *)`：改用 `html, body, #root` 继承 + 显式 MUI 组件类与 `button, select, input:not(.inputarea)`（天然避开 `.monaco-editor` 光标错位且零全树祖先回溯）。
 - 字体栈末尾保留 `"twemoji mozilla"` 与系统 Emoji，节点国旗才会显示彩色。
 - 覆盖运行时变量 `--background-color`、`--primary-main` 等需要 `!important`（见模板 `:root`）。
 - 选择器速查（布局、侧栏、首页卡片、开关、代理页、订阅页、连接/日志页）：
   [references/selectors.md](references/selectors.md)。完整实现参考 `themes/choco-toffee-pixel/theme.css`（像素）、`themes/peach-milk-flat/theme.css`（扁平）、`themes/taro-galaxy-dark/theme.css`（暗色）。
+
+## 轻量化与性能规范（低内存 / 低能耗）
+
+制作或修改主题时，务必遵守以下 WebView2 / Chromium 轻量约束：
+
+1. **字体按需分片（`subsets` + `unicode-range`）**：
+   - 优先使用系统字体（`fonts: []`，零额外内存）；需要自定义中文字体时优先复用字体池中已做好分片的字体。
+   - 新增超过 2 MB 的 CJK 字体时，在 `fonts/<id>/subsets/` 生成 `ui.woff2`（ASCII + 标点 + 界面/代理高频字）与 `common.woff2`（其余 GB2312 一级常用字），并在 `font.json` 配置 `subsets` 与 `fallbackUnicodeRange`；保留原 `.ttf`/`.otf` 兼容「装进系统」模式。
+   - **`fallbackUnicodeRange` 必须排除 Emoji 区段**（严禁覆盖 `U+2000-2FFF` 杂项符号和 `U+1F000-1FFFF` 旗帜/表情），否则代理节点国旗（🇭🇰🇯🇵等）或图标（⚡✨）会立刻触发全量原字体下载。
+2. **禁止无限循环动效（零闲置耗电）**：
+   - 顶层 `@keyframes` 保留用于绕过 Clash Verge 的 `@scope` 限制，但**不要在常驻元素上使用 `animation: ... infinite`**（连续动画会以 60–144Hz 持续提交合成帧，阻止屏幕 PSR 与 GPU 休眠）。
+   - 需要点缀动效时改为有限次数入场播放（如 `2`–`4` 次）或 `:hover` 触发，并在主题末尾统一补全 `@media (prefers-reduced-motion: reduce)` 关闭动画与过渡。
+3. **严格节制毛玻璃（`backdrop-filter`）**：
+   - **禁止**在滚动列表项（代理分组/节点、日志/连接虚拟行）、高不透明度（≥ 90%）弹层/通知/Tooltip 及全屏遮罩（`.MuiBackdrop-root`）上使用 `backdrop-filter`（既耗 GPU 离屏通道又几乎看不出透明模糊）。
+   - 仅在能透出柔和渐变的静态外框（侧栏、页眉、顶层大卡片）使用，且模糊半径控制在 `8px–12px`。
+4. **禁止 `background-attachment: fixed` 与多层重复绘制底纹**：
+   - 滚动容器使用 `background-attachment: fixed` 会退回主线程滚动并每帧重绘。
+   - 统一把页面底纹画在**不滚动的根容器 `body .layout.MuiPaper-root`** 上，内层 `.layout-content__right` / `.base-container` / `.base-container > section` / `.base-page` 一律设为 `background: transparent !important;`——既跨区零错缝，又能保持 GPU 合成滚动。
+5. **克制选择器与高频区域重绘**：
+   - 避免全 DOM 通配符 `*` + `:not(.monaco-editor *)`（字体/字重走继承 + 显式 MUI 类列表，像素风清圆角也只列组件类并设 `--border-radius: 0px !important`）。
+   - **不要过渡 `box-shadow`**（`transition` 只放 `transform`、`opacity`、`background-color`、`border-color`）；**不要给虚拟列表行 `[data-index]` 加 `transition`**。
+   - 连接/日志/规则页属高频刷新区，避免嵌套 `:has()`（例如日志行直接用 `.base-container.no-padding [data-index] > div:has(> .data)`），也避免在每秒刷新的 `.the-traffic *` 上加模糊 `text-shadow` 或 `filter`。
 
 ## 改框架脚本时
 - 公共逻辑只放 `tools/lib/common.ps1`；脚本需兼容 **Windows PowerShell 5.1**。

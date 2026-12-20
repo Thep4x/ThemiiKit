@@ -1,0 +1,14 @@
+{
+  "id": "taro-galaxy-light",
+  "name": "芋泥星轨 · 日航版",
+  "badge": "☆ 09:30",
+  "version": "2.2.0",
+  "description": "晨光里化开的香芋奶盖，清甜绵软，适合开启白天的星际航程。",
+  "tags": "☆· 淡色星轨 · 糖果绘本 · 免装字体 ·☆",
+  "menuColor": "Magenta",
+  "badgeColor": "Cyan",
+  "accentColor": "#7c5ce6",
+  "order": 62,
+  "test": false,
+  "fonts": []
+}

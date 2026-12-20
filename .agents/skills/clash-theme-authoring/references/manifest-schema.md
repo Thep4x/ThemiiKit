@@ -48,12 +48,16 @@
 | `localNames` | 建议 | `local()` 匹配名：完整名(nameID 4)、PostScript 名(6)、家族名(1/16)，各语言版本都放 |
 | `licenseType` |  | 如 `OFL-1.1` |
 | `source` |  | 字体出处网址 |
+| `subsets` | 可选 | WOFF2 按需分片数组，每项 `{ "file": "subsets/ui.woff2", "unicodeRange": "U+..." }`，按优先级从高到低排列（推荐 `[ui, common]`） |
+| `fallbackUnicodeRange` | 可选 | 配置 `subsets` 时用于原字体生僻字兜底的 `unicode-range`（仅含非 Emoji 脚本区段，如 `U+3400-4DBF,U+4E00-9FFF`，严禁包含旗帜/符号 Emoji 区段） |
 
-`tools/add-font.ps1` 会自动生成以上内容。
+`tools/add-font.ps1` 会自动生成基础字段；超过 2 MB 的 CJK 字体建议补充 `subsets/*.woff2` 与 `fallbackUnicodeRange` 以降低免装模式内存占用。
 
 ## 生成规则（build）
-每个 fonts 条目生成一个 `@font-face`：
-- `local` 模式：`src: local(...)...`
-- `asset` 模式：`local(...)` 之后追加 `http://asset.localhost/<URL 编码绝对路径>` 与 `https://...` 两个地址
+每个 fonts 条目生成对应 `@font-face`：
+- `local` 模式：生成单条 `src: local(...)...`（使用系统已安装的完整字体，不带分片）
+- `asset` 模式：
+  - 若 `font.json` 未配置 `subsets`（或 `theme.json` 条目显式指定了 `unicodeRange`）：生成单条，在 `local(...)` 后追加 `http://asset.localhost/...` 与 `https://...`
+  - 若 `font.json` 配置了 `subsets`：按 CSS Fonts 4 逆序匹配规则依次输出 `fallbackUnicodeRange`（原字体，最低优先级）→ `subsets` 逆序分片（使首屏核心分片 `ui.woff2` 排在最后 = 最高优先级），正常界面仅加载几十到几百 KB 的 `ui.woff2`，生僻字才按需拉取原字体
   （Windows WebView2 使用 http，macOS/Linux 使用 https / asset 协议）。
 输出文件：`output/<theme-id>.<mode>.css`，同时复制到剪贴板。

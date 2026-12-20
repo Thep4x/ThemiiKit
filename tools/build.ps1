@@ -154,7 +154,16 @@ while ($true) {
         foreach ($e in $tFonts) {
             $f = $fonts[$e.font]
             if ($null -eq $f) { $missing += "$($e.font)（fonts\$($e.font)\font.json）" }
-            elseif ($runMode -eq 'asset' -and -not (Test-Path -LiteralPath $f.FilePath)) { $missing += (Get-RelPath $f.FilePath) }
+            elseif ($runMode -eq 'asset') {
+                if (-not (Test-Path -LiteralPath $f.FilePath)) { $missing += (Get-RelPath $f.FilePath) }
+                foreach ($sub in @(Get-Prop $f 'subsets' @())) {
+                    $sf = Get-Prop $sub 'file' ''
+                    if ($sf) {
+                        $sp = Join-Path $f.Dir $sf
+                        if (-not (Test-Path -LiteralPath $sp)) { $missing += (Get-RelPath $sp) }
+                    }
+                }
+            }
         }
         if (-not (Test-Path -LiteralPath $t.CssPath)) { $missing += (Get-RelPath $t.CssPath) }
         if ($missing.Count -gt 0) {

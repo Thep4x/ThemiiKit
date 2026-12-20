@@ -62,13 +62,20 @@ html, body, #root {
   -webkit-font-smoothing: antialiased;
 }
 
-body *:not(.monaco-editor):not(.monaco-editor *):not(svg):not(svg *):not(code):not(pre):not(kbd) {
+button, select, input:not(.inputarea),
+.MuiTypography-root, .MuiButtonBase-root, .MuiButton-root, .MuiToggleButton-root,
+.MuiInputBase-root, .MuiInputBase-input, .MuiInputLabel-root, .MuiFormLabel-root,
+.MuiFormHelperText-root, .MuiFormControlLabel-label, .MuiListItemText-primary,
+.MuiListItemText-secondary, .MuiListSubheader-root, .MuiMenuItem-root,
+.MuiAutocomplete-option, .MuiChip-root, .MuiTab-root, .MuiTableCell-root,
+.MuiTooltip-tooltip, .MuiAlert-root, .MuiSnackbarContent-root,
+.MuiDialogTitle-root, .MuiDialogContentText-root {
   font-family: var(--pop-font) !important;
 }
 
 code, pre, kbd,
 .MuiTableCell-root code,
-.MuiDataGrid-root *,
+.MuiDataGrid-root, .MuiDataGrid-cell, .MuiDataGrid-columnHeader,
 [class*="log"] .data,
 [class*="log"] .time {
   font-family: var(--mono-font) !important;
@@ -83,8 +90,19 @@ code, pre, kbd,
 .MuiTypography-root { color: var(--ink) !important; }
 .MuiTypography-colorTextSecondary,
 .MuiListItemText-secondary,
-.MuiTypography-caption { color: var(--ink-3) !important; }
+.MuiTypography-caption,
+.MuiFormHelperText-root { color: var(--ink-3) !important; }
+.MuiListItemText-primary,
+.MuiFormControlLabel-label,
+.MuiFormLabel-root,
+.MuiDialogContentText-root { color: var(--ink) !important; }
+.MuiFormControlLabel-root.Mui-disabled .MuiFormControlLabel-label { color: var(--ink-3) !important; }
+.MuiInputAdornment-root,
+.MuiInputAdornment-root .MuiTypography-root { color: var(--ink-3) !important; }
 .MuiSvgIcon-root { color: var(--ink); }
+.MuiSvgIcon-colorAction,
+.MuiSvgIcon-colorDisabled,
+.MuiSvgIcon-root[data-testid="InboxRoundedIcon"] { color: var(--ink-2) !important; }
 a { color: var(--caramel-ink) !important; }
 
 /* ===================================================================
@@ -98,6 +116,8 @@ body .layout.MuiPaper-root:hover {
   border-radius: 0 !important;
   box-shadow: none !important;
   background-color: var(--lemon-bg) !important;
+  background-image: radial-gradient(rgba(226, 173, 38, .26) 1.5px, transparent 1.5px) !important;
+  background-size: 20px 20px !important;
 }
 
 .layout .layout-content__right .the-content {
@@ -129,15 +149,10 @@ body .layout.MuiPaper-root:hover {
 }
 .windows.layout .the_titlebar .MuiIconButton-root:last-child:hover .MuiSvgIcon-root { color: #ffffff !important; }
 
-/* 糖霜波点背景 */
+/* 右侧滚动画布透明透出根容器糖霜波点底纹，零错缝且避免主线程滚动重绘 */
 .layout-content__right,
 .base-container,
-.base-container > section {
-  background-color: var(--lemon-bg) !important;
-  background-image: radial-gradient(rgba(226, 173, 38, .26) 1.5px, transparent 1.5px) !important;
-  background-size: 20px 20px !important;
-  background-attachment: fixed !important;
-}
+.base-container > section,
 .base-page { background: transparent !important; }
 
 /* 页面顶部标题栏 */
@@ -192,7 +207,7 @@ body .layout.MuiPaper-root:hover {
   margin: 4px 12px !important;
   padding-top: 6px !important;
   padding-bottom: 6px !important;
-  transition: transform .12s ease, background-color .12s ease, box-shadow .12s ease !important;
+  transition: transform .12s ease, background-color .12s ease !important;
 }
 .layout.layout--nav-collapsed .layout-content__left .MuiListItemButton-root {
   margin: 6px auto !important;
@@ -324,7 +339,7 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   border-radius: 11px !important;
   box-shadow: var(--pop-sm) !important;
   margin: 2px 4px 6px 2px !important;
-  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease !important;
+  transition: transform .12s ease, background-color .12s ease !important;
 }
 .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root:hover {
   background: var(--caramel-2) !important;
@@ -489,7 +504,7 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   border-radius: 10px !important;
   box-shadow: var(--pop-sm) !important;
   margin: 2px 4px 6px 2px !important;
-  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease !important;
+  transition: transform .12s ease, background-color .12s ease !important;
 }
 .MuiButton-root:hover, .MuiToggleButton-root:hover, .MuiFab-root:hover {
   background-color: var(--caramel-2) !important;
@@ -611,6 +626,32 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   background-color: #fffef9 !important;
   color: var(--ink) !important;
 }
+.MuiDrawer-paper.MuiPaper-root { background: #fffef9 !important; color: var(--ink) !important; }
+.MuiDialog-root .MuiDialogContent-root > .MuiBox-root,
+.MuiDialog-root .MuiDialogContent-root :is(h1, h2, h3, h4, h5, h6, td, th, dt, dd),
+.MuiDialog-root .MuiDialogContent-root p:not(.MuiFormHelperText-root),
+.MuiDialog-root .MuiDialogContent-root li:not(.MuiMenuItem-root) { color: var(--ink) !important; }
+.MuiDialog-root .MuiDialogContent-root blockquote { color: var(--ink-2) !important; border-left-color: var(--ink) !important; }
+.MuiDialog-root .MuiDialogContent-root code,
+.MuiDialog-root .MuiDialogContent-root pre { background-color: var(--sticker-2) !important; color: var(--ink) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root { background-color: transparent !important; color: var(--ink) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root .MuiListItemText-secondary span:not([class*="Mui"]) { color: var(--ink-2) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiDivider-vertical),
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has([data-sortable-handle]),
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiCheckbox-root) {
+  background-color: var(--lemon-bg) !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 10px !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root { background-color: transparent !important; color: var(--ink) !important; border-radius: 8px !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root:hover { background-color: rgba(255, 230, 128, .42) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root.Mui-selected { background-color: var(--sticker-2) !important; box-shadow: inset 4px 0 0 0 var(--caramel-ink) !important; }
+.MuiDialog-root fieldset.MuiBox-root { border: 2px solid var(--ink) !important; background: var(--lemon-bg) !important; }
+.MuiDialog-root fieldset.MuiBox-root > legend { background-color: #fffef9 !important; background-image: none !important; color: var(--ink) !important; padding: 0 6px !important; }
+.MuiDialog-root .list { background-color: var(--lemon-bg) !important; border: 2px solid var(--ink) !important; }
+.MuiDialog-root .list .item { background-color: var(--sticker-2) !important; color: var(--ink) !important; border-color: var(--ink) !important; }
+.MuiDialog-root .list .delimiter { color: var(--ink-3) !important; }
+.MuiAccordionSummary-root, .MuiAccordionDetails-root { color: var(--ink) !important; }
 .MuiBackdrop-root:not(.MuiBackdrop-invisible) { background-color: rgba(43, 35, 29, .42) !important; }
 .MuiDialogTitle-root {
   font-size: 16.5px !important;
@@ -644,6 +685,13 @@ body .MuiSnackbarContent-root, body .MuiAlert-root {
   border-radius: 12px !important;
   box-shadow: var(--pop-card) !important;
 }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message,
+body .MuiSnackbarContent-root .MuiSnackbarContent-message .MuiBox-root { color: var(--ink-2) !important; }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message b,
+body .MuiSnackbarContent-root .MuiSnackbarContent-message strong { color: var(--caramel-ink) !important; }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message div > span:not([class*="Mui"]) { color: var(--ink) !important; }
+body .MuiAlert-root .MuiAlert-message { color: var(--ink) !important; }
+body .MuiAlert-standardInfo, body .MuiAlert-filledInfo { background: #e3f2ff !important; }
 body .MuiAlert-standardError, body .MuiAlert-filledError { background: var(--danger-soft) !important; }
 body .MuiAlert-standardSuccess, body .MuiAlert-filledSuccess { background: #d6f7e8 !important; }
 body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(--warn-soft) !important; }
@@ -686,6 +734,7 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
   margin: 2px 4px 6px 2px !important;
 }
 .base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root:hover { background: var(--caramel-2) !important; }
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root .MuiListItemText-secondary span { color: var(--ink-3) !important; }
 .base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root {
   background: var(--sticker) !important;
   border: 2px solid var(--ink) !important;
@@ -700,6 +749,13 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
   border: 2px solid var(--ink) !important;
   border-left: 6px solid var(--caramel-ink) !important;
   box-shadow: var(--pop-sm) !important;
+}
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root .MuiListItemText-secondary > .MuiBox-root { color: var(--ink) !important; }
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root span { color: var(--ink-2); border-color: var(--ink); }
+.base-container.no-padding .MuiPaper-root .MuiBox-root:has(> .MuiBox-root [data-testid="DragIndicatorIcon"]) {
+  background-color: var(--lemon-bg) !important;
+  color: var(--ink) !important;
+  border-color: var(--ink) !important;
 }
 
 .base-container .MuiBox-root:has(> .MuiBox-root > .MuiBox-root[aria-selected]) { overflow: visible !important; padding: 6px !important; }
@@ -740,20 +796,53 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
   min-height: 44px;
   box-sizing: border-box;
 }
-.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > div {
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li) {
   background: rgba(255, 254, 249, .96) !important;
   color: var(--ink) !important;
   border-bottom: 1.5px dashed rgba(43, 35, 29, .22) !important;
 }
-.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > div {
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > :is(div, li) {
   background: rgba(255, 249, 227, .96) !important;
 }
+.base-container.no-padding [data-index] > div:has(> .data) {
+  margin: 0 !important;
+  padding: 8px 14px !important;
+}
+.base-container.no-padding [data-index] > div .data { color: var(--ink) !important; }
+.base-container.no-padding [data-index] > div .time { color: var(--ink-3) !important; }
+.base-container.no-padding [data-index] > div .type[data-type="info"],
+.base-container.no-padding [data-index] > div .type[data-type="inf"] { color: #1c659c !important; }
+.base-container.no-padding [data-index] > div .type[data-type="warning"],
+.base-container.no-padding [data-index] > div .type[data-type="warn"] { color: var(--caramel-ink) !important; }
+.base-container.no-padding [data-index] > div .type[data-type="error"],
+.base-container.no-padding [data-index] > div .type[data-type="err"] { color: var(--danger) !important; }
+.base-container.no-padding [data-index] > div .highlight { background-color: var(--lemon-nav) !important; color: var(--ink) !important; }
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li) span:not(.time):not(.type):not(.data):not(.highlight):not([class*="Mui"]) {
+  color: var(--ink-2) !important;
+  border-color: rgba(43, 35, 29, .34) !important;
+}
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) > div {
+  background-color: var(--sticker-2) !important;
+  border-bottom: 2px solid var(--ink) !important;
+}
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) > div > div,
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) button { color: var(--ink) !important; }
+.base-container.no-padding div:has(> [data-connection-field]) {
+  background: rgba(255, 254, 249, .96) !important;
+  color: var(--ink) !important;
+  border-bottom: 1.5px dashed rgba(43, 35, 29, .22) !important;
+}
+.base-container.no-padding div:has(> [data-connection-field]):nth-child(even) { background: rgba(255, 249, 227, .96) !important; }
+.base-container.no-padding div:has(> [data-connection-field]):hover { background: var(--caramel-2) !important; }
+.base-container.no-padding [data-connection-field] { color: var(--ink) !important; }
 .MuiInputBase-root .MuiSvgIcon-root[aria-label="active"] {
   background: var(--caramel) !important;
   color: var(--ink) !important;
   border: 1.5px solid var(--ink) !important;
   border-radius: 6px !important;
 }
+.MuiInputBase-root svg[aria-label="active"] path { fill: var(--ink) !important; }
+.MuiInputBase-root svg[aria-label="inactive"] path { fill: var(--ink-3) !important; }
 
 /* ===================================================================
    10. 输入框 / 选择器
@@ -764,6 +853,7 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
 .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border: 2px solid var(--caramel-ink) !important; }
 .MuiInputLabel-root, .MuiInputLabel-root.Mui-focused { color: var(--ink-2) !important; }
 .MuiInputBase-input { color: var(--ink) !important; }
+.MuiInputBase-input.Mui-disabled { -webkit-text-fill-color: var(--ink-3) !important; }
 .MuiInputBase-input::placeholder { color: var(--ink-3); opacity: .75; }
 .MuiFilledInput-root, .MuiInput-root { background: var(--sticker) !important; color: var(--ink) !important; border-radius: 10px !important; }
 .MuiInput-underline:before, .MuiInput-underline:after { border-bottom: 2px solid var(--ink) !important; }
@@ -800,8 +890,20 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
 .MuiTab-root.Mui-selected { color: var(--ink) !important; background: var(--lemon-nav) !important; }
 
 .MuiTableCell-root { border-bottom: 1.5px dashed rgba(43, 35, 29, .24) !important; color: var(--ink) !important; }
-.MuiTableHead-root .MuiTableCell-root, .MuiDataGrid-columnHeaders { background: var(--sticker-2) !important; color: var(--ink) !important; }
-.MuiDataGrid-root { border: none !important; background: var(--sticker) !important; }
+.MuiTableHead-root .MuiTableCell-root,
+.MuiDataGrid-columnHeaders,
+.MuiDataGrid-container--top [role="row"],
+.MuiDataGrid-columnHeader,
+.MuiDataGrid-filler,
+.MuiDataGrid-scrollbarFiller { background: var(--sticker-2) !important; color: var(--ink) !important; }
+.MuiDataGrid-root {
+  --DataGrid-containerBackground: var(--sticker-2) !important;
+  border: none !important;
+  background: var(--sticker) !important;
+  color: var(--ink) !important;
+}
+.MuiDataGrid-cell { color: var(--ink) !important; border-color: rgba(43, 35, 29, .24) !important; }
+.MuiDataGrid-overlay, .MuiDataGrid-panelContent { background: var(--sticker) !important; color: var(--ink) !important; }
 
 /* ===================================================================
    12. 圆角贴纸滚动条
@@ -815,3 +917,13 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--lemon-nav) !important; }
 ::-webkit-scrollbar-corner { background: var(--track-off) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .layout-content__left .MuiListItemButton-root,
+  .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root,
+  .MuiSwitch-root .MuiSwitch-track,
+  .MuiSwitch-root .MuiSwitch-switchBase,
+  .MuiButton-root, .MuiToggleButton-root, .MuiFab-root {
+    transition: none !important;
+  }
+}

@@ -63,13 +63,20 @@ html, body, #root {
   -webkit-font-smoothing: antialiased;
 }
 
-body *:not(.monaco-editor):not(.monaco-editor *):not(svg):not(svg *):not(code):not(pre):not(kbd) {
+button, select, input:not(.inputarea),
+.MuiTypography-root, .MuiButtonBase-root, .MuiButton-root, .MuiToggleButton-root,
+.MuiInputBase-root, .MuiInputBase-input, .MuiInputLabel-root, .MuiFormLabel-root,
+.MuiFormHelperText-root, .MuiFormControlLabel-label, .MuiListItemText-primary,
+.MuiListItemText-secondary, .MuiListSubheader-root, .MuiMenuItem-root,
+.MuiAutocomplete-option, .MuiChip-root, .MuiTab-root, .MuiTableCell-root,
+.MuiTooltip-tooltip, .MuiAlert-root, .MuiSnackbarContent-root,
+.MuiDialogTitle-root, .MuiDialogContentText-root {
   font-family: var(--journal-font) !important;
 }
 
 code, pre, kbd,
 .MuiTableCell-root code,
-.MuiDataGrid-root *,
+.MuiDataGrid-root, .MuiDataGrid-cell, .MuiDataGrid-columnHeader,
 [class*="log"] .data,
 [class*="log"] .time {
   font-family: var(--mono-font) !important;
@@ -84,8 +91,19 @@ code, pre, kbd,
 .MuiTypography-root { color: var(--ink-900) !important; }
 .MuiTypography-colorTextSecondary,
 .MuiListItemText-secondary,
-.MuiTypography-caption { color: var(--ink-500) !important; }
+.MuiTypography-caption,
+.MuiFormHelperText-root { color: var(--ink-500) !important; }
+.MuiListItemText-primary,
+.MuiFormControlLabel-label,
+.MuiFormLabel-root,
+.MuiDialogContentText-root { color: var(--ink-900) !important; }
+.MuiFormControlLabel-root.Mui-disabled .MuiFormControlLabel-label { color: var(--ink-500) !important; }
+.MuiInputAdornment-root,
+.MuiInputAdornment-root .MuiTypography-root { color: var(--ink-500) !important; }
 .MuiSvgIcon-root { color: var(--ink-700); }
+.MuiSvgIcon-colorAction,
+.MuiSvgIcon-colorDisabled,
+.MuiSvgIcon-root[data-testid="InboxRoundedIcon"] { color: var(--ink-700) !important; }
 a { color: var(--matcha-ink) !important; }
 
 /* ===================================================================
@@ -99,6 +117,8 @@ body .layout.MuiPaper-root:hover {
   border-radius: 0 !important;
   box-shadow: none !important;
   background-color: var(--paper-bg) !important;
+  background-image: radial-gradient(rgba(74, 107, 68, .18) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
 }
 
 .layout .layout-content__right .the-content {
@@ -124,15 +144,10 @@ body .layout.MuiPaper-root:hover {
 .windows.layout .the_titlebar .MuiIconButton-root:last-child:hover { background: var(--azuki) !important; }
 .windows.layout .the_titlebar .MuiIconButton-root:last-child:hover .MuiSvgIcon-root { color: #ffffff !important; }
 
-/* 手账点阵和纸底纹 */
+/* 右侧滚动画布透明透出根容器点阵和纸底纹，零错缝且避免主线程滚动重绘 */
 .layout-content__right,
 .base-container,
-.base-container > section {
-  background-color: var(--paper-bg) !important;
-  background-image: radial-gradient(rgba(74, 107, 68, .18) 1px, transparent 1px) !important;
-  background-size: 16px 16px !important;
-  background-attachment: fixed !important;
-}
+.base-container > section,
 .base-page { background: transparent !important; }
 
 /* 页面顶部标题栏：像手账页眉 + 柔和虚线装订 */
@@ -621,6 +636,32 @@ body .MuiPaper-root, body .MuiCard-root, body .MuiAccordion-root {
   background-color: #fcfaf2 !important;
   color: var(--ink-900) !important;
 }
+.MuiDrawer-paper.MuiPaper-root { background: #fcfaf2 !important; color: var(--ink-900) !important; }
+.MuiDialog-root .MuiDialogContent-root > .MuiBox-root,
+.MuiDialog-root .MuiDialogContent-root :is(h1, h2, h3, h4, h5, h6, td, th, dt, dd),
+.MuiDialog-root .MuiDialogContent-root p:not(.MuiFormHelperText-root),
+.MuiDialog-root .MuiDialogContent-root li:not(.MuiMenuItem-root) { color: var(--ink-900) !important; }
+.MuiDialog-root .MuiDialogContent-root blockquote { color: var(--ink-700) !important; border-left-color: var(--line-strong) !important; }
+.MuiDialog-root .MuiDialogContent-root code,
+.MuiDialog-root .MuiDialogContent-root pre { background-color: var(--paper-2) !important; color: var(--ink-900) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root { background-color: transparent !important; color: var(--ink-900) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root .MuiListItemText-secondary span:not([class*="Mui"]) { color: var(--ink-700) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiDivider-vertical),
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has([data-sortable-handle]),
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiCheckbox-root) {
+  background-color: var(--paper-0) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 9px !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root { background-color: transparent !important; color: var(--ink-900) !important; border-radius: 8px !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root:hover { background-color: rgba(225, 237, 213, .45) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root.Mui-selected { background-color: var(--matcha-soft) !important; box-shadow: inset 3px 0 0 0 var(--matcha) !important; }
+.MuiDialog-root fieldset.MuiBox-root { border-color: var(--line-strong) !important; background: var(--paper-0) !important; }
+.MuiDialog-root fieldset.MuiBox-root > legend { background-color: #fcfaf2 !important; background-image: none !important; color: var(--ink-900) !important; padding: 0 6px !important; }
+.MuiDialog-root .list { background-color: var(--paper-0) !important; border-color: var(--line-strong) !important; }
+.MuiDialog-root .list .item { background-color: var(--paper-2) !important; color: var(--ink-900) !important; border-color: var(--line-strong) !important; }
+.MuiDialog-root .list .delimiter { color: var(--ink-500) !important; }
+.MuiAccordionSummary-root, .MuiAccordionDetails-root { color: var(--ink-900) !important; }
 .MuiBackdrop-root:not(.MuiBackdrop-invisible) { background-color: rgba(35, 48, 34, .34) !important; }
 .MuiDialogTitle-root {
   font-size: 16.5px !important;
@@ -655,6 +696,13 @@ body .MuiSnackbarContent-root, body .MuiAlert-root {
   border-radius: 11px !important;
   box-shadow: var(--pop-shadow) !important;
 }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message,
+body .MuiSnackbarContent-root .MuiSnackbarContent-message .MuiBox-root { color: var(--ink-700) !important; }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message b,
+body .MuiSnackbarContent-root .MuiSnackbarContent-message strong { color: var(--matcha-ink) !important; }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message div > span:not([class*="Mui"]) { color: var(--ink-900) !important; }
+body .MuiAlert-root .MuiAlert-message { color: var(--ink-900) !important; }
+body .MuiAlert-standardInfo, body .MuiAlert-filledInfo { background: #e8f1f5 !important; border-color: #b4cbd6 !important; }
 body .MuiAlert-standardError, body .MuiAlert-filledError { background: var(--azuki-soft) !important; border-color: #e2b2b0 !important; }
 body .MuiAlert-standardSuccess, body .MuiAlert-filledSuccess { background: var(--matcha-soft) !important; border-color: #b7d4a8 !important; }
 body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(--warn-soft) !important; border-color: #dfd09e !important; }
@@ -698,6 +746,7 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
   margin: 2px 2px 4px !important;
 }
 .base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root:hover { background: var(--matcha-soft) !important; }
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root .MuiListItemText-secondary span { color: var(--ink-500) !important; }
 .base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root {
   background: var(--paper) !important;
   border: 1px solid var(--line) !important;
@@ -714,6 +763,13 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
   background: var(--matcha-soft) !important;
   border: 1px solid var(--matcha) !important;
   border-left: 4px solid var(--matcha-btn) !important;
+}
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root .MuiListItemText-secondary > .MuiBox-root { color: var(--ink-900) !important; }
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root span { color: var(--ink-700); border-color: var(--line-strong); }
+.base-container.no-padding .MuiPaper-root .MuiBox-root:has(> .MuiBox-root [data-testid="DragIndicatorIcon"]) {
+  background-color: var(--paper-0) !important;
+  color: var(--ink-900) !important;
+  border-color: var(--line-strong) !important;
 }
 
 .base-container .MuiBox-root:has(> .MuiBox-root > .MuiBox-root[aria-selected]) { overflow: visible !important; padding: 6px !important; }
@@ -758,19 +814,52 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
   min-height: 44px;
   box-sizing: border-box;
 }
-.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > div {
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li) {
   background: rgba(252, 250, 242, .96) !important;
   color: var(--ink-900) !important;
   border-bottom: 1px dashed var(--line) !important;
 }
-.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > div {
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > :is(div, li) {
   background: rgba(246, 244, 234, .96) !important;
 }
+.base-container.no-padding [data-index] > div:has(> .data) {
+  margin: 0 !important;
+  padding: 8px 14px !important;
+}
+.base-container.no-padding [data-index] > div .data { color: var(--ink-900) !important; }
+.base-container.no-padding [data-index] > div .time { color: var(--ink-500) !important; }
+.base-container.no-padding [data-index] > div .type[data-type="info"],
+.base-container.no-padding [data-index] > div .type[data-type="inf"] { color: var(--matcha-ink) !important; }
+.base-container.no-padding [data-index] > div .type[data-type="warning"],
+.base-container.no-padding [data-index] > div .type[data-type="warn"] { color: #a36a00 !important; }
+.base-container.no-padding [data-index] > div .type[data-type="error"],
+.base-container.no-padding [data-index] > div .type[data-type="err"] { color: var(--azuki) !important; }
+.base-container.no-padding [data-index] > div .highlight { background-color: var(--matcha-mid) !important; color: var(--ink-900) !important; }
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li) span:not(.time):not(.type):not(.data):not(.highlight):not([class*="Mui"]) {
+  color: var(--ink-700) !important;
+  border-color: var(--line-strong) !important;
+}
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) > div {
+  background-color: var(--paper-2) !important;
+  border-bottom: 1.5px dashed var(--line-strong) !important;
+}
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) > div > div,
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) button { color: var(--ink-900) !important; }
+.base-container.no-padding div:has(> [data-connection-field]) {
+  background: rgba(252, 250, 242, .96) !important;
+  color: var(--ink-900) !important;
+  border-bottom: 1px dashed var(--line) !important;
+}
+.base-container.no-padding div:has(> [data-connection-field]):nth-child(even) { background: rgba(246, 244, 234, .96) !important; }
+.base-container.no-padding div:has(> [data-connection-field]):hover { background: var(--matcha-soft) !important; }
+.base-container.no-padding [data-connection-field] { color: var(--ink-900) !important; }
 .MuiInputBase-root .MuiSvgIcon-root[aria-label="active"] {
   background: var(--azuki) !important;
   color: #fcfaf2 !important;
   border-radius: 5px !important;
 }
+.MuiInputBase-root svg[aria-label="active"] path { fill: #fcfaf2 !important; }
+.MuiInputBase-root svg[aria-label="inactive"] path { fill: var(--ink-500) !important; }
 
 /* ===================================================================
    10. 输入框 / 选择器
@@ -781,6 +870,7 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
 .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border: 1.5px solid var(--matcha) !important; }
 .MuiInputLabel-root, .MuiInputLabel-root.Mui-focused { color: var(--ink-500) !important; }
 .MuiInputBase-input { color: var(--ink-900) !important; }
+.MuiInputBase-input.Mui-disabled { -webkit-text-fill-color: var(--ink-500) !important; }
 .MuiInputBase-input::placeholder { color: var(--ink-500); opacity: .72; }
 .MuiFilledInput-root, .MuiInput-root { background: var(--paper-0) !important; color: var(--ink-900) !important; border-radius: 9px !important; }
 .MuiInput-underline:before { border-bottom: 1px solid var(--line-strong) !important; }
@@ -811,8 +901,20 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
 .MuiTab-root.Mui-selected { color: var(--matcha-ink) !important; font-weight: 600 !important; background: var(--matcha-soft) !important; }
 
 .MuiTableCell-root { border-bottom: 1px dashed var(--line) !important; color: var(--ink-900) !important; }
-.MuiTableHead-root .MuiTableCell-root, .MuiDataGrid-columnHeaders { background: var(--paper-2) !important; color: var(--ink-900) !important; font-weight: 600 !important; }
-.MuiDataGrid-root { border: none !important; background: var(--paper) !important; }
+.MuiTableHead-root .MuiTableCell-root,
+.MuiDataGrid-columnHeaders,
+.MuiDataGrid-container--top [role="row"],
+.MuiDataGrid-columnHeader,
+.MuiDataGrid-filler,
+.MuiDataGrid-scrollbarFiller { background: var(--paper-2) !important; color: var(--ink-900) !important; font-weight: 600 !important; }
+.MuiDataGrid-root {
+  --DataGrid-containerBackground: var(--paper-2) !important;
+  border: none !important;
+  background: var(--paper) !important;
+  color: var(--ink-900) !important;
+}
+.MuiDataGrid-cell { color: var(--ink-900) !important; border-color: var(--line) !important; }
+.MuiDataGrid-overlay, .MuiDataGrid-panelContent { background: var(--paper) !important; color: var(--ink-900) !important; }
 
 /* ===================================================================
    12. 柔和和纸滚动条
@@ -827,3 +929,15 @@ body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: var(-
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--matcha) !important; }
 ::-webkit-scrollbar-corner { background: transparent !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .layout-content__left .MuiListItemButton-root,
+  .base-content > .MuiGrid-container .MuiStack-root > .MuiPaper-root,
+  .MuiSwitch-root .MuiSwitch-track,
+  .MuiSwitch-root .MuiSwitch-track::before,
+  .MuiSwitch-root .MuiSwitch-track::after,
+  .MuiSwitch-root .MuiSwitch-switchBase,
+  .MuiButton-root, .MuiToggleButton-root, .MuiFab-root, .MuiIconButton-root {
+    transition: none !important;
+  }
+}

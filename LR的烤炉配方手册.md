@@ -142,14 +142,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\validate.ps1 -IncludeT
    --ui-font: "StrawberryBody", "Microsoft YaHei UI", "twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
    ```
 4. `build.ps1` 构建时会自动根据用户选择的模式生成 `@font-face`：
-   - **免装字体模式 (`asset`)**：`local(...)` + `http://asset.localhost/...` + `https://asset.localhost/...`
+   - **免装字体模式 (`asset`)**：若 `font.json` 配置了 `subsets`（WOFF2 按需分片），自动生成 `unicode-range` 分片按需加载规则（首屏仅加载几百 KB 核心片，内存降低约 90%）；未分片字体则直接引用原文件
    - **装进系统模式 (`local`)**：纯 `local(...)`
 
 ---
 
-## 三、Clash Verge Rev 写主题必避的 6 个大坑
+## 三、Clash Verge Rev 写主题必避的 7 个大坑
 
-无论是自己手写 CSS，还是让 AI 模型帮你写新主题，这 6 条都是实测踩出来的核心经验：
+无论是自己手写 CSS，还是让 AI 模型帮你写新主题，这 7 条都是实测踩出来的核心经验：
 
 1. **避免 `@scope` 陷阱（极其关键！）**  
    Clash Verge Rev（`use-custom-theme.ts`）如果发现注入的 CSS 里没有任何顶层 `@` 规则（如 `@font-face` / `@keyframes`），就会把整段 CSS 包进 `@scope ([data-css-injection-root])`，导致 `:root` 变量在弹窗、下拉菜单、开关上全面失效变成透明重影！
@@ -162,16 +162,26 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\validate.ps1 -IncludeT
 3. **跨深浅模式防串色（浅色软件用暗色主题 / 深色软件用浅色主题）**  
    务必显式设置：
    - Clash 猫图标与文字 Logo：`.layout-content__left .the-logo > div svg` 和 `svg path`（否则暗色主题在浅色模式下黑猫会消失）；
-   - 文字与辅助图标：`.MuiTypography-root`、`.MuiListItemText-primary`、`.MuiFormControlLabel-label`、`.MuiDialogContentText-root`、`.MuiSvgIcon-colorAction`、`.MuiSvgIcon-colorDisabled`；
+   - 文字与辅助图标：`.MuiTypography-root`、`.MuiListItemText-primary`、`.MuiFormControlLabel-label`、`.MuiFormLabel-root`、`.MuiDialogContentText-root`、`.MuiInputAdornment-root`、`.MuiSvgIcon-colorAction`、`.MuiSvgIcon-colorDisabled`；
+   - **日志 / 连接 / 打开的卡片（极易出现暗底黑字！）**：
+     - 日志行 `LogItem` 的 `.data`、`.time`、`.type[data-type]`、`.highlight` 直接由 Emotion 写入 `palette.text.primary/secondary`，必须显式覆盖（只改 `[data-index] > div` 无法穿透子 `<span>`）；
+     - 连接页列表需同时兼容 v2.4 `<li>` 与 v2.5+ `<div>`（用 `[data-index] > :is(div, li)`），表格视图需同时覆盖 v2.5+ 自定义虚拟表（`div:has(+ div > div > [data-connection-field])` 表头与 `[data-connection-field]` 单元格）及 v2.4 `.MuiDataGrid-root`/`.MuiDataGrid-cell`/`.MuiDataGrid-columnHeader`；
+     - 点击连接弹出的详情卡片（`ConnectionDetail` 的 `.MuiSnackbarContent-root`）在键值 `<span>` 上写了内联 `style="color: palette.text.primary"`，务必用 `body .MuiSnackbarContent-root .MuiSnackbarContent-message div > span:not([class*="Mui"])` 与 `b` 强制覆盖；
+     - 规则/代理提供者弹窗的 `.MuiDialogContent-root .MuiList-root .MuiListItem-root` 在浅色模式下硬编码 `#ffffff` 白底，更新日志弹窗 Markdown、系统代理 `BaseFieldset` 的 `<legend>`、快捷键 `.list .item`、单列代理节点名 `.MuiListItemText-secondary > .MuiBox-root`、代理分组副标题 `.MuiListItemText-secondary span`、首页网络测试 `TestBox` 与搜索框 `svg[aria-label] path` 均需显式适配；
    - 禁用输入框：`.MuiInputBase-input.Mui-disabled { -webkit-text-fill-color: ... !important; }`；
    - 亮色/反色主按钮与选中菜单项：如果 `.MuiTypography-root` 被全局改色，务必同时覆盖 `.MuiButton-contained .MuiTypography-root`、`.MuiMenuItem-root.Mui-selected .MuiTypography-root` 等嵌套文字色；
    - 代理节点协议小标签：`.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root span`（不要加 `!important`，保留延迟数字原本的绿/黄/红着色）。
-4. **不要动 `.monaco-editor`**  
-   全局字体与 `border-radius` 规则必须排除 `.monaco-editor` 及其子元素，否则配置编辑器里光标会严重错位。
+4. **不要动 `.monaco-editor`，也不要用全 DOM `*` 覆盖字体**  
+   利用 `html, body, #root` 继承 + 显式 MUI 组件类与 `button, select, input:not(.inputarea)` 设置字体，既天然避开 `.monaco-editor` 光标错位，又避免全 DOM `*` 的祖先回溯开销。
 5. **保留 `twemoji mozilla` 彩色国旗**  
    字体栈末尾务必带上 `"twemoji mozilla", "Apple Color Emoji", "Segoe UI Emoji"`，节点国旗才会彩色显示。
 6. **控制台输出字符必须 GBK（CP936）安全**  
    `theme.json` 中的 `name`、`badge`、`description`、`tags` 会在 Windows 终端打印，禁止使用 GBK 不收录的生僻符号（如 `♪`、`▒`、`░`、`･`），请用 `★`、`☆`、`◆`、`■`、`▓`、`·`、`※` 等 GBK 安全符号。
+7. **保持轻量低耗能（防止 GPU 不休眠与滚动掉帧）**  
+   - **底纹放根容器**：把平铺/渐变底纹画在静止的 `body .layout.MuiPaper-root` 上，内层 `.layout-content__right` / `.base-container` / `.base-container > section` 设为 `transparent`，**禁用 `background-attachment: fixed`**；
+   - **禁用 `infinite` 动效**：顶层 `@keyframes` 可留作绕过 `@scope`，但不要挂无限循环动画，改有限次入场或悬停触发，并补 `@media (prefers-reduced-motion: reduce)`；
+   - **克制毛玻璃与阴影过渡**：滚动列表项、≥ 90% 不透明弹层/Tooltip、全屏遮罩不加 `backdrop-filter`；`transition` 中不放 `box-shadow`；虚拟列表行 `[data-index]` 不加 `transition` 且避免嵌套 `:has()`；
+   - **大字体做按需分片**：新增 > 2 MB 中文字体时配置 `subsets/*.woff2` 与不含 Emoji 的 `fallbackUnicodeRange`。
 
 ---
 

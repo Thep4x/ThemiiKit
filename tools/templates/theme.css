@@ -44,32 +44,50 @@
 }
 
 /* ===================================================================
-   1. 全局字体（排除 Monaco 编辑器与 SVG，避免光标偏移）
+   1. 全局字体（根继承 + 显式 MUI 控件列表，避免全 DOM * 回溯且不触碰 Monaco 编辑器）
    =================================================================== */
 html, body, #root {
   font-family: var(--body-font) !important;
   color: var(--c-ink) !important;
   background-color: var(--c-bg) !important;
 }
-body *:not(.monaco-editor):not(.monaco-editor *):not(svg):not(svg *):not(code):not(pre):not(kbd) {
+button, select, input:not(.inputarea),
+.MuiTypography-root, .MuiButtonBase-root, .MuiButton-root, .MuiToggleButton-root,
+.MuiInputBase-root, .MuiInputBase-input, .MuiInputLabel-root, .MuiFormLabel-root,
+.MuiFormHelperText-root, .MuiFormControlLabel-label, .MuiListItemText-primary,
+.MuiListItemText-secondary, .MuiListSubheader-root, .MuiMenuItem-root,
+.MuiAutocomplete-option, .MuiChip-root, .MuiTab-root, .MuiTableCell-root,
+.MuiTooltip-tooltip, .MuiAlert-root, .MuiSnackbarContent-root,
+.MuiDialogTitle-root, .MuiDialogContentText-root {
   font-family: var(--body-font) !important;
 }
-code, pre, kbd { font-family: var(--mono-font) !important; }
+code, pre, kbd,
+.MuiTableCell-root code,
+.MuiDataGrid-root, .MuiDataGrid-cell, .MuiDataGrid-columnHeader {
+  font-family: var(--mono-font) !important;
+}
 h1, h2, h3, h4, h5,
 .MuiTypography-h1, .MuiTypography-h2, .MuiTypography-h3,
 .MuiTypography-h4, .MuiTypography-h5, .MuiTypography-h6,
-.MuiDialogTitle-root, .MuiListSubheader-root,
+.MuiDialogTitle-root, .MuiDialogTitle-root .MuiTypography-root,
+.MuiListSubheader-root,
 .base-page > header .MuiTypography-root {
   font-family: var(--title-font) !important;
 }
 
 /* ===================================================================
-   2. 骨架：根容器 / 顶部缝隙 / 页面标题栏
+   2. 骨架：底纹统一画在不滚动的根容器上，内层保持透明（禁 background-attachment: fixed）
    =================================================================== */
-.layout.MuiPaper-root,
-body .layout.MuiPaper-root { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; background-color: var(--c-bg) !important; }
+body .layout.MuiPaper-root,
+body .layout.MuiPaper-root:hover {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background-color: var(--c-bg) !important;
+}
 .layout .layout-content__right .the-content { top: 0 !important; right: 0 !important; bottom: 0 !important; }
-.layout-content__right, .base-container, .base-container > section { background-color: var(--c-bg) !important; }
+.layout-content__right, .base-container, .base-container > section, .base-page { background: transparent !important; }
 .base-page > header { background: var(--c-surface) !important; border-bottom: 2px solid var(--c-ink) !important; }
 
 /* ===================================================================
@@ -88,5 +106,8 @@ body .MuiPaper-root, body .MuiCard-root { background-color: var(--c-surface) !im
 
 /* ===================================================================
    5+. TODO：开关 / 按钮 / 弹窗 / 代理页 / 订阅页 / 连接日志页 / 输入框 / 滚动条
-       参考 themes/choco-toffee-pixel/theme.css 的对应分区
+       参考 themes/peach-milk-flat/theme.css 或 themes/choco-toffee-pixel/theme.css
    =================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .MuiSwitch-track, .MuiSwitch-switchBase, .MuiButton-root { transition: none !important; }
+}

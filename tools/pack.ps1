@@ -87,7 +87,7 @@ if ($Dev) {
 }
 
 foreach ($t in $picked) { Add-PackFile $t.ManifestPath; Add-PackFile $t.CssPath }
-foreach ($fid in $fontIds) { Get-ChildItem -LiteralPath $fonts[$fid].Dir -File | Sort-Object FullName | ForEach-Object { Add-PackFile $_.FullName } }
+foreach ($fid in $fontIds) { Get-ChildItem -LiteralPath $fonts[$fid].Dir -Recurse -File | Sort-Object FullName | ForEach-Object { Add-PackFile $_.FullName } }
 foreach ($f in $files) { if (-not (Test-Path -LiteralPath $f)) { Write-Host "缺少文件：$(Get-RelPath $f)" -ForegroundColor Red; exit 1 } }
 
 # ---- 3. 写 zip

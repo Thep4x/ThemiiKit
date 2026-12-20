@@ -150,14 +150,14 @@ function ConvertTo-AssetUrl([string]$AbsPath, [string]$Scheme) {
     return "${Scheme}://asset.localhost/" + [System.Uri]::EscapeDataString($AbsPath)
 }
 
-# Mode: asset = local() + 本机绝对路径（免装字体）；local = 仅 local()（需已安装字体，CSS 可安全分享）
-function New-FontFaceCss($Entry, $Font, [string]$Mode) {
+# 生成单个 @font-face 块
+function New-SingleFontFaceBlock($Entry, $Font, [string]$AssetFilePath, [string]$UnicodeRange, [string]$Mode) {
     $srcs = @()
     foreach ($n in @(Get-Prop $Font 'localNames' @())) {
         if ($n) { $srcs += 'local(' + (ConvertTo-CssString $n) + ')' }
     }
-    if ($Mode -eq 'asset') {
-        $abs = (Resolve-Path -LiteralPath $Font.FilePath).ProviderPath
+    if ($Mode -eq 'asset' -and $AssetFilePath) {
+        $abs = (Resolve-Path -LiteralPath $AssetFilePath).ProviderPath
         $fmt = Get-FontFormat $abs
         foreach ($scheme in 'http', 'https') {
             $srcs += 'url(' + (ConvertTo-CssString (ConvertTo-AssetUrl $abs $scheme)) + ') format("' + $fmt + '")'
@@ -174,10 +174,35 @@ function New-FontFaceCss($Entry, $Font, [string]$Mode) {
     $lines += '  font-weight: ' + (Get-Prop $Entry 'weight' '100 900') + ';'
     $lines += '  font-style: '  + (Get-Prop $Entry 'style' 'normal') + ';'
     $lines += '  font-display: ' + (Get-Prop $Entry 'display' 'swap') + ';'
-    $range = Get-Prop $Entry 'unicodeRange' ''
-    if ($range) { $lines += "  unicode-range: $range;" }
+    if ($UnicodeRange) { $lines += "  unicode-range: $UnicodeRange;" }
     $lines += '}'
     return ($lines -join "`n")
+}
+
+# Mode: asset = local() + 本机绝对路径（免装字体；若 font.json 含 subsets 则按 unicode-range 分片按需加载）；
+#       local = 仅 local()（需已安装字体，CSS 可安全分享）
+function New-FontFaceCss($Entry, $Font, [string]$Mode) {
+    $entryRange = Get-Prop $Entry 'unicodeRange' ''
+    $subsets = @(Get-Prop $Font 'subsets' @())
+    if ($Mode -eq 'asset' -and -not $entryRange -and $subsets.Count -gt 0) {
+        # CSS Fonts 4 规则：同名 @font-face 按声明逆序优先匹配。
+        # 先声明生僻字兜底（不含 Emoji 区段），再逆序声明分片（使首屏核心分片 ui.woff2 排在最后 = 最高优先级）。
+        $blocks = @()
+        $fbRange = Get-Prop $Font 'fallbackUnicodeRange' ''
+        if ($fbRange -and $Font.FilePath) {
+            $blocks += New-SingleFontFaceBlock $Entry $Font $Font.FilePath $fbRange 'asset'
+        }
+        for ($i = $subsets.Count - 1; $i -ge 0; $i--) {
+            $sub = $subsets[$i]
+            $subFile = Get-Prop $sub 'file' ''
+            if (-not $subFile) { continue }
+            $subPath = Join-Path $Font.Dir $subFile
+            $subRange = Get-Prop $sub 'unicodeRange' ''
+            $blocks += New-SingleFontFaceBlock $Entry $Font $subPath $subRange 'asset'
+        }
+        if ($blocks.Count -gt 0) { return ($blocks -join "`n") }
+    }
+    return (New-SingleFontFaceBlock $Entry $Font $Font.FilePath $entryRange $Mode)
 }
 
 function Build-ThemeCss($Theme, $Fonts, [string]$Mode = 'asset') {
@@ -300,6 +325,15 @@ function Test-Kit([switch]$IncludeTest) {
         elseif (-not (Get-FontFormat $f.FilePath)) { $issues += New-Issue 'ERROR' $t "不支持的字体格式：$($f.file)" }
         if (-not $f.LicensePath -or -not (Test-Path -LiteralPath $f.LicensePath)) { $issues += New-Issue 'ERROR' $t '缺少授权文件（分发字体必须附带 license）' }
         if (@(Get-Prop $f 'localNames' @()).Count -eq 0) { $issues += New-Issue 'WARN' $t 'localNames 为空，「已安装字体」模式将无法精确匹配' }
+        foreach ($sub in @(Get-Prop $f 'subsets' @())) {
+            $sf = Get-Prop $sub 'file' ''
+            $sur = Get-Prop $sub 'unicodeRange' ''
+            if (-not $sf) { $issues += New-Issue 'ERROR' $t 'subsets 每一项都需要 file'; continue }
+            $sp = Join-Path $dir.FullName $sf
+            if (-not (Test-Path -LiteralPath $sp)) { $issues += New-Issue 'ERROR' $t "字体分片不存在：$sf" }
+            elseif (-not (Get-FontFormat $sp)) { $issues += New-Issue 'ERROR' $t "不支持的分片字体格式：$sf" }
+            if (-not $sur) { $issues += New-Issue 'WARN' $t "字体分片缺少 unicodeRange：$sf" }
+        }
         $fonts[$id] = $f
     }
 

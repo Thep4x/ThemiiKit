@@ -25,7 +25,8 @@
          让 Canvas 流量折线图与侧栏小折线也同步为焦糖太妃糖色。
    ===================================================================== */
 
-:root {
+:root,
+[data-css-injection-root] {
   --choc-900: #2a170e;   /* 黑巧克力 · 描边 / 主文字 */
   --choc-700: #4b2c1b;   /* 牛奶巧克力 · 侧边栏 / 次文字 */
   --choc-500: #6f4529;   /* 可可棕 · 底部厚边 / 辅助文字 */
@@ -78,6 +79,7 @@
   --window-border-color: var(--choc-900) !important;
   --scrollbar-bg: var(--milk-3) !important;
   --scrollbar-thumb: var(--choc-500) !important;
+  --border-radius: 0px !important;
 
   color-scheme: light;
 }
@@ -94,13 +96,20 @@ html, body, #root {
   text-rendering: optimizeSpeed;
 }
 
-body *:not(.monaco-editor):not(.monaco-editor *):not(svg):not(svg *):not(code):not(pre):not(kbd) {
+button, select, input:not(.inputarea),
+.MuiTypography-root, .MuiButtonBase-root, .MuiButton-root, .MuiToggleButton-root,
+.MuiInputBase-root, .MuiInputBase-input, .MuiInputLabel-root, .MuiFormLabel-root,
+.MuiFormHelperText-root, .MuiFormControlLabel-label, .MuiListItemText-primary,
+.MuiListItemText-secondary, .MuiListSubheader-root, .MuiMenuItem-root,
+.MuiAutocomplete-option, .MuiChip-root, .MuiTab-root, .MuiTableCell-root,
+.MuiTooltip-tooltip, .MuiAlert-root, .MuiSnackbarContent-root,
+.MuiDialogTitle-root, .MuiDialogContentText-root {
   font-family: var(--pixel-font) !important;
 }
 
 code, pre, kbd,
 .MuiTableCell-root code,
-.MuiDataGrid-root *,
+.MuiDataGrid-root, .MuiDataGrid-cell, .MuiDataGrid-columnHeader,
 [class*="log"] .data,
 [class*="log"] .time {
   font-family: var(--mono-font) !important;
@@ -110,7 +119,7 @@ code, pre, kbd,
 h1, h2, h3, h4, h5,
 .MuiTypography-h1, .MuiTypography-h2, .MuiTypography-h3,
 .MuiTypography-h4, .MuiTypography-h5, .MuiTypography-h6,
-.MuiDialogTitle-root, .MuiDialogTitle-root *,
+.MuiDialogTitle-root, .MuiDialogTitle-root .MuiTypography-root,
 .MuiListSubheader-root,
 .base-page > header .MuiTypography-root {
   font-family: var(--title-font) !important;
@@ -118,7 +127,12 @@ h1, h2, h3, h4, h5,
 }
 
 /* 禁用浏览器对像素字体的假粗体合成（会发糊发虚） */
-body *:not(.monaco-editor):not(.monaco-editor *) {
+html, body, #root, h1, h2, h3, h4, h5, h6, b, strong, th, button,
+.MuiTypography-root, .MuiButton-root, .MuiToggleButton-root,
+.MuiListItemText-primary, .MuiListItemText-secondary, .MuiTab-root,
+.MuiChip-root, .MuiDialogTitle-root, .MuiListSubheader-root,
+.MuiTableCell-root, .MuiDataGrid-columnHeader, .MuiMenuItem-root,
+.MuiInputLabel-root, .MuiFormLabel-root {
   font-weight: 400 !important;
 }
 
@@ -126,26 +140,52 @@ body *:not(.monaco-editor):not(.monaco-editor *) {
   text-transform: none !important;
 }
 
-*:not(.monaco-editor):not(.monaco-editor *) { border-radius: 0 !important; }
+.MuiPaper-root, .MuiCard-root, .MuiAccordion-root, .MuiBox-root,
+.MuiButtonBase-root, .MuiButton-root, .MuiIconButton-root, .MuiToggleButton-root,
+.MuiButtonGroup-root, .MuiChip-root, .MuiOutlinedInput-root,
+.MuiOutlinedInput-notchedOutline, .MuiFilledInput-root, .MuiInputBase-root,
+.MuiSwitch-track, .MuiSwitch-thumb, .MuiLinearProgress-root, .MuiLinearProgress-bar,
+.MuiTooltip-tooltip, .MuiAlert-root, .MuiSnackbarContent-root,
+.MuiMenuItem-root, .MuiAutocomplete-option, .MuiListItemButton-root,
+.MuiListItem-root, .MuiTab-root, .MuiDialog-paper, .MuiBadge-badge,
+.MuiAvatar-root, .MuiSelect-select, .MuiDrawer-paper,
+fieldset, input, button, select, code, pre,
+[data-index] > div, [data-index] > div span, .list, .list .item {
+  border-radius: 0 !important;
+}
 ::selection { background: var(--toffee); color: var(--choc-900); }
 
 .MuiTypography-root { color: var(--choc-900) !important; }
 .MuiTypography-colorTextSecondary,
 .MuiListItemText-secondary,
-.MuiTypography-caption { color: var(--choc-500) !important; }
+.MuiTypography-caption,
+.MuiFormHelperText-root { color: var(--choc-500) !important; }
+.MuiListItemText-primary,
+.MuiFormControlLabel-label,
+.MuiFormLabel-root,
+.MuiDialogContentText-root { color: var(--choc-900) !important; }
+.MuiFormControlLabel-root.Mui-disabled .MuiFormControlLabel-label { color: var(--choc-500) !important; }
+.MuiInputAdornment-root,
+.MuiInputAdornment-root .MuiTypography-root { color: var(--choc-500) !important; }
 .MuiSvgIcon-root { color: var(--choc-700); }
+.MuiSvgIcon-colorAction,
+.MuiSvgIcon-colorDisabled,
+.MuiSvgIcon-root[data-testid="InboxRoundedIcon"] { color: var(--choc-700) !important; }
 a { color: var(--caramel) !important; }
 
 /* ===================================================================
    2. 整体骨架 & 板块衔接
    =================================================================== */
-/* 根容器 .layout 本身是 MuiPaper —— 取消卡片框与外边距 */
-.layout.MuiPaper-root,
-.layout.MuiPaper-root:hover {
+/* 根容器 .layout 本身是 MuiPaper —— 承接统一棋盘底纹（静止不滚，无需 background-attachment: fixed） */
+body .layout.MuiPaper-root,
+body .layout.MuiPaper-root:hover {
   margin: 0 !important;
   padding: 0 !important;
+  border: none !important;
   box-shadow: none !important;
   background-color: var(--milk-2) !important;
+  background-image: conic-gradient(#f0dbb8 25%, transparent 0 50%, #f0dbb8 0 75%, transparent 0) !important;
+  background-size: 8px 8px !important;
 }
 
 /* 消除 Windows 下 .the-content { top: 5px } 造成的顶部露缝 */
@@ -179,15 +219,10 @@ a { color: var(--caramel) !important; }
   color: var(--milk) !important;
 }
 
-/* 棋盘抖动底纹：用 background-attachment: fixed 锁齐格子原点，跨区块零错缝 */
+/* 右侧滚动画布透明透出根容器棋盘底纹，既零错缝又不触发主线程滚动重绘 */
 .layout-content__right,
 .base-container,
-.base-container > section {
-  background-color: var(--milk-2) !important;
-  background-image: conic-gradient(#f0dbb8 25%, transparent 0 50%, #f0dbb8 0 75%, transparent 0) !important;
-  background-size: 8px 8px !important;
-  background-attachment: fixed !important;
-}
+.base-container > section,
 .base-page { background: transparent !important; }
 
 /* 页面顶部标题栏：与侧栏右边框等粗 4px 黑巧线无缝交接 */
@@ -201,6 +236,7 @@ a { color: var(--caramel) !important; }
   font-size: 20px !important;
   text-shadow: 2px 2px 0 var(--toffee-2);
 }
+.base-page > header .MuiBox-root { color: var(--choc-900) !important; }
 
 /* ===================================================================
    3. 侧边栏（牛奶巧克力）
@@ -212,7 +248,6 @@ a { color: var(--caramel) !important; }
   background-color: var(--choc-700) !important;
   background-image: conic-gradient(#422618 25%, transparent 0 50%, #422618 0 75%, transparent 0) !important;
   background-size: 8px 8px !important;
-  background-attachment: fixed !important;
   border-right: 4px solid var(--choc-900) !important;
 }
 .layout.layout--nav-collapsed .layout-content__left {
@@ -358,6 +393,13 @@ a { color: var(--caramel) !important; }
   color: var(--choc-500) !important;
   background: var(--milk) !important;
   padding: 0 4px !important;
+}
+.MuiBox-root:has(> [role="combobox"]) [role="combobox"] { color: var(--choc-900) !important; }
+.MuiBox-root:has(> [role="combobox"]) .MuiSvgIcon-root { color: var(--choc-700) !important; }
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]),
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]) [data-sortable-handle],
+.base-content > .MuiGrid-container .MuiBox-root:has(> [data-sortable-handle]) [data-sortable-handle] .MuiBox-root {
+  color: var(--choc-900) !important;
 }
 
 /* ===================================================================
@@ -655,14 +697,44 @@ a { color: var(--caramel) !important; }
 /* ===================================================================
    8. 弹窗 / 菜单 / 提示气泡 / 右下角通知
    =================================================================== */
-.MuiDialog-root .MuiDialog-paper,
+.MuiDialog-root .MuiDialog-paper.MuiPaper-root,
+.MuiDrawer-paper.MuiPaper-root,
 .MuiPopover-root .MuiPaper-root,
 .MuiPopper-root .MuiPaper-root,
 .MuiMenu-paper.MuiPaper-root,
 .MuiAutocomplete-popper .MuiPaper-root {
   background-color: var(--milk) !important;
+  color: var(--choc-900) !important;
   box-shadow: var(--px-border), 8px 8px 0 4px rgba(42, 23, 14, .45) !important;
 }
+.MuiDialog-root .MuiDialogContent-root { background-color: var(--milk) !important; color: var(--choc-900) !important; }
+.MuiDialog-root .MuiDialogContent-root > .MuiBox-root,
+.MuiDialog-root .MuiDialogContent-root :is(h1, h2, h3, h4, h5, h6, td, th, dt, dd),
+.MuiDialog-root .MuiDialogContent-root p:not(.MuiFormHelperText-root),
+.MuiDialog-root .MuiDialogContent-root li:not(.MuiMenuItem-root) { color: var(--choc-900) !important; }
+.MuiDialog-root .MuiDialogContent-root blockquote { color: var(--choc-700) !important; border-left-color: var(--choc-500) !important; }
+.MuiDialog-root .MuiDialogContent-root code,
+.MuiDialog-root .MuiDialogContent-root pre { background-color: var(--milk-2) !important; color: var(--choc-900) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root {
+  background-color: transparent !important;
+  color: var(--choc-900) !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root .MuiListItemText-secondary span:not([class*="Mui"]) { color: var(--choc-700) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiDivider-vertical),
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has([data-sortable-handle]),
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItem-root:has(.MuiCheckbox-root) {
+  background-color: var(--milk-0) !important;
+  border: 2px solid var(--choc-700) !important;
+}
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root { background-color: transparent !important; color: var(--choc-900) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root:hover { background-color: rgba(239, 197, 138, .42) !important; }
+.MuiDialog-root .MuiDialogContent-root .MuiList-root .MuiListItemButton-root.Mui-selected { background-color: var(--toffee-2) !important; box-shadow: inset 4px 0 0 0 var(--caramel) !important; }
+.MuiDialog-root fieldset.MuiBox-root { border-color: var(--choc-700) !important; background: var(--milk-0) !important; }
+.MuiDialog-root fieldset.MuiBox-root > legend { background-color: var(--milk) !important; background-image: none !important; color: var(--choc-900) !important; padding: 0 4px !important; }
+.MuiDialog-root .list { background-color: var(--milk-0) !important; border-color: var(--choc-700) !important; }
+.MuiDialog-root .list .item { background-color: var(--milk-2) !important; color: var(--choc-900) !important; border-color: var(--choc-700) !important; }
+.MuiDialog-root .list .delimiter { color: var(--choc-500) !important; }
+.MuiAccordionSummary-root, .MuiAccordionDetails-root { color: var(--choc-900) !important; }
 .MuiBackdrop-root:not(.MuiBackdrop-invisible) { background-color: rgba(42, 23, 14, .55) !important; }
 .MuiDialogTitle-root {
   font-size: 16px !important;
@@ -676,10 +748,13 @@ a { color: var(--caramel) !important; }
   border-top: 3px dashed rgba(75, 44, 27, .35);
   padding: 10px 16px !important;
 }
-.MuiMenuItem-root { transition: none !important; }
-.MuiMenuItem-root:hover { background: var(--toffee-2) !important; }
+.MuiMenuItem-root, .MuiAutocomplete-option { color: var(--choc-900) !important; transition: none !important; }
+.MuiMenuItem-root:hover, .MuiAutocomplete-option:hover, .MuiAutocomplete-option.Mui-focused { background: var(--toffee-2) !important; }
 .MuiMenuItem-root.Mui-selected,
-.MuiMenuItem-root.Mui-selected:hover { background: var(--toffee) !important; }
+.MuiMenuItem-root.Mui-selected:hover,
+.MuiAutocomplete-option[aria-selected="true"],
+.MuiAutocomplete-option[aria-selected="true"].Mui-focused { background: var(--toffee) !important; }
+.MuiAutocomplete-noOptions, .MuiAutocomplete-loading { color: var(--choc-500) !important; }
 
 .MuiTooltip-tooltip {
   background: var(--choc-900) !important;
@@ -689,14 +764,21 @@ a { color: var(--caramel) !important; }
 }
 .MuiTooltip-arrow { color: var(--choc-900) !important; }
 
-.MuiSnackbarContent-root, .MuiAlert-root {
+body .MuiSnackbarContent-root, body .MuiAlert-root {
   background: var(--milk) !important;
   color: var(--choc-900) !important;
   box-shadow: var(--px-border), 6px 6px 0 2px rgba(42, 23, 14, .4) !important;
 }
-.MuiAlert-standardError, .MuiAlert-filledError { background: #f3d2c4 !important; }
-.MuiAlert-standardSuccess, .MuiAlert-filledSuccess { background: #e6ecd0 !important; }
-.MuiAlert-standardWarning, .MuiAlert-filledWarning { background: #f8e3b8 !important; }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message,
+body .MuiSnackbarContent-root .MuiSnackbarContent-message .MuiBox-root { color: var(--choc-700) !important; }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message b,
+body .MuiSnackbarContent-root .MuiSnackbarContent-message strong { color: var(--caramel) !important; }
+body .MuiSnackbarContent-root .MuiSnackbarContent-message div > span:not([class*="Mui"]) { color: var(--choc-900) !important; }
+body .MuiAlert-root .MuiAlert-message { color: var(--choc-900) !important; }
+body .MuiAlert-standardInfo, body .MuiAlert-filledInfo { background: #e6eef5 !important; }
+body .MuiAlert-standardError, body .MuiAlert-filledError { background: #f3d2c4 !important; }
+body .MuiAlert-standardSuccess, body .MuiAlert-filledSuccess { background: #e6ecd0 !important; }
+body .MuiAlert-standardWarning, body .MuiAlert-filledWarning { background: #f8e3b8 !important; }
 .MuiAlert-icon .MuiSvgIcon-root { color: var(--choc-700) !important; }
 
 /* ===================================================================
@@ -746,6 +828,7 @@ a { color: var(--caramel) !important; }
 .base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root:hover {
   background: var(--toffee-2) !important;
 }
+.base-container.no-padding div:not(.MuiBox-root) > .MuiListItemButton-root .MuiListItemText-secondary span { color: var(--choc-500) !important; }
 /* 代理节点卡片（单列 ListItem & 多列 Grid 迷你卡） */
 .base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root {
   background: var(--milk) !important;
@@ -764,6 +847,13 @@ a { color: var(--caramel) !important; }
   border: 2px solid var(--choc-900) !important;
   border-left: 6px solid var(--caramel) !important;
   box-shadow: inset 2px 2px 0 0 rgba(255, 255, 255, .45), 0 3px 0 0 var(--choc-500) !important;
+}
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root .MuiListItemText-secondary > .MuiBox-root { color: var(--choc-900) !important; }
+.base-container.no-padding :is(.MuiBox-root, .MuiListItem-root) > .MuiListItemButton-root span { color: var(--choc-700); border-color: var(--choc-500); }
+.base-container.no-padding .MuiPaper-root .MuiBox-root:has(> .MuiBox-root [data-testid="DragIndicatorIcon"]) {
+  background-color: var(--milk-0) !important;
+  color: var(--choc-900) !important;
+  border-color: var(--choc-700) !important;
 }
 
 /* 9.3 订阅页（ProfileBox 卡片 + 底部全局扩展配置/脚本卡片） */
@@ -809,20 +899,54 @@ a { color: var(--caramel) !important; }
   min-height: 44px;
   box-sizing: border-box;
 }
-/* 列表行在棋盘底纹上加奶油底板，文字清晰不刺眼 */
-.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > div {
+/* 列表行在棋盘底纹上加奶油底板，文字清晰不刺眼（兼容 v2.4 与 v2.5+） */
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li) {
   background: rgba(255, 243, 223, .92) !important;
+  color: var(--choc-900) !important;
   border-bottom: 2px dashed rgba(75, 44, 27, .24) !important;
 }
-.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > div {
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index]:nth-child(even) > :is(div, li) {
   background: rgba(255, 250, 240, .92) !important;
 }
+.base-container.no-padding [data-index] > div:has(> .data) {
+  margin: 0 !important;
+  padding: 8px 14px !important;
+}
+.base-container.no-padding [data-index] > div .data { color: var(--choc-900) !important; }
+.base-container.no-padding [data-index] > div .time { color: var(--choc-500) !important; }
+.base-container.no-padding [data-index] > div .type[data-type="info"],
+.base-container.no-padding [data-index] > div .type[data-type="inf"] { color: #2b678c !important; }
+.base-container.no-padding [data-index] > div .type[data-type="warning"],
+.base-container.no-padding [data-index] > div .type[data-type="warn"] { color: var(--caramel) !important; }
+.base-container.no-padding [data-index] > div .type[data-type="error"],
+.base-container.no-padding [data-index] > div .type[data-type="err"] { color: var(--danger) !important; }
+.base-container.no-padding [data-index] > div .highlight { background-color: rgba(215, 154, 82, .42) !important; color: var(--choc-900) !important; }
+.base-container.no-padding .base-content:has(> .MuiBox-root:first-child .MuiOutlinedInput-root) [data-index] > :is(div, li) span:not(.time):not(.type):not(.data):not(.highlight):not([class*="Mui"]) {
+  color: var(--choc-700) !important;
+  border-color: rgba(75, 44, 27, .35) !important;
+}
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) > div {
+  background-color: var(--toffee-2) !important;
+  border-bottom: 3px solid var(--choc-900) !important;
+}
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) > div > div,
+.base-container.no-padding div:has(+ div > div > [data-connection-field]) button { color: var(--choc-900) !important; }
+.base-container.no-padding div:has(> [data-connection-field]) {
+  background: rgba(255, 243, 223, .92) !important;
+  color: var(--choc-900) !important;
+  border-bottom: 2px dashed rgba(75, 44, 27, .24) !important;
+}
+.base-container.no-padding div:has(> [data-connection-field]):nth-child(even) { background: rgba(255, 250, 240, .92) !important; }
+.base-container.no-padding div:has(> [data-connection-field]):hover { background: var(--toffee-2) !important; }
+.base-container.no-padding [data-connection-field] { color: var(--choc-900) !important; }
 /* 搜索框右侧 Aa / ab / .* 切换按钮激活态 */
 .MuiInputBase-root .MuiSvgIcon-root[aria-label="active"] {
   background: var(--toffee) !important;
   color: var(--choc-900) !important;
   box-shadow: 0 0 0 2px var(--choc-900) !important;
 }
+.MuiInputBase-root svg[aria-label="active"] path { fill: var(--choc-900) !important; }
+.MuiInputBase-root svg[aria-label="inactive"] path { fill: var(--choc-500) !important; }
 
 /* ===================================================================
    10. 输入框 / 选择器
@@ -839,6 +963,8 @@ a { color: var(--caramel) !important; }
   border-width: 3px !important;
 }
 .MuiInputLabel-root, .MuiInputLabel-root.Mui-focused { color: var(--choc-500) !important; }
+.MuiInputBase-input { color: var(--choc-900) !important; }
+.MuiInputBase-input.Mui-disabled { -webkit-text-fill-color: var(--choc-500) !important; }
 .MuiInputBase-input::placeholder { color: var(--choc-500); opacity: .65; }
 .MuiFilledInput-root, .MuiInput-root { background: var(--milk-0) !important; }
 .MuiInput-underline:before, .MuiInput-underline:after { border-bottom: 3px solid var(--choc-900) !important; }
@@ -884,8 +1010,19 @@ a { color: var(--caramel) !important; }
   color: var(--choc-900) !important;
 }
 .MuiTableHead-root .MuiTableCell-root,
-.MuiDataGrid-columnHeaders { background: var(--toffee-2) !important; }
-.MuiDataGrid-root { border: none !important; background: var(--milk) !important; }
+.MuiDataGrid-columnHeaders,
+.MuiDataGrid-container--top [role="row"],
+.MuiDataGrid-columnHeader,
+.MuiDataGrid-filler,
+.MuiDataGrid-scrollbarFiller { background: var(--toffee-2) !important; color: var(--choc-900) !important; }
+.MuiDataGrid-root {
+  --DataGrid-containerBackground: var(--toffee-2) !important;
+  border: none !important;
+  background: var(--milk) !important;
+  color: var(--choc-900) !important;
+}
+.MuiDataGrid-cell { color: var(--choc-900) !important; border-color: rgba(75, 44, 27, .24) !important; }
+.MuiDataGrid-overlay, .MuiDataGrid-panelContent { background: var(--milk) !important; color: var(--choc-900) !important; }
 
 /* ===================================================================
    12. 像素滚动条
@@ -907,3 +1044,7 @@ a { color: var(--caramel) !important; }
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--caramel) !important; }
 ::-webkit-scrollbar-corner { background: var(--milk-3) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .MuiSwitch-track, .MuiSwitch-switchBase { transition: none !important; }
+}
