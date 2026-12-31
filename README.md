@@ -1,5 +1,7 @@
 # ThemiiKit · 银河烤制站
 
+**简体中文** · [English](README.en.md)
+
 > 适用于 **Clash Verge Rev（Tauri v2）** 的离线主题套装与主题工程工具链  
 > 内置 **11 款原创主题**（9 款明亮 + 2 款暗色）、**6 款开源/自由商用字体**（含按需 WOFF2 分片），双击即可一键烤制可粘贴的注入 CSS。
 
@@ -181,7 +183,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\pack.ps1 -Dev
 
 ## 内置字体与开源授权
 
-所有内置字体均允许免费商用与自由再分发，完整授权文本存放在各字体目录下：
+转发或打包时，请随字体保留版权声明和完整授权文件。五款字体采用 SIL OFL 1.1，修改或分片时请留意保留字体名称条款。汇文明朝体可随软件分发，不可单独转售。以下授权仅适用于对应字体。
 
 | 字体 ID | 字体名称 | 授权协议 | 授权文件 |
 | --- | --- | --- | --- |
@@ -189,5 +191,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\pack.ps1 -Dev
 | `poxiao-pixel` | 破晓像素（PoxiaoPixel） | SIL OFL-1.1 | [LICENSE-OFL.txt](fonts/poxiao-pixel/LICENSE-OFL.txt) |
 | `lxgw-wenkai-lite` | 霞鹜文楷轻便版 | SIL OFL-1.1 | [LXGWWenKaiLite-OFL.txt](fonts/lxgw-wenkai-lite/LXGWWenKaiLite-OFL.txt) |
 | `lxgw-marker-gothic` | 霞鹜漫黑 | SIL OFL-1.1 | [LXGWMarkerGothic-OFL.txt](fonts/lxgw-marker-gothic/LXGWMarkerGothic-OFL.txt) |
-| `huiwen-mincho` | 汇文明朝体 | 自由商用 / 公版类 | [Huiwen-mincho-LICENSE.txt](fonts/huiwen-mincho/Huiwen-mincho-LICENSE.txt) |
+| `huiwen-mincho` | 汇文明朝体 | 作者授权声明 | [Huiwen-mincho-LICENSE.txt](fonts/huiwen-mincho/Huiwen-mincho-LICENSE.txt) |
 | `zhimang-xing` | 钟齐志莽行书 | SIL OFL-1.1 | [ZhiMangXing-OFL.txt](fonts/zhimang-xing/ZhiMangXing-OFL.txt) |
